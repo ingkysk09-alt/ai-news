@@ -13,6 +13,8 @@
 <body>
 <!-- 画面の中身は app.js が news.json を読んで組み立てる -->
 <main id="app" class="wrap"><p class="info">読み込み中…</p></main>
+<!-- 記事をタップしたときに下から出てくる詳細画面。中身は app.js が入れる -->
+<dialog id="detail" aria-labelledby="detail-title"><div class="sheet"></div></dialog>
 <script src="app.js"></script>
 </body>
 </html>

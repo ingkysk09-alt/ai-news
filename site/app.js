@@ -79,7 +79,7 @@ function itemHtml(a) {
   // 概要文が英語のまま（訳せなかった）なら lang="en" をつける
   const sumLang = !a.summary && a.summaryOriginal ? ' lang="en"' : '';
   const flag = a.region === '日本' ? '<span class="rg jp">日本</span>' : '<span class="rg en">海外</span>';
-  return `<li class="item"><a class="card" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">
+  return `<li class="item"><a class="card" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener" data-i="${state.news.articles.indexOf(a)}">
     <span class="meta">
       ${sourceBadge(a)}${flag}
       <span class="time num">${valid ? dateTime(d) : '日時不明'}${rel ? '・' + rel : ''}</span>
@@ -106,7 +106,7 @@ function highlightHtml(list) {
   const items = picks.map((a, i) => {
     const d = new Date(a.publishedAt);
     const rel = isNaN(d) ? '' : ago(d);
-    return `<li><a class="pcard p${i % 5}" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">
+    return `<li><a class="pcard p${i % 5}" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener" data-i="${state.news.articles.indexOf(a)}">
       <span class="rank num">${i + 1}</span>
       <span class="meta">${sourceBadge(a)}${rel ? `<span class="time num">${rel}</span>` : ''}</span>
       <span class="ttl"${a.title ? '' : ' lang="en"'}>${esc(showTitle(a))}</span>
@@ -193,6 +193,38 @@ function render() {
   if (typing) { const q = document.getElementById('q'); q.focus(); q.setSelectionRange(pos, pos); }
 }
 
+// ===== 記事の詳細（下から出てくる画面） =====
+// index.html の <dialog id="detail"> に中身を入れて開く
+const detail = document.getElementById('detail');
+function openDetail(a) {
+  if (!a || !detail) return;
+  const d = new Date(a.publishedAt);
+  const valid = !isNaN(d);
+  const sum = showSummary(a);
+  const sumLang = !a.summary && a.summaryOriginal ? ' lang="en"' : '';
+  detail.querySelector('.sheet').innerHTML = `
+    <div class="grab" aria-hidden="true"></div>
+    <div class="meta">${sourceBadge(a)}${a.region === '日本' ? '<span class="rg jp">日本</span>' : '<span class="rg en">海外</span>'}
+      <span class="time num">${valid ? dateTime(d) : '日時不明'}${valid && ago(d) ? '・' + ago(d) : ''}</span></div>
+    <h2 class="dttl" id="detail-title"${a.title ? '' : ' lang="en"'}>${esc(showTitle(a))}</h2>
+    ${a.title && a.titleOriginal ? `<p class="orig" lang="en">${esc(a.titleOriginal)}</p>` : ''}
+    <div class="dsum"${sumLang}>${sum ? esc(sum) : '<span class="none">このサイトは概要文を配信していません。元の記事で内容を確かめてください。</span>'}</div>
+    ${a.region === '海外' && a.summary ? '<p class="credit">概要文はサイトの説明文を DeepL で自動翻訳したものです</p>' : ''}
+    <div class="tags">${a.highlight ? '<span class="hl">★ 注目</span>' : ''}${(a.categories || []).map(c => `<span class="cat">${esc(c)}</span>`).join('')}</div>
+    <div class="dact">
+      <a class="go" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">元の記事を読む ↗</a>
+      <button class="close" data-act="close-detail">閉じる</button>
+    </div>`;
+  detail.showModal();
+  detail.querySelector('.sheet').scrollTop = 0;
+}
+if (detail) {
+  // 「閉じる」ボタン、または画面の暗いところをタップしたら閉じる
+  detail.addEventListener('click', e => {
+    if (e.target === detail || e.target.closest('[data-act="close-detail"]')) detail.close();
+  });
+}
+
 // ===== データを読み込む =====
 async function load() {
   state.status = 'loading';
@@ -214,6 +246,13 @@ async function load() {
 
 // ===== 操作への反応 =====
 app.addEventListener('click', e => {
+  // 記事カードをタップしたら、元のページへ行かずに詳細（概要文の全文）を開く
+  const card = e.target.closest('a[data-i]');
+  if (card) {
+    e.preventDefault();
+    openDetail(state.news.articles[Number(card.dataset.i)]);
+    return;
+  }
   const t = e.target.closest('button');
   if (!t) return;
   if (t.dataset.region) { state.region = t.dataset.region; state.limit = PAGE; render(); scrollTo(0, 0); }
@@ -229,7 +268,7 @@ app.addEventListener('input', e => {
 
 load();
 // 「○分前」の表示を1分ごとに新しくする（入力中は描き直さない）
-setInterval(() => { if (!document.activeElement || document.activeElement.id !== 'q') render(); }, 60000);
+setInterval(() => { if (detail && detail.open) return; if (!document.activeElement || document.activeElement.id !== 'q') render(); }, 60000);
 // 画面に戻ってきたとき、最後の読み込みから10分以上たっていれば読み直す
 let lastLoad = Date.now();
 document.addEventListener('visibilitychange', () => {

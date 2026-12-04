@@ -1,7 +1,7 @@
 {
   "keepDays": 7,
   "maxArticles": 200,
-  "summaryMaxLength": 200,
+  "summaryMaxLength": 300,
   "sites": [
     { "id": "itmedia",   "name": "ITmedia AI+",     "region": "日本", "url": "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml", "aiOnly": false },
     { "id": "publickey", "name": "Publickey",       "region": "日本", "url": "https://www.publickey1.jp/atom.xml", "aiOnly": true },

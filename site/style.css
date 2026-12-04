@@ -127,5 +127,23 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .empty.err b{color:var(--en)}
 .empty button{margin-top:16px;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--brand);color:var(--brand-ink);font-weight:700;cursor:pointer}
 
+/* ===== 記事の詳細（下から出てくる画面） ===== */
+dialog#detail{padding:0;border:0;margin:auto auto 0;width:100%;max-width:760px;max-height:88dvh;background:transparent;color:var(--ink);overflow:visible}
+dialog#detail::backdrop{background:rgba(10,10,25,.5);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+dialog#detail[open]{animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet{max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;padding:10px 20px calc(20px + env(safe-area-inset-bottom));background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.dttl{font-size:21px;line-height:1.45;margin:12px 0 4px;letter-spacing:-.01em}
+.sheet .orig{margin:0 0 4px}
+.dsum{margin:14px 0 0;padding:14px 16px;border-radius:14px;background:var(--chip);font-size:16px;line-height:1.8;white-space:pre-line}
+.dsum .none{color:var(--sub);font-size:14px}
+.credit{font-size:12px;color:var(--sub);margin:8px 2px 0}
+.sheet .tags{margin-top:12px}
+.dact{display:flex;gap:10px;margin-top:18px}
+.dact .go{flex:1;display:grid;place-items:center;min-height:50px;border-radius:999px;background:var(--brand);color:var(--brand-ink);font-weight:700}
+.dact .close{min-height:50px;padding:0 20px;border:1px solid var(--line);border-radius:999px;background:none;font-weight:700;cursor:pointer}
+@media (min-width:700px){dialog#detail{margin:auto}.sheet{border-radius:24px}.grab{display:none}}
+
 /* 動きを減らす設定の人には、アニメーションを止める */
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
