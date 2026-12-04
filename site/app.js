@@ -69,12 +69,33 @@ function itemHtml(a) {
       <span>${esc(a.region)}</span><span aria-hidden="true">・</span>
       <span class="num">${valid ? dateTime(d) : '日時不明'}${rel ? '（' + rel + '）' : ''}</span>
       ${(a.categories || []).map(c => `<span class="cat">${esc(c)}</span>`).join('')}
+      ${a.highlight ? '<span class="hl">注目</span>' : ''}
       ${isNew ? '<span class="new">新着</span>' : ''}
     </span>
     <span class="ttl"${a.title ? '' : ' lang="en"'}>${esc(showTitle(a))}</span>
     ${a.title && a.titleOriginal ? `<span class="orig" lang="en">${esc(a.titleOriginal)}</span>` : ''}
     ${sum ? `<span class="sum"${sumLang}>${esc(sum)}</span>` : ''}
   </a></li>`;
+}
+
+// ===== 注目ニュースの欄（いちばん上に目立たせて出す） =====
+// 収集スクリプトが highlight をつけた記事を、点数（当たった言葉の数）の高い順に並べる。
+// 検索中やカテゴリを選んでいるときは、一覧に集中できるように出さない。
+function highlightHtml(list) {
+  if (state.q.trim() || state.cat !== 'すべて') return '';
+  const picks = list.filter(a => a.highlight)
+    .sort((x, y) => (y.highlight.length - x.highlight.length) || (new Date(y.publishedAt) - new Date(x.publishedAt)));
+  if (!picks.length) return '';
+  const items = picks.map(a => {
+    const d = new Date(a.publishedAt);
+    const rel = isNaN(d) ? '' : ago(d);
+    return `<li><a href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">
+      <span class="meta"><span class="src ${a.region === '日本' ? 'jp' : 'en'}">${esc(a.source)}</span>${rel ? `<span class="num">${rel}</span>` : ''}</span>
+      <span class="ttl"${a.title ? '' : ' lang="en"'}>${esc(showTitle(a))}</span>
+      <span class="why">注目ワード：${esc(a.highlight.join('・'))}</span>
+    </a></li>`;
+  }).join('');
+  return `<section class="pick" aria-labelledby="pick-h"><h2 id="pick-h">注目ニュース</h2><ul>${items}</ul></section>`;
 }
 
 // ===== データの状態ごとのメッセージ =====
@@ -119,7 +140,7 @@ function render() {
   if (state.status !== 'ok') body = message(state.status);
   else if (!all.length) body = message('none');
   else if (!rows.length) body = message('zero');
-  else body = (state.q.trim() ? `<p class="info">「${esc(state.q.trim())}」の検索結果：<span class="num">${rows.length}</span>件</p>` : '')
+  else body = highlightHtml(inRegion) + (state.q.trim() ? `<p class="info">「${esc(state.q.trim())}」の検索結果：<span class="num">${rows.length}</span>件</p>` : '')
     + `<ul class="list">${shown.map(itemHtml).join('')}</ul>`
     + (rows.length > shown.length ? `<button class="more" data-act="more">もっと見る（残り<span class="num">${rows.length - shown.length}</span>件）</button>` : '');
 

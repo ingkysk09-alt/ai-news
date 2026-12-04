@@ -15,6 +15,18 @@
     "ChatGPT", "OpenAI", "Gemini", "Claude", "Anthropic", "Copilot", "GPT", "Llama", "Mistral", "DeepSeek",
     "machine learning", "deep learning", "neural", "agent", "agents", "agentic", "chatbot", "model", "models", "inference", "GPU", "Nvidia"
   ],
+  "highlight": {
+    "maxItems": 5,
+    "withinHours": 24,
+    "minScore": 2,
+    "words": [
+      "OpenAI", "ChatGPT", "GPT", "Anthropic", "Claude", "Google", "Gemini", "Microsoft", "Copilot", "Meta", "Llama", "Nvidia", "Apple", "xAI", "DeepSeek",
+      "新モデル", "新しいモデル", "最新モデル", "new model", "リリース", "release", "launch", "launches", "unveils",
+      "規制", "法案", "AI法", "regulation", "lawsuit", "訴訟", "Senate", "Congress",
+      "買収", "acquisition", "acquires", "資金調達", "raises", "billion", "億ドル",
+      "脆弱性", "セキュリティ", "障害", "outage", "security", "vulnerability", "breach"
+    ]
+  },
   "categories": [
     { "name": "製品・サービス", "words": ["発表", "提供", "搭載", "対応", "新製品", "リリース", "公開", "アシスタント", "チャット", "launch", "launches", "unveil", "unveils", "release", "releases", "adds", "assistant", "app"] },
     { "name": "ビジネス・投資", "words": ["資金調達", "買収", "予算", "広告", "導入", "事例", "スタートアップ", "企業", "市場", "売上", "raises", "funding", "acquire", "acquires", "acquisition", "budget", "enterprise", "enterprises", "startup", "ads", "revenue", "valuation", "IPO", "子会社化", "CEO", "提携", "partnership", "deal", "investors"] },

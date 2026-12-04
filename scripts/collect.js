@@ -84,6 +84,9 @@ async function main() {
   // --- 4. カテゴリをつける（訳したあとの日本語タイトルも使う） ---
   for (const a of kept) a.categories = classify(a, config.categories);
 
+  // --- 4-2. 注目ニュースを選ぶ（注目ワードに多く当たった、新しい記事） ---
+  markHighlights(kept, config.highlight, now);
+
   // --- 5. 書き出す ---
   // 1サイトも取れなかったときは、最終更新の時刻を前回のままにする
   //（画面に「更新が止まっているかも」と出て、気づけるようにするため）
@@ -190,6 +193,28 @@ function classify(a, categories) {
   const text = `${a.title || ''} ${a.titleOriginal || ''}`;
   const hits = categories.filter(c => matchesAny(text, c.words)).map(c => c.name);
   return hits.length ? hits : ['その他'];
+}
+
+// ---------------------------------------------------------------------
+// 注目ニュースの選び方
+// タイトル（日本語訳と原文）に注目ワードがいくつ入っているかを数えて点数にする。
+// 点数が minScore 以上で、withinHours 時間以内の記事から、点数の高い順に maxItems 件を選ぶ。
+// 選ばれた記事には highlight（当たった言葉の一覧）をつける。
+// ---------------------------------------------------------------------
+function markHighlights(list, setting, now) {
+  for (const a of list) delete a.highlight;
+  if (!setting || !Array.isArray(setting.words)) return;
+  const since = now.getTime() - setting.withinHours * 60 * 60 * 1000;
+  const candidates = [];
+  for (const a of list) {
+    if (new Date(a.publishedAt).getTime() < since) continue;
+    const text = `${a.title || ''} ${a.titleOriginal || ''}`;
+    const hits = setting.words.filter(w => matchesAny(text, [w]));
+    if (hits.length >= setting.minScore) candidates.push({ a, hits });
+  }
+  // 点数が同じなら新しい記事を先にする
+  candidates.sort((x, y) => (y.hits.length - x.hits.length) || (new Date(y.a.publishedAt) - new Date(x.a.publishedAt)));
+  for (const c of candidates.slice(0, setting.maxItems)) c.a.highlight = c.hits;
 }
 
 // ---------------------------------------------------------------------
@@ -315,7 +340,7 @@ function guessPagesUrl() {
 }
 
 // テストのために一部の関数を外から使えるようにする
-module.exports = { main, parseFeed, matchesAny, classify, cleanText, shorten };
+module.exports = { main, parseFeed, matchesAny, classify, markHighlights, cleanText, shorten };
 
 // 直接実行されたときだけ収集を始める
 if (require.main === module) {
