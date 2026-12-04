@@ -45,6 +45,21 @@ const showSummary = a => a.summary || a.summaryOriginal || '';
 // リンクとして安全なURLだけ使う（http か https で始まるもの）
 const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '#';
 
+// ===== サイトごとの色（丸いアイコンの色）。知らないサイトは地域の色にする =====
+const SOURCE_COLORS = {
+  'ITmedia AI+': '#e4007f',
+  'Publickey': '#2a7de1',
+  'TechCrunch': '#0a9e01',
+  'MIT Tech Review': '#d6001c',
+  'VentureBeat': '#7b2cbf',
+  'The Verge': '#5200ff'
+};
+function sourceBadge(a) {
+  const color = SOURCE_COLORS[a.source] || (a.region === '日本' ? '#3d4cff' : '#e5484d');
+  const initial = String(a.source || '?').trim().charAt(0).toUpperCase();
+  return `<span class="av" style="--c:${color}" aria-hidden="true">${esc(initial)}</span><span class="src">${esc(a.source)}</span>`;
+}
+
 // ===== 絞り込み =====
 // キーワード：日本語タイトルと原文タイトルの両方が対象（概要文は対象外）
 function byKeyword(list) {
@@ -63,18 +78,20 @@ function itemHtml(a) {
   const sum = showSummary(a);
   // 概要文が英語のまま（訳せなかった）なら lang="en" をつける
   const sumLang = !a.summary && a.summaryOriginal ? ' lang="en"' : '';
-  return `<li class="item"><a href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">
+  const flag = a.region === '日本' ? '<span class="rg jp">日本</span>' : '<span class="rg en">海外</span>';
+  return `<li class="item"><a class="card" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">
     <span class="meta">
-      <span class="src ${a.region === '日本' ? 'jp' : 'en'}">${esc(a.source)}</span>
-      <span>${esc(a.region)}</span><span aria-hidden="true">・</span>
-      <span class="num">${valid ? dateTime(d) : '日時不明'}${rel ? '（' + rel + '）' : ''}</span>
-      ${(a.categories || []).map(c => `<span class="cat">${esc(c)}</span>`).join('')}
-      ${a.highlight ? '<span class="hl">注目</span>' : ''}
-      ${isNew ? '<span class="new">新着</span>' : ''}
+      ${sourceBadge(a)}${flag}
+      <span class="time num">${valid ? dateTime(d) : '日時不明'}${rel ? '・' + rel : ''}</span>
+      ${isNew ? '<span class="new">NEW</span>' : ''}
     </span>
     <span class="ttl"${a.title ? '' : ' lang="en"'}>${esc(showTitle(a))}</span>
     ${a.title && a.titleOriginal ? `<span class="orig" lang="en">${esc(a.titleOriginal)}</span>` : ''}
     ${sum ? `<span class="sum"${sumLang}>${esc(sum)}</span>` : ''}
+    <span class="tags">
+      ${a.highlight ? '<span class="hl">★ 注目</span>' : ''}
+      ${(a.categories || []).map(c => `<span class="cat">${esc(c)}</span>`).join('')}
+    </span>
   </a></li>`;
 }
 
@@ -86,17 +103,21 @@ function highlightHtml(list) {
   const picks = list.filter(a => a.highlight)
     .sort((x, y) => (y.highlight.length - x.highlight.length) || (new Date(y.publishedAt) - new Date(x.publishedAt)));
   if (!picks.length) return '';
-  const items = picks.map(a => {
+  const items = picks.map((a, i) => {
     const d = new Date(a.publishedAt);
     const rel = isNaN(d) ? '' : ago(d);
-    return `<li><a href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">
-      <span class="meta"><span class="src ${a.region === '日本' ? 'jp' : 'en'}">${esc(a.source)}</span>${rel ? `<span class="num">${rel}</span>` : ''}</span>
+    return `<li><a class="pcard p${i % 5}" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">
+      <span class="rank num">${i + 1}</span>
+      <span class="meta">${sourceBadge(a)}${rel ? `<span class="time num">${rel}</span>` : ''}</span>
       <span class="ttl"${a.title ? '' : ' lang="en"'}>${esc(showTitle(a))}</span>
-      <span class="why">注目ワード：${esc(a.highlight.join('・'))}</span>
+      <span class="why">${a.highlight.map(w => `<span>${esc(w)}</span>`).join('')}</span>
     </a></li>`;
   }).join('');
-  return `<section class="pick" aria-labelledby="pick-h"><h2 id="pick-h">注目ニュース</h2><ul>${items}</ul></section>`;
+  return `<section class="pick" aria-labelledby="pick-h">
+    <div class="sec-h"><h2 id="pick-h">注目ニュース</h2><span class="sub">注目ワードで自動選出</span></div>
+    <ul class="pscroll">${items}</ul></section>`;
 }
+
 
 // ===== データの状態ごとのメッセージ =====
 function message(kind) {
@@ -122,7 +143,7 @@ function render() {
   if (news && news.updatedAt) {
     const updated = new Date(news.updatedAt);
     const stale = minutesAgo(updated) >= STALE_HOURS * 60;
-    updHtml = `<span class="upd${stale ? ' stale' : ''}">${stale ? '⚠ 更新が止まっているかもしれません・' : ''}最終更新 <span class="num">${dateTime(updated)}</span></span>`;
+    updHtml = `<span class="upd${stale ? ' stale' : ''}"><i class="dot" aria-hidden="true"></i>${stale ? '更新が止まっているかも・' : ''}最終更新 <span class="num">${dateTime(updated)}</span></span>`;
   }
 
   // キーワードで絞ったあと、タブごとの件数を数える
@@ -141,7 +162,7 @@ function render() {
   else if (!all.length) body = message('none');
   else if (!rows.length) body = message('zero');
   else body = highlightHtml(inRegion) + (state.q.trim() ? `<p class="info">「${esc(state.q.trim())}」の検索結果：<span class="num">${rows.length}</span>件</p>` : '')
-    + `<ul class="list">${shown.map(itemHtml).join('')}</ul>`
+    + `<div class="sec-h"><h2>新着順</h2><span class="sub num">${rows.length}件</span></div><ul class="list">${shown.map(itemHtml).join('')}</ul>`
     + (rows.length > shown.length ? `<button class="more" data-act="more">もっと見る（残り<span class="num">${rows.length - shown.length}</span>件）</button>` : '');
 
   // 取れなかったサイトがあれば、いちばん下にお知らせを出す
@@ -154,7 +175,11 @@ function render() {
   const pos = typing ? document.activeElement.selectionStart : 0;
 
   app.innerHTML = `
-    <header class="head"><h1>AIニュース</h1>${updHtml}</header>
+    <header class="head">
+      <div class="logo" aria-hidden="true">AI</div>
+      <div class="htxt"><h1>AIニュース</h1><p class="lead">国内・海外のAIニュースを毎時あつめて日本語で</p></div>
+      ${updHtml}
+    </header>
     <div class="bar">
       <div class="tabs" role="tablist" aria-label="地域">${tabs}</div>
       <div class="cats" aria-label="カテゴリ">${cats}</div>
