@@ -7,7 +7,8 @@
     { "id": "publickey", "name": "Publickey",       "region": "日本", "url": "https://www.publickey1.jp/atom.xml", "aiOnly": true },
     { "id": "techcrunch","name": "TechCrunch",      "region": "海外", "url": "https://techcrunch.com/category/artificial-intelligence/feed/", "aiOnly": false },
     { "id": "mit",       "name": "MIT Tech Review", "region": "海外", "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed/", "aiOnly": false },
-    { "id": "venturebeat","name": "VentureBeat",    "region": "海外", "url": "https://venturebeat.com/feed/", "aiOnly": true }
+    { "id": "venturebeat","name": "VentureBeat",    "region": "海外", "url": "https://venturebeat.com/feed/", "aiOnly": true },
+    { "id": "verge",     "name": "The Verge",       "region": "海外", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", "aiOnly": false }
   ],
   "aiKeywords": [
     "AI", "生成", "LLM", "人工知能", "機械学習", "ディープラーニング", "深層学習", "言語モデル", "エージェント", "チャットボット",
@@ -16,9 +17,9 @@
   ],
   "categories": [
     { "name": "製品・サービス", "words": ["発表", "提供", "搭載", "対応", "新製品", "リリース", "公開", "アシスタント", "チャット", "launch", "launches", "unveil", "unveils", "release", "releases", "adds", "assistant", "app"] },
-    { "name": "ビジネス・投資", "words": ["資金調達", "買収", "予算", "広告", "導入", "事例", "スタートアップ", "企業", "市場", "売上", "raises", "funding", "acquire", "acquires", "acquisition", "budget", "enterprise", "enterprises", "startup", "ads", "revenue", "valuation", "IPO"] },
-    { "name": "研究・技術",     "words": ["研究", "言語モデル", "指標", "性能", "チップ", "科学", "論文", "ベンチマーク", "research", "researchers", "language model", "scientific", "chip", "chips", "benchmark", "paper", "study"] },
-    { "name": "開発者向け",     "words": ["開発", "コード", "オープンソース", "Kubernetes", "機械学習", "API", "SDK", "プログラミング", "coding", "code", "developer", "developers", "open source", "open-source", "framework"] },
-    { "name": "規制・社会",     "words": ["規制", "法案", "著作権", "安全", "リスク", "人材", "育成", "文化庁", "政府", "訴訟", "regulation", "safety", "kids", "law", "lawsuit", "copyright", "policy", "government", "jobs"] }
+    { "name": "ビジネス・投資", "words": ["資金調達", "買収", "予算", "広告", "導入", "事例", "スタートアップ", "企業", "市場", "売上", "raises", "funding", "acquire", "acquires", "acquisition", "budget", "enterprise", "enterprises", "startup", "ads", "revenue", "valuation", "IPO", "子会社化", "CEO", "提携", "partnership", "deal", "investors"] },
+    { "name": "研究・技術", "words": ["研究", "言語モデル", "指標", "性能", "チップ", "科学", "論文", "ベンチマーク", "research", "researchers", "language model", "scientific", "chip", "chips", "benchmark", "paper", "study", "モデル", "model", "models", "GPU", "compute", "reasoning"] },
+    { "name": "開発者向け", "words": ["開発", "コード", "オープンソース", "Kubernetes", "機械学習", "API", "SDK", "プログラミング", "coding", "code", "developer", "developers", "open source", "open-source", "framework"] },
+    { "name": "規制・社会", "words": ["規制", "法案", "著作権", "安全", "リスク", "人材", "育成", "文化庁", "政府", "訴訟", "regulation", "safety", "kids", "law", "lawsuit", "copyright", "policy", "government", "jobs", "議会", "訴追", "上院", "Senate", "Congress", "prosecuted", "ban", "misinformation", "privacy"] }
   ]
 }
