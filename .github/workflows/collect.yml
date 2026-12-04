@@ -13,7 +13,7 @@ on:
     branches: [main]       # ファイルを更新したときにも動かす
 
 permissions:
-  contents: read
+  contents: write   # data ブランチに最新データを保存するため
   pages: write
   id-token: write
 
@@ -46,6 +46,17 @@ jobs:
           DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}     # Secrets に入れたAPIキー
           PREVIOUS_URL: ${{ steps.pages.outputs.base_url }}/news.json
         run: node scripts/collect.js
+
+      # 最新の news.json を data ブランチに1つだけ保存する（毎回上書きするので履歴は増えない）
+      # Claude のアーティファクト版を更新するときや、データの控えとして使う
+      - name: 最新データを data ブランチに保存する
+        run: |
+          mkdir -p /tmp/data && cp site/news.json /tmp/data/
+          cd /tmp/data
+          git init -q -b data
+          git add news.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "最新のニュースデータ"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
 
       - name: 公開するファイルをまとめる
         uses: actions/upload-pages-artifact@v4
