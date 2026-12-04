@@ -1,0 +1,81 @@
+/* AIニュースの見た目（色・文字・余白）。色は最初の :root でまとめて変えられる */
+/* VOICE 仕事の道具。朝の数分で新着をざっと見る、ニュースサイトの一覧欄
+   IDEA 通信社の配信リスト：発信元と時刻、その下に見出し。枠で囲まず罫線で区切る
+   PICTURE 記事の一覧そのもの（1画面に6〜7件入る密度）
+   COLOUR 白地と墨色、日本＝群青、海外＝紅。夜は濃紺地
+   TYPE Noto Sans JP（見出し・本文）＋ Inter（数字・時刻）
+   LAYOUT スマホ1列。上の見出しは小さく、タブと検索欄は画面上に固定。広い画面では中央に最大720px */
+
+/* ===== 色と基本設定（ここを変えると全体の色が変わる） ===== */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0d0e18);
+  --ink:light-dark(#14110f,#ecebf3);
+  --sub:light-dark(#5d6170,#a3a6b8);
+  --seen:light-dark(#7a7d8a,#7f8296);  /* 一度開いた記事の見出しの色 */
+  --line:light-dark(#e3e4ea,#262838);
+  --panel:light-dark(#f4f5f8,#161827);
+  --jp:light-dark(#1d2bd8,#8d97ff);    /* 日本の色 */
+  --en:light-dark(#c1121f,#ff7a84);    /* 海外の色 */
+  --warn:light-dark(#9a5b00,#ffc266);  /* 注意の色 */
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip;padding-bottom:40px}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+.num{font-family:Inter,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--jp);outline-offset:2px}
+
+/* ===== いちばん上：サイト名と最終更新 ===== */
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:16px 0 4px}
+.head h1{font-size:24px;line-height:1.1;margin:0;letter-spacing:-.01em}
+.upd{font-size:13px;color:var(--sub)}
+.upd.stale{color:var(--warn);font-weight:700}
+
+/* ===== 画面上に固定するタブと検索欄 ===== */
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px}
+.tabs button{flex:1;min-height:48px;border:0;background:none;border-bottom:3px solid transparent;color:var(--sub);font-weight:500;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tabs .cnt{font-size:13px;margin-left:4px}
+/* カテゴリのボタン列（横にスクロールできる） */
+.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;background:var(--bg);font-size:14px;cursor:pointer;white-space:nowrap}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.cats .cnt{margin-left:4px;font-size:13px;opacity:.75}
+.sbox{position:relative;padding:10px 0 12px}
+.sbox input{width:100%;min-height:44px;font-size:16px;padding:8px 44px 8px 14px;border:1px solid var(--line);border-radius:22px;background:var(--panel)}
+.sbox input::-webkit-search-cancel-button{display:none}
+.sbox .x{position:absolute;right:2px;top:10px;width:44px;height:44px;border:0;background:none;color:var(--sub);font-size:20px;cursor:pointer}
+
+/* ===== 記事の一覧（枠で囲まず、罫線で区切る） ===== */
+.info{font-size:14px;color:var(--sub);margin:12px 0 0}
+.list{list-style:none;margin:0;padding:0}
+.item a{display:block;padding:14px 4px;border-bottom:1px solid var(--line)}
+.item a:active{background:var(--panel)}
+.meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.src{font-weight:700}
+.src.jp{color:var(--jp)}.src.en{color:var(--en)}
+.cat{border:1px solid var(--line);border-radius:4px;padding:0 6px;line-height:1.6;font-size:12px}
+.new{font-size:12px;font-weight:700;color:#fff;background:var(--en);border-radius:4px;padding:0 6px;line-height:1.6}
+.ttl{display:block;font-size:17px;font-weight:600;line-height:1.5;margin-top:4px}
+.item a:visited .ttl{color:var(--seen)}
+/* 概要文：2行まで表示し、長い分は「…」で省略する */
+.sum{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.6;color:var(--sub);margin-top:6px}
+.orig{display:block;font-size:13px;color:var(--sub);margin-top:2px;line-height:1.4}
+.more{display:block;width:100%;min-height:48px;margin:16px 0 0;border:1px solid var(--line);border-radius:24px;background:none;font-weight:700;cursor:pointer}
+.note{font-size:13px;color:var(--sub);margin:16px 0 0}
+
+/* ===== データなし・エラー・0件のときの表示 ===== */
+.empty{text-align:center;padding:48px 16px;color:var(--sub)}
+.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+.empty.err b{color:var(--en)}
+.empty button{margin-top:16px;min-height:44px;padding:0 20px;border-radius:22px;border:1px solid var(--line);background:var(--panel);font-weight:700;cursor:pointer}
+
+/* ===== 取れなかったサイトのお知らせ（画面のいちばん下） ===== */
+.note.warn{color:var(--warn)}

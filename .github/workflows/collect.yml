@@ -1,0 +1,57 @@
+# =====================================================================
+# 自動収集と公開の設定（GitHub Actions）
+# 1時間ごとに scripts/collect.js を動かしてニュースを集め、
+# site フォルダの中身を GitHub Pages に公開する。
+# =====================================================================
+name: ニュースを集めて公開
+
+on:
+  schedule:
+    - cron: "7 * * * *"   # 毎時7分に実行（時刻は世界標準時。混み合う0分を避けている）
+  workflow_dispatch:       # 「Run workflow」ボタンで手動でも動かせる
+  push:
+    branches: [main]       # ファイルを更新したときにも動かす
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 同時に2つ動かないようにする
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  collect-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: ファイルを取り出す
+        uses: actions/checkout@v6
+
+      - name: Node.js を用意する
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Pages の設定を読む
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: ニュースを集める
+        env:
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}     # Secrets に入れたAPIキー
+          PREVIOUS_URL: ${{ steps.pages.outputs.base_url }}/news.json
+        run: node scripts/collect.js
+
+      - name: 公開するファイルをまとめる
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+      - name: GitHub Pages に公開する
+        id: deployment
+        uses: actions/deploy-pages@v4
