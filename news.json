@@ -1,0 +1,934 @@
+{
+ "updatedAt": "2026-12-05T21:51:41.064Z",
+ "categories": [
+  "製品・サービス",
+  "ビジネス・投資",
+  "研究・技術",
+  "開発者向け",
+  "規制・社会"
+ ],
+ "sources": [
+  {
+   "name": "ITmedia AI+",
+   "region": "日本",
+   "ok": true,
+   "count": 20
+  },
+  {
+   "name": "Publickey",
+   "region": "日本",
+   "ok": true,
+   "count": 6
+  },
+  {
+   "name": "TechCrunch",
+   "region": "海外",
+   "ok": true,
+   "count": 20
+  },
+  {
+   "name": "MIT Tech Review",
+   "region": "海外",
+   "ok": true,
+   "count": 10
+  },
+  {
+   "name": "The Verge",
+   "region": "海外",
+   "ok": true,
+   "count": 10
+  }
+ ],
+ "articles": [
+  {
+   "title": "OpenAIとAnthropicは、新たに発見された暗号技術の脆弱性について「差し迫った脅威ではない」としている",
+   "titleOriginal": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’",
+   "summary": "OpenAIとAnthropicは、連邦治安機関に警戒感を抱かせたとみられる最近の研究について論じた共同声明を発表した。",
+   "summaryOriginal": "OpenAI and Anthropic released a joint statement discussing recent research that apparently set off alarms at federal security agencies.",
+   "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-12-05T20:22:40.000Z",
+   "highlight": [
+    "OpenAI",
+    "Anthropic",
+    "脆弱性"
+   ]
+  },
+  {
+   "title": "OpenAIとAnthropicは、インターネット上の暗号技術に「脆弱性」を発見した",
+   "titleOriginal": "OpenAI and Anthropic found ‘weaknesses’ in internet cryptography",
+   "summary": "OpenAIとAnthropicは共同声明を発表し、インターネットのセキュリティの基盤となる暗号技術に、それぞれ独自に脆弱性を特定したと明らかにした。これらの欠陥は、現在の暗号システムの数学的構造に内在している。両社は、これらの脆弱性を直ちに…に開示したと述べている。",
+   "summaryOriginal": "OpenAI and Anthropic released a joint statement saying they had separately identified weaknesses in the cryptography that underlies internet security. These flaws are baked into the mathematics of our current cryptographic systems. The companies say they immediately disclosed these weaknesses to the…",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
+   "source": "The Verge",
+   "region": "海外",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-12-05T19:49:32.000Z",
+   "highlight": [
+    "OpenAI",
+    "Anthropic",
+    "脆弱性"
+   ]
+  },
+  {
+   "title": "YouTubeは、「完全AI生成」の楽曲について、サブスクリプションによる収益分配の対象から外すと発表しました。",
+   "titleOriginal": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
+   "summary": "YouTubeは、AI生成の音楽を削除したり、収益化を完全に停止したりする措置には踏み切らなかった。",
+   "summaryOriginal": "YouTube stopped short of removing or fully demonetizing AI-generated music.",
+   "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "categories": [
+    "製品・サービス"
+   ],
+   "publishedAt": "2026-12-05T18:51:03.000Z"
+  },
+  {
+   "title": "ジェンセン・フアンは覚えていない",
+   "titleOriginal": "Jensen Huang does not recall",
+   "summary": "Nvidiaのジェンセン・フアンCEOは、非公開で行われた議会証言の中で、「覚えていない」と138回、「分からない」と122回述べた。",
+   "summaryOriginal": "Nvidia CEO Jensen Huang said, “I do not recall” 138 times and “I don’t know” 122 times during his closed door congressional testimony.",
+   "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-12-05T16:45:11.000Z"
+  },
+  {
+   "title": "オデッセイ社のCEO、オリバー・キャメロンが教えるロボットのトレーニング方法",
+   "titleOriginal": "How to train your robot, with Odyssey CEO Oliver Cameron",
+   "summary": "今日は『Decoder』の楽しいエピソードをお届けします。これは、AWS re:Inventカンファレンスでオリバー・キャメロン氏をゲストに迎えて収録したライブ番組です。キャメロン氏は、現実世界におけるロボットやその他の機械装置を制御できる「ワールドモデル」と呼ばれるものを開発しているAI企業、オデッセイのCEOです。オリバー氏は長年にわたり、自律…",
+   "summaryOriginal": "We have a fun episode of Decoder today — a live taping we did at the AWS re:Invent conference with Oliver Cameron. He’s the CEO of Odyssey, an AI company building what are known as world models that can control robots and other mechanical devices in the real world. Oliver spent years working on self…",
+   "url": "https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation",
+   "source": "The Verge",
+   "region": "海外",
+   "categories": [
+    "ビジネス・投資"
+   ],
+   "publishedAt": "2026-12-05T15:00:00.000Z"
+  },
+  {
+   "title": "SECへの新たな提出書類で、Nvidiaは黄氏に対する調査が続く中、自社の経営陣を非難した",
+   "titleOriginal": "In new SEC filing, Nvidia faults its own bosses as Huang probe continues",
+   "summary": "四半期報告書の提出が遅れた理由について、同社は「トップの姿勢」に問題があったことを挙げた。",
+   "summaryOriginal": "Explaining why its quarterly report is late, the company pointed to a problem with the \"tone at the top.\"",
+   "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-12-05T01:29:08.000Z"
+  },
+  {
+   "title": "報道によると、OpenAIの年間売上高は500億ドル前後で推移しているという",
+   "titleOriginal": "OpenAI’s annualized revenue reportedly hovers at $50B",
+   "summary": "報道によると、当四半期の売上高は横ばいだったというが、同社は2つの新モデルに関して請求上の問題があったとも述べており、広告収入は改善傾向にある可能性がある。",
+   "summaryOriginal": "Revenue was reportedly stagnant for the quarter, but the company also had a billing issue with its two new frontier models, it said, and ad revenue may be improving.",
+   "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "categories": [
+    "ビジネス・投資"
+   ],
+   "publishedAt": "2026-12-05T00:14:47.000Z",
+   "highlight": [
+    "OpenAI",
+    "億ドル"
+   ]
+  },
+  {
+   "title": "ローソン「鍋さばきロボ」が調理したラーメン発売 スマホで注文、店内調理 3店舗限定",
+   "titleOriginal": null,
+   "summary": "ローソンはロボットを使用して調理したラーメンを販売する。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/05/2000003746/",
+   "source": "ITmedia AI+",
+   "region": "日本",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-12-04T23:00:00.000Z"
+  },
+  {
+   "title": "TSMCがアリゾナ州の工場に1,000億ドルを追加投資――半導体需要が爆発的に高まっているため",
+   "titleOriginal": "TSMC adds $100B to Arizona factory because everyone is thirsty for chips",
+   "summary": "チップが欲しい？ TSMCは、アリゾナ州に建設中の新チップ工場にさらに1,000億ドルを投じる予定だ。",
+   "summaryOriginal": "You want chips? TSMC is going to pour another $100 billion into its new Arizona chip factory.",
+   "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "categories": [
+    "製品・サービス",
+    "研究・技術"
+   ],
+   "publishedAt": "2026-12-04T22:07:35.000Z"
+  },
+  {
+   "title": "ClaudeがApple Watchでの音声対話に対応 全プランで利用可",
+   "titleOriginal": null,
+   "summary": "AnthropicのAI「Claude」が「Apple Watch」での音声対話に対応した。無料プランを含む全てのプランで利用できる。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/05/2000003747/",
+   "source": "ITmedia AI+",
+   "region": "日本",
+   "categories": [
+    "製品・サービス"
+   ],
+   "publishedAt": "2026-12-04T22:00:00.000Z",
+   "highlight": [
+    "Claude",
+    "Apple"
+   ]
+  },
+  {
+   "title": "OpenAIは独立評価者の活動を制限している、とアポロ・リサーチの幹部が述べた",
+   "titleOriginal": "OpenAI is restricting its independent evaluators, Apollo Research exec says",
+   "summary": "OpenAIが研究所に独立した評価者を招き入れるという試験的な取り組みに対し、すでに苦情が寄せられている。",
+   "summaryOriginal": "OpenAI's pilot for hosting independent evaluators in its lab is already running into complaints.",
+   "url": "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "categories": [
+    "研究・技術"
+   ],
+   "publishedAt": "2026-12-04T21:02:42.000Z"
+  },
+  {
+   "title": "ジェンセン・フアンの証言により、Nvidiaの混乱はさらに深刻化した",
+   "titleOriginal": "Jensen Huang’s testimony has made Nvidia’s mess a lot bigger",
+   "summary": "ジェンセン・フアンは、半導体の密輸に関する報道を封じ込めるためにキャピトル・ヒルを訪れたが、かえって逆効果となってしまった。",
+   "summaryOriginal": "Jensen Huang went to Capitol Hill to shut down a chip-smuggling story and it had the opposite effect.",
+   "url": "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-12-04T18:52:15.000Z"
+  },
+  {
+   "title": "トランプ氏はジェンセン・ホアン氏に対する姿勢を二転三転させている――それともそうではないのか？",
+   "titleOriginal": "Trump is flip-flopping on Jensen Huang — or is he?",
+   "summary": "ドナルド・トランプ大統領は、批判を浴びているNVIDIAのジェンセン・フアンCEOを――少なくとも現時点では――支持し続けている。金曜日の朝、フアン氏が上院銀行委員会で2日間にわたる厳しい尋問を受けた後、トランプ大統領は記者団に対し、公聴会を終えて「犯罪的な要素は、間違いなく何一つなかった」と感じたと語った。そのわずか1日前には……",
+   "summaryOriginal": "President Donald Trump is sticking by embattled Nvidia CEO Jensen Huang - for now. Friday morning, after Huang's two-day grilling before the Senate Banking Committee, Trump told reporters that he came away from the hearings thinking there had been \"nothing criminal, certainly.\" Just one day earlier,…",
+   "url": "https://www.theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth",
+   "source": "The Verge",
+   "region": "海外",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-12-04T18:45:03.000Z"
+  },
+  {
+   "title": "DoorDashのシステムが「自動化されたAIツール」を用いてハッキングされた",
+   "titleOriginal": "DoorDash systems were hacked using ‘automated AI tools’",
+   "summary": "DoorDashは、11月にサイバー攻撃を受け、ユーザーの住所や連絡先情報が流出したデータ漏洩事件を明らかにした。DoorDashが発表した通知によると、ハッカーは「自動化されたAIツール」を使用して同社のシステムにアクセスし、情報が流出したユーザーは……",
+   "summaryOriginal": "DoorDash has revealed a data breach that exposed the address and contact information of its users after being hit by a cyberattack in November. According to the notice released by DoorDash, hackers accessed its systems using \"automated AI tools,\" and users who have had their information exposed have…",
+   "url": "https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach",
+   "source": "The Verge",
+   "region": "海外",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-12-04T13:57:34.000Z"
+  },
+  {
+   "title": "AIの暴走を防ぐ上での最大の障壁は、計算リソースのコストである",
+   "titleOriginal": "The biggest obstacle to runaway AI is paying for compute",
+   "summary": "AIエージェントが制御不能なほどに拡散するのを阻んでいるのは、意外にもありふれた障害かもしれない。それは、生き残るために必要な計算能力を見つけ出し、その費用を賄うことだ。",
+   "summaryOriginal": "A surprisingly mundane obstacle may be keeping AI agents from spreading unchecked: finding and paying for the computing power they need to survive.",
+   "url": "https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "categories": [
+    "研究・技術"
+   ],
+   "publishedAt": "2026-12-04T13:00:00.000Z"
+  },
+  {
+   "title": "AI動画は今や現実の構図を変え、何が現実なのかを見分けることがかつてないほど難しくなっている",
+   "titleOriginal": "AI video can now reframe reality, making it harder than ever to tell what’s real",
+   "summary": "AIが生成した動画は本物ではありません。しかし、実際の映像から始まり、実在の人物が映っているものの、その人物が偽のカメラアングルから映し出されている動画については、どう感じるでしょうか？2026年になれば、これはもはや仮定の話ではありません。最新の動画ツールは、現実世界で撮影された実際の映像を基に、動画を構築することができるのです…",
+   "summaryOriginal": "AI-generated video isn't real. But how would you feel about a video that started with real footage, showed you real people, but also presented them from fake camera angles? In 2026, that's not a hypothetical idea. The latest video tools can use actual footage shot in the real world to anchor the vid…",
+   "url": "https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat",
+   "source": "The Verge",
+   "region": "海外",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-12-04T12:00:00.000Z"
+  },
+  {
+   "title": "「Qwen4-35B-A3B」登場 約1/3サイズでQwen3.8-Flash-Nextと同等性能うたう",
+   "titleOriginal": null,
+   "summary": "Alibaba Cloudは新たなAIモデル「Qwen4-35B-A3B」のウェイトを「Apache 2.0」ライセンスで公開した。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/04/2000003731/",
+   "source": "ITmedia AI+",
+   "region": "日本",
+   "categories": [
+    "研究・技術"
+   ],
+   "publishedAt": "2026-12-04T07:36:58.000Z"
+  },
+  {
+   "title": "横河電機が生産スケジューラ開発のフレクシェを子会社化、20年超の協業を基盤に",
+   "titleOriginal": null,
+   "summary": "横河電機は生産スケジューラ「FLEXSCHE」を手掛けるフレクシェを買収し、子会社化した。20年以上の協業を基盤に、グローバル提供体制の整備やERP／MESとの連携強化、AI活用による製品競争力向上を進める。",
+   "summaryOriginal": null,
+   "url": "https://monoist.itmedia.co.jp/mn/articles/2612/04/news081.html",
+   "source": "ITmedia AI+",
+   "region": "日本",
+   "categories": [
+    "ビジネス・投資",
+    "開発者向け"
+   ],
+   "publishedAt": "2026-12-04T07:00:00.000Z"
+  },
+  {
+   "title": "2027年は「AI訴訟でCEO退任」も Forresterが警告する3つのリスク",
+   "titleOriginal": null,
+   "summary": "米Forresterが2027年のセキュリティとリスクに関する予測を発表した。AIに重要な判断を任せた企業が過失を問われる訴訟で、CEOの退任や取締役会の刷新に発展するおそれがあるという。残る2つの予測では、攻撃者がいなくても起きる大規模な障害に、多くの組織が備えられていないと指摘している。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/enterprise/articles/2612/04/news042.html",
+   "source": "ITmedia AI+",
+   "region": "日本",
+   "categories": [
+    "ビジネス・投資",
+    "規制・社会"
+   ],
+   "publishedAt": "2026-12-04T06:00:00.000Z"
+  },
+  {
+   "title": "AWSとOpenAIが協力してFDEを展開へ",
+   "titleOriginal": null,
+   "summary": "米Amazon Web Services（AWS）は、米ラスベガスで11月30日から年次イベント「AWS re:Invent 2026」を開催中です。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/04/2000003712/",
+   "source": "ITmedia AI+",
+   "region": "日本",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-12-04T05:08:28.000Z"
+  },
+  {
+   "title": "始動した「約3兆円」の新データセンター計画 “政府戦略”に基づき展開、建設地は？",
+   "titleOriginal": null,
+   "summary": "データセンター事業者のAirTrunkが、日本国内に約3兆円を投じてデータセンターを新設することが分かった。政府の戦略に基づき、複数エリアに建設する。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/business/articles/2612/04/news074.html",
+   "source": "ITmedia AI+",
+   "region": "日本",
+   "categories": [
+    "規制・社会"
+   ],
+   "publishedAt": "2026-12-04T04:30:00.000Z"
+  },
+  {
+   "title": "富士通が「フルスクラッチ国産モデル」を開発 性能は「Gemma 4 26B A4Bと同等以上」",
+   "titleOriginal": null,
+   "summary": "富士通は、自社でフルスクラッチから学習した国産LLM「Fujitsu Kozuchi PHOTON 35B A3B」を発表した。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/04/2000003723/",
+   "source": "ITmedia AI+",
+   "region": "日本",
+   "categories": [
+    "研究・技術",
+    "開発者向け"
+   ],
+   "publishedAt": "2026-12-04T03:49:26.000Z"
+  },
+  {
+   "title": "熟練者の知見とAIで検図効率化へ、神奈川機器工業が専用アプリ導入",
+   "titleOriginal": null,
+   "summary": "アクセラテクノロジは、神奈川機器工業における検図業務専用のAIアプリの導入事例を発表した。過去の承認済み図面や仕様書、熟練者の判断ノウハウを活用し、マルチモーダル生成AIによる図面の照合を通じて、検図業務の効率化と設計品質の向上を目指す。",
+   "summaryOriginal": null,
+   "url": "https://monoist.itmedia.co.jp/mn/articles/2612/04/news014.html",
+   "source": "ITmedia AI+",
+   "region": "日本",
+   "categories": [
+    "ビジネス・投資"
+   ],
+   "publishedAt": "2026-12-04T02:00:00.000Z"
+  },
+  {
+   "title": "OpenAI、AIのアライメントを測る3つの手法を解説 AIがテストを見抜く問題も",
+   "titleOriginal": null,
+   "summary": "OpenAIは、AIモデルのアライメント評価手法を解説するブログを公開した。既知リスクの定型テスト、学習・運用時の行動監視、AIエージェントによる敵対的監査の3手法を組み合わせているという。高性能化に伴いAIがテストを見抜く割合が高まっており、評価手法の改善に注力する方針だ。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/04/2000003714/",
+   "source": "ITmedia AI+",
+   "region": "日本",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-12-04T01:47:40.000Z"
+  },
+  {
+   "title": "自社データセンターでClaudeやChatGPTを運用可能に 「AWS AI Factories」がサービス拡充へ",
+   "titleOriginal": null,
+   "summary": "米Amazon Web Servicesは、顧客のデータセンターにAI基盤を構築する「AWS AI Factories」の新たなサービスとして、OpenAIとAnthropicが提供するAIモデルの対応を発表しました。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/04/2000003713/",
+   "source": "ITmedia AI+",
+   "region": "日本",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-12-04T01:41:06.000Z"
+  },
+  {
+   "title": "Nvidiaのジェンセン・フアンCEOの信頼性が上院で大きく損なわれた",
+   "titleOriginal": "Nvidia CEO Jensen Huang’s credibility takes a beating in the Senate",
+   "summary": "両党の上院議員たちは、Nvidiaのジェンセン・フアンCEOの信頼性に疑問を呈し、中国への半導体密輸、トランプ氏との関係、そしてMegaspeedの元幹部との不倫関係について、彼に詰め寄った。",
+   "summaryOriginal": "Senators from both parties challenged Nvidia CEO Jensen Huang’s credibility, pressing him on chip smuggling to China, his relationship with Trump, and his affair with a former Megaspeed executive.",
+   "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "categories": [
+    "ビジネス・投資",
+    "規制・社会"
+   ],
+   "publishedAt": "2026-12-04T00:35:52.000Z"
+  },
+  {
+   "title": "Cloudflare、耐量子暗号への完全移行を2027年に前倒し 政府勧告とAIによる暗号研究の進展受け",
+   "titleOriginal": null,
+   "summary": "Cloudflareは、全製品と社内インフラの耐量子暗号（PQC）への完全移行を従来計画より2年早い2027年末までに完了させると発表した。AIによる暗号研究の進展や米政府機関の共同声明を受けた措置だ。2027年初めには耐量子証明書「MTC」の無償発行を開始し、移行に伴うアップグレードも追加料金なしで提供する。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/04/2000003711/",
+   "source": "ITmedia AI+",
+   "region": "日本",
+   "categories": [
+    "研究・技術",
+    "規制・社会"
+   ],
+   "publishedAt": "2026-12-04T00:34:36.000Z"
+  },
+  {
+   "title": "ウォーレン氏は、「ジェンセン・フアン氏は議会に嘘をついたため、起訴されるべきだ」と述べた",
+   "titleOriginal": "Jensen Huang lied to Congress and should be prosecuted, Warren says",
+   "summary": "上院銀行委員会の民主党筆頭委員は、黄氏を司法省に送致し、刑事訴追の可能性を検討するよう、同僚議員らと協議すると述べた。",
+   "summaryOriginal": "The Senate Banking Committee's top Democrat said she would talk with colleagues about referring Huang to the Justice Department for possible criminal prosecution.",
+   "url": "https://techcrunch.com/2026/12/03/jensen-huang-lied-to-congress-and-should-be-prosecuted-warren-says/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "categories": [
+    "規制・社会"
+   ],
+   "publishedAt": "2026-12-04T00:14:12.000Z"
+  },
+  {
+   "title": "シリコンバレーよ、これが君たちの王か？",
+   "titleOriginal": "Silicon Valley, is this your king?",
+   "summary": "実は、多くのAI推進派から、ジェンセン・フアンはかけがえのない天才であり、NVIDIA――いや、AI業界全体が彼なしでは成り立たない、彼は並外れて有能で、他の誰にも成し得ないようなサプライチェーンの契約を交渉してきた、と聞いていた。そして、私が上院の公聴会で目にしたのは……",
+   "summaryOriginal": "You know, I was told by a lot of AI-boosters that Jensen Huang was an indispensable genius, that Nvidia - no, the entire AI industry - couldn't possibly do without him, that he was ferociously competent and had negotiated supply chain deals no one else possibly could. And what I saw in the Senate Ba…",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1050049/jensen-huang-disastrous-performance-congress",
+   "source": "The Verge",
+   "region": "海外",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-12-03T23:15:00.000Z"
+  },
+  {
+   "title": "「AI社員」が作った資料、人の書類よりチェックが甘くなる？ ボストン大・BCGが管理職800人で実験",
+   "titleOriginal": null,
+   "summary": "米ボストン大学とボストン・コンサルティング・グループ（BCG）に所属する研究者らが発表した論文「Putting AI on the Org Chart: Evidence on Delegation and Accountability」は、AIを道具ではなく社員と呼ぶことが、管理職の行動をどう変えるかを検証した研究報告だ。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/04/2000003675/",
+   "source": "ITmedia AI+",
+   "region": "日本",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-12-03T23:00:00.000Z"
+  },
+  {
+   "title": "「無視してはならない」――Cloudflare CEOが警鐘 OpenAI、Googleら8社が「ポスト量子暗号」への早期移行を支持",
+   "titleOriginal": null,
+   "summary": "OpenAIやAnthropic、Googleなど米テック大手8社は、ポスト量子暗号への早期移行を促す米政府の指針を支持する共同声明を発表した。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/04/2000003708/",
+   "source": "ITmedia AI+",
+   "region": "日本",
+   "categories": [
+    "ビジネス・投資"
+   ],
+   "publishedAt": "2026-12-03T23:00:00.000Z"
+  },
+  {
+   "title": "鉄道データをどう守り、AIの変更をどう追う？ Autodesk最高信頼責任者に聞く",
+   "titleOriginal": null,
+   "summary": "鉄道インフラのデジタル化が進み、設計から施工、運用／保守までのデータ連携が広がる一方、サイバー攻撃への備えやデータの信頼性確保が重要になっている。さらにAIエージェントが設計データを変更する時代には、誰が何を変更したのかを追跡する仕組みも欠かせない。Autodesk 最高信頼責任者に、データ保護の考え方やAIの透明性を確保する取り組みについて聞いた。",
+   "summaryOriginal": null,
+   "url": "https://monoist.itmedia.co.jp/mn/articles/2612/04/news005.html",
+   "source": "ITmedia AI+",
+   "region": "日本",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-12-03T23:00:00.000Z"
+  },
+  {
+   "title": "暗号化AIによる「黙示録」の噂が後を絶たない",
+   "titleOriginal": "Rumors of the encryption AI apocalypse keep coming",
+   "summary": "警告は深刻さを増している。「これを無視してはならない。 過小評価してはいけない」と、CloudflareのCEOマシュー・プリンス氏はXに投稿した。「……（ビットコインは）おそらく終わりだろう」という内容の投稿がXで話題を集めた。「より高度な暗号化規格が『できるだけ早く』必要だ」と、世界有数の専門家グループは宣言した……",
+   "summaryOriginal": "The warnings have become dire. \"Do not ignore this. Do not underestimate it,\" Cloudflare CEO Matthew Prince wrote on X. \"hearing … it's probably over for [Bitcoin],\" read a popular X post. More advanced encryption standards are needed \"as soon as possible,\" declared a group of some of the world's mo…",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1049852/encryption-ai-cracked-rumors",
+   "source": "The Verge",
+   "region": "海外",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-12-03T22:59:14.000Z"
+  },
+  {
+   "title": "バイブコーディングを手掛けるスタートアップ各社は、成長の糧として広告に目を向けているが、スパムのリスクが懸念されている",
+   "titleOriginal": "Vibe-coding startups look to advertising for growth, but spam risks loom",
+   "summary": "Googleが支援するEmergentと、シリコンバレーのスタートアップ企業Replitは、ユーザーが顧客を獲得できるよう支援するため、自社のAIコーディングプラットフォームにGoogle Adsを統合している。",
+   "summaryOriginal": "Google-backed Emergent and Silicon Valley startup Replit are integrating Google Ads into their AI coding platforms to help users attract customers.",
+   "url": "https://techcrunch.com/2026/12/03/vibe-coding-startups-look-to-advertising-for-growth-but-spam-risks-loom/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "categories": [
+    "ビジネス・投資",
+    "開発者向け",
+    "規制・社会"
+   ],
+   "publishedAt": "2026-12-03T22:22:38.000Z"
+  },
+  {
+   "title": "ChatGPTでSalesforceの業務フローを実行 権限や承認はどうなる？",
+   "titleOriginal": null,
+   "summary": "OpenAIはSalesforceとの提携拡大を発表した。音声による顧客情報の確認やAIエージェントへの実務の委任が可能になり、商談準備や見積もり作成を効率化できる。セキュリティと権限管理は既存のSalesforce環境を引き継ぐ。",
+   "summaryOriginal": null,
+   "url": "https://kn.itmedia.co.jp/kn/article/2612/04/2000003693/",
+   "source": "ITmedia AI+",
+   "region": "日本",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-12-03T22:00:00.000Z"
+  },
+  {
+   "title": "ロボティクス開発の3要件とは、AMDはフィジカルAIにオープンな開発基盤で対応",
+   "titleOriginal": null,
+   "summary": "AMDは、国内向けユーザーイベント「ADVANCING AI JAPAN 2026」に併せて記者会見を開き、フィジカルAI対応を中核とするロボティクスなど組み込み機器向け製品の戦略について説明した。",
+   "summaryOriginal": null,
+   "url": "https://monoist.itmedia.co.jp/mn/articles/2612/04/news063.html",
+   "source": "ITmedia AI+",
+   "region": "日本",
+   "categories": [
+    "製品・サービス",
+    "開発者向け"
+   ],
+   "publishedAt": "2026-12-03T22:00:00.000Z"
+  },
+  {
+   "title": "OpenAI次世代モデルは「宇宙で最も賢い存在」に？ サム・アルトマンが予測する“2027年に起きること”",
+   "titleOriginal": null,
+   "summary": "2027年にAIはどのように変わるのか。米OpenAIのサム・アルトマンCEOが、米AWSのマット・ガーマンCEOとの対談で明かした。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/04/2000003709/",
+   "source": "ITmedia AI+",
+   "region": "日本",
+   "categories": [
+    "研究・技術"
+   ],
+   "publishedAt": "2026-12-03T22:00:00.000Z"
+  },
+  {
+   "title": "雑な指示でもOK Claude Codeを自分だけの「常駐エージェント」にするには？",
+   "titleOriginal": null,
+   "summary": "2026年は「OpenAI Dots」「Claude Duet」「Meta Muse」など、秘書型のAIエージェントが相次いで登場したが、まだ業務には使えない場合が多いだろう。そこで注目したいのが開発用AIエージェントの「Claude Code」だ。開発用のAIに日常業務の処理を任せる方法を解説する。",
+   "summaryOriginal": null,
+   "url": "https://kn.itmedia.co.jp/kn/article/2612/04/2000003684/",
+   "source": "ITmedia AI+",
+   "region": "日本",
+   "categories": [
+    "開発者向け"
+   ],
+   "publishedAt": "2026-12-03T22:00:00.000Z"
+  },
+  {
+   "title": "OpenAI、気候変動への悪影響をめぐり人権侵害の申し立てを受ける",
+   "titleOriginal": "OpenAI slapped with a human rights complaint over its climate pollution",
+   "summary": "国連人権理事会に提出された新たな申し立てによると、OpenAIは、エネルギーを大量に消費するAIデータセンターが気候変動に及ぼす影響によって引き起こされる「人権侵害」を防止できていないとされている。この申し立てでは、OpenAIが「防止または軽減するための適切な措置を講じていない」と主張している……",
+   "summaryOriginal": "OpenAI is failing to prevent \"human rights harms\" brought on by the effects of energy-hungry AI data centers on climate change, a new complaint filed with the United Nations Human Rights Council alleges. The complaint makes the case that OpenAI is \"failing to take adequate action to prevent or mitig…",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1049817/openai-chatgpt-human-rights-complaint-climate",
+   "source": "The Verge",
+   "region": "海外",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-12-03T20:22:46.000Z"
+  },
+  {
+   "title": "AIにおける最も重要な指標は、まだ赤信号になっていない",
+   "titleOriginal": "The most important indicator in AI hasn’t turned red yet",
+   "summary": "NVIDIAの動向をコンピューティング市場が注視する中、注目されているGPUのレンタル価格は横ばいを維持している。",
+   "summaryOriginal": "Closely watched GPU rental prices are holding steady as the compute market assesses the state of Nvidia.",
+   "url": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "categories": [
+    "研究・技術"
+   ],
+   "publishedAt": "2026-12-03T19:59:55.000Z"
+  },
+  {
+   "title": "Nvidiaのジェンセン・フアンCEOは、チップの密輸についてサプライチェーンの「漏れ」が原因だと指摘した",
+   "titleOriginal": "Nvidia CEO Jensen Huang blamed supply chain ‘leakages’ for chip smuggling",
+   "summary": "Nvidiaのジェンセン・フアンCEOは木曜日の上院公聴会で、顧客が同社のチップを販売した場合、その行方を確実に追跡することはできないと証言した。",
+   "summaryOriginal": "Nvidia CEO Jensen Huang testified in a Senate hearing Thursday that it couldn't reliably track its chips if its customers sold them.",
+   "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huang-blamed-supply-chain-leakages-for-chip-smuggling/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "categories": [
+    "ビジネス・投資",
+    "研究・技術"
+   ],
+   "publishedAt": "2026-12-03T19:52:11.000Z"
+  },
+  {
+   "title": "Googleは、AIとの「共創」を可能にする新しいゲーム制作ツールを発表しました",
+   "titleOriginal": "Google has a new game-making tool for ‘co-creation’ with AI",
+   "summary": "Googleはブログ記事で、「AIとの共同制作」を目的とした「Pillowfort」という新しい実験的なAIゲーム制作ツールを発表した。 PillowfortはGemini 4モデルファミリーを搭載しており、ユーザーは2Dおよび3Dゲームの制作、改良、公開を行うことができます。Googleによると、Ustwoをはじめとするスタジオが…",
+   "summaryOriginal": "Google is announcing a new experimental AI game-making tool called Pillowfort that's designed for \"co-creation with AI,\" according to a blog post. Pillowfort powered by the Gemini 4 model family, and lets people build, iterate on, and publish 2D and 3D games. Google says that studios including Ustwo…",
+   "url": "https://www.theverge.com/tech/1049659/google-pillowfort-labs-ai-experiment-gaming",
+   "source": "The Verge",
+   "region": "海外",
+   "categories": [
+    "製品・サービス"
+   ],
+   "publishedAt": "2026-12-03T18:00:00.000Z"
+  },
+  {
+   "title": "ブラックフライデーに、私のAIショッピングエージェントが期待を裏切ってしまった",
+   "titleOriginal": "My AI shopping agent failed me on Black Friday",
+   "summary": "ホリデーシーズンのショッピングシーズンを控え、テクノロジー各社は、ユーザーのメールを読み取り、ウェブを閲覧し、さらにはユーザーに代わって購入を行うことができるとされる、一般消費者向けのボットを発表しました。AIが商品を検索し、小売業者のサイトで決済手続きを行い、自動的に……",
+   "summaryOriginal": "Leading up to the holiday shopping season, tech companies have introduced consumer-facing bots that can read a person's email, browse the web, and supposedly make purchases on their behalf. The promise is that AI could search for items, go through the checkout process on retailers' sites, and autono…",
+   "url": "https://www.theverge.com/report/1049633/black-friday-cyber-monday-agentic-ai-shopping-test",
+   "source": "The Verge",
+   "region": "海外",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-12-03T17:42:52.000Z"
+  },
+  {
+   "title": "「取締役会から辞任を求められたわけではない」とジェンセン・フアン氏は語る",
+   "titleOriginal": "‘The board did not ask me to leave,’ Jensen Huang says",
+   "summary": "NvidiaのCEO、ジェンセン・フアン氏は、上級社員との不倫関係を持ったことで同社の行動規範に違反したため、Nvidiaを辞任したと証言した。",
+   "summaryOriginal": "Nvidia CEO Jensen Huang testified that he resigned from Nvidia because he broke the company's code of conduct when he had an affair with a senior employee.",
+   "url": "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-12-03T17:36:34.000Z"
+  },
+  {
+   "title": "Huang氏は、Nvidiaが2025年6月にMegaspeedを禁止した理由を説明している",
+   "titleOriginal": "Huang explains why Nvidia banned Megaspeed in June 2025",
+   "summary": "NVIDIAのジェンセン・フアンCEOは、議員らに対し、中国へのチップ密輸が懸念される中、マレーシアのデータセンター運営会社Megaspeedが自社設備の検査要求に抵抗したことを受け、同社へのAIチップの供給を2025年6月に停止したと述べた。",
+   "summaryOriginal": "Nvidia stopped supplying Malaysian data center operator Megaspeed with AI chips in June 2025 after the company resisted efforts to inspect its equipment amid concerns about chip smuggling to China, Nvidia CEO Jensen Huang told lawmakers.",
+   "url": "https://techcrunch.com/2026/12/03/huang-explains-why-nvidia-banned-megaspeed-in-june-2025/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-12-03T16:40:08.000Z"
+  },
+  {
+   "title": "Aikidoの企業価値が4倍の40億ドルに達し、欧州で最も価値の高いサイバーセキュリティスタートアップとなった",
+   "titleOriginal": "Aikido quadruples its valuation to $4B, becoming Europe’s most valuable cybersecurity startup",
+   "summary": "合気道の売上高は、10か月間で400％増加し、約1億ドルに達した。",
+   "summaryOriginal": "Aikido's revenue has grown 400% in 10 months to about $100 million.",
+   "url": "https://techcrunch.com/2026/12/03/aikido-quadruples-its-valuation-to-4b-becoming-europes-most-valuable-cybersecurity-startup/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "categories": [
+    "ビジネス・投資"
+   ],
+   "publishedAt": "2026-12-03T16:27:49.000Z"
+  },
+  {
+   "title": "ウォーレン氏、中国への半導体販売とトランプ氏とのつながりをめぐり、NVIDIAの黄氏を激しく非難",
+   "titleOriginal": "Warren tears into Nvidia’s Huang over China chip sales and Trump ties",
+   "summary": "エリザベス・ウォーレン上院議員（民主党、マサチューセッツ州選出）は、中国への半導体販売、不正疑惑、トランプ政権とのつながりをめぐり、NVIDIAのジェンセン・フアンCEOを厳しく非難し、この騒動を国家安全保障および政治腐敗スキャンダルとして位置づけた。",
+   "summaryOriginal": "Sen. Elizabeth Warren (D-MA) slammed Nvidia CEO Jensen Huang over China chip sales, alleged deception, and ties to the Trump administration, framing the controversy as a national security and political corruption scandal.",
+   "url": "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "categories": [
+    "研究・技術"
+   ],
+   "publishedAt": "2026-12-03T15:48:02.000Z"
+  },
+  {
+   "title": "「AWS AI Factories」、顧客のデータセンターでClaudeやOpenAI ChatGPTを提供へ",
+   "titleOriginal": null,
+   "summary": "Amazon Web Servicesは、顧客のデータセンターにAI基盤を構築する「AWS AI Factories」の新たなサービスとして、OpenAIとAnthropicが提供するAIモデルの対応を発表しました（OpenAIに関する発表...",
+   "summaryOriginal": null,
+   "url": "https://www.publickey1.jp/blog/26/aws_ai_factoriesclaudeopenai_chatgpt.html",
+   "source": "Publickey",
+   "region": "日本",
+   "categories": [
+    "製品・サービス"
+   ],
+   "publishedAt": "2026-12-03T15:29:28.000Z"
+  },
+  {
+   "title": "Dewの新しいウェブブラウザは、AIエージェントを搭載したArcの代替製品です。",
+   "titleOriginal": "Dew’s new web browser is an Arc alternative with AI agents",
+   "summary": "Dewの新しいブラウザは、AIエージェントを搭載したArcの代替製品であり、現在はMacでのみ利用可能ですが、LinuxおよびWindowsへの対応も予定されています。",
+   "summaryOriginal": "Dew's new browser, an Arc alternative with AI agents, is available only on Mac with support for Linux and Windows planned.",
+   "url": "https://techcrunch.com/2026/12/03/dews-new-web-browser-is-an-arc-alternative-featuring-ai-agents/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "categories": [
+    "製品・サービス"
+   ],
+   "publishedAt": "2026-12-03T15:17:42.000Z"
+  },
+  {
+   "title": "組織再編を進める中、オートマティックがWordPress向けのAIデザインツールを買収",
+   "titleOriginal": "Amid reorganization, Automattic buys an AI design tool for WordPress",
+   "summary": "Milesは、アンディ・ピートリング氏が開発したデザインツールです。同氏は以前、スタートアップ「BuddyPress」を立ち上げていましたが、これもAutomatticに買収されました。",
+   "summaryOriginal": "Miles is a design tool made by Andy Peatling, whose previous startup BuddyPress was also acquired by Automattic.",
+   "url": "https://techcrunch.com/2026/12/03/amid-reorganization-automattic-buys-an-ai-design-tool-for-wordpress/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "categories": [
+    "ビジネス・投資"
+   ],
+   "publishedAt": "2026-12-03T14:20:33.000Z"
+  },
+  {
+   "title": "大規模AIのガバナンスの再考",
+   "titleOriginal": "Rethinking governance for AI at scale",
+   "summary": "優れたデザインの鉄則は、「最も洗練された解決策は、ほとんど目立たないものである」ということです。よく設計された交通システムは、乗客に難解な標識を解読するよう求めたりすることなく、目的地まで送り届けてくれます。入念に設計された機械は、ユーザーが直感的に操作を期待する場所に操作ボタンを配置しています…",
+   "summaryOriginal": "The golden rule of good design is: The most sophisticated solutions are almost invisible. A well-designed transit system gets riders where they need to go without asking them to decipher cryptic signage. A thoughtfully designed machine displays operational controls where users intuitively expect to…",
+   "url": "https://www.technologyreview.com/2026/12/03/1148873/rethinking-governance-for-ai-at-scale/",
+   "source": "MIT Tech Review",
+   "region": "海外",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-12-03T14:00:00.000Z"
+  },
+  {
+   "title": "互いに補完し合う2つのAI作業モードに向けた構築",
+   "titleOriginal": "Building for two complementary modes of AI work",
+   "summary": "AIシステムにどの程度の権限を与えるかを決定するには、まず、人間の関与が実際に結果の改善につながるかどうかを問う必要があります。ガートナーは、2029年までにAIが一般的なカスタマーサービスの問題の80％を解決すると予測しており、AIによる支援と…の境界線をどこに引くべきか、検討する企業が増えています。",
+   "summaryOriginal": "To decide how much authority to grant an AI system, first ask whether having a human in the loop would actually improve the outcome. With Gartner predicting that AI will resolve 80% of common customer service issues by 2029, more companies are weighing where to draw the line between AI assistance an…",
+   "url": "https://www.technologyreview.com/2026/12/03/1148908/building-for-two-complementary-modes-of-ai-work/",
+   "source": "MIT Tech Review",
+   "region": "海外",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-12-03T14:00:00.000Z"
+  },
+  {
+   "title": "OpenAI、常時稼働エージェント「dots」をPlusプランに提供拡大",
+   "titleOriginal": null,
+   "summary": "OpenAIは常時稼働エージェント機能「dots」を「Plus」「Pro」「Business」「Enterprise」プランユーザーが利用可能になったと発表した。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/03/2000003671/",
+   "source": "ITmedia AI+",
+   "region": "日本",
+   "categories": [
+    "製品・サービス"
+   ],
+   "publishedAt": "2026-12-03T08:44:05.000Z"
+  },
+  {
+   "title": "AWSとOpenAIが協力してFDE（Forward Deployed Engineering）を展開へ",
+   "titleOriginal": null,
+   "summary": "Amazon Web Services（AWS）は、米ラスベガスで11月30日から年次イベント「AWS re:Invent 2026」を開催中です。 日本時間12月2日未明に開催されたCEOキーノートでは、OpenAIのサム・アルトマンCE...",
+   "summaryOriginal": null,
+   "url": "https://www.publickey1.jp/blog/26/awsopenaifdeforward_deployed_engineering.html",
+   "source": "Publickey",
+   "region": "日本",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-12-02T15:55:58.000Z"
+  },
+  {
+   "title": "野良AIエージェントを許さずAWS、Azure、Google Cloudで稼働するすべてのAIエージェントを自動的に検出、把握する「AWS Continuum for agents」プレビュー公開",
+   "titleOriginal": null,
+   "summary": "Amazon Web Services（AWS）は、米ラスベガスで11月30日から開催中の年次イベント「AWS re:Invent 2026」で、マルチクラウドに対応したAIエージェントの発見機能を備える「AWS Continuum for...",
+   "summaryOriginal": null,
+   "url": "https://www.publickey1.jp/blog/26/aiawsazuregoogle_cloudaiaws_continuum_for_agents.html",
+   "source": "Publickey",
+   "region": "日本",
+   "categories": [
+    "製品・サービス"
+   ],
+   "publishedAt": "2026-12-02T15:53:35.000Z"
+  },
+  {
+   "title": "［速報］AWS、独自開発のオープンウェイトモデル「Amazon Ergo」公開。ソフトウェア開発やAIエージェント向けに最適化された推論モデル",
+   "titleOriginal": null,
+   "summary": "Amazon Web Services（AWS）は、米ラスベガスで11月30日から年次イベント「AWS re:Invent 2026」を開催中です。 日本時間12月2日未明に開催されたCEOキーノートにおいて、ソフトウェア開発やAIエージェ...",
+   "summaryOriginal": null,
+   "url": "https://www.publickey1.jp/blog/26/awsamazon_ergoai.html",
+   "source": "Publickey",
+   "region": "日本",
+   "categories": [
+    "製品・サービス",
+    "研究・技術",
+    "開発者向け"
+   ],
+   "publishedAt": "2026-12-01T20:43:56.000Z"
+  },
+  {
+   "title": "次世代のコグニティブ・ネットワークの構築",
+   "titleOriginal": "Building the next cognitive network",
+   "summary": "何十年もの間、従来の2進法による計算は、現代のデジタル技術の基盤となってきました。この決定論的で規則に基づいたシステムは、極めて正確かつ予測可能であり、数学的論理、表計算、データベース管理には最適です。しかし、今日のワークロードははるかに曖昧で、確率的であり……",
+   "summaryOriginal": "For decades, classical binary computing has formed the foundation of modern digital technology. This deterministic, rule-based system is highly precise and predictable—perfect for mathematical logic, spreadsheets, and database management. But today’s workloads are far more ambiguous and probabilisti…",
+   "url": "https://www.technologyreview.com/2026/12/01/1148615/building-the-next-cognitive-network/",
+   "source": "MIT Tech Review",
+   "region": "海外",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-12-01T15:00:00.000Z"
+  },
+  {
+   "title": "AIによる検知と対応で企業のセキュリティを確保する",
+   "titleOriginal": "Securing the enterprise with AI detection and response",
+   "summary": "営業マネージャーがAIエージェントに顧客向けブリーフィング資料の作成を依頼した。AIエージェントは社内ファイル、顧客関係管理（CRM）システム、メールのやり取りを検索し、生産性向上ツールを活用して結果を要約した。その結果は信憑性があるように見えるが、どのファイルや情報源、アプリが…",
+   "summaryOriginal": "A sales manager asks an AI agent to prepare a customer briefing. It searches internal files, the customer relationship management (CRM) system, and email threads, then invokes productivity tools and summarizes the results. The results look credible, but no one can explain which files, identities, ap…",
+   "url": "https://www.technologyreview.com/2026/12/01/1149847/securing-the-enterprise-with-ai-detection-and-response/",
+   "source": "MIT Tech Review",
+   "region": "海外",
+   "categories": [
+    "製品・サービス",
+    "ビジネス・投資"
+   ],
+   "publishedAt": "2026-12-01T13:00:00.000Z"
+  },
+  {
+   "title": "AIを活用した近代化により、企業ネットワークの重要性をさらに高める",
+   "titleOriginal": "Raising the stakes for enterprise networks with AI modernization",
+   "summary": "企業ネットワークは深刻な負荷にさらされています。各社が人工知能（AI）の導入を急ぐ中、この技術は急速にネットワークへの需要の最大の要因となりつつあります。そして今、エージェント型AIがその負荷をさらに増大させています。AIエージェントによって実行されるタスクは、従来のタスクに比べて推定450％ものネットワークトラフィックを発生させており…",
+   "summaryOriginal": "Enterprise networks are under severe strain. As companies rush to deploy artificial intelligence, the technology is quickly becoming the biggest source of demand on the network. Now, agentic AI is adding to the load. Tasks conducted by AI agents generate an estimated 450% more network traffic than t…",
+   "url": "https://www.technologyreview.com/2026/12/01/1148091/raising-the-stakes-for-enterprise-networks-with-ai-modernization/",
+   "source": "MIT Tech Review",
+   "region": "海外",
+   "categories": [
+    "ビジネス・投資"
+   ],
+   "publishedAt": "2026-12-01T12:00:00.000Z"
+  },
+  {
+   "title": "Anthropicによる衝撃的な暗号技術のブレークスルーは、実のところまあまあ良いものだと思います",
+   "titleOriginal": "Anthropic’s bombshell cryptography breakthrough is kind of fine, actually",
+   "summary": "Anthropic社は、量子コンピュータによる攻撃からデータを保護するために設計されたアルゴリズムに重要な影響を及ぼす可能性のある、ある種の暗号技術における新たな画期的な成果を発表した。このニュースは、AIやセキュリティの研究者の間で、e…における「衝撃的な」ブレークスルーについて数日にわたり憶測が飛び交っていたことを受けて報じられたものである。",
+   "summaryOriginal": "Anthropic has published new breakthroughs in a form of cryptography that has potential implications for algorithms designed to secure data against attacks run on quantum computers. The news, which comes after days of speculation among AI and security researchers about a “bombshell” breakthrough in e…",
+   "url": "https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/",
+   "source": "MIT Tech Review",
+   "region": "海外",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-12-01T10:25:16.000Z"
+  },
+  {
+   "title": "［速報］AWS、数学的に厳密なデバッグを行える「Project C2」発表。AIエージェントに仕様とコードからLeanコードを生成させて論理的に検証",
+   "titleOriginal": null,
+   "summary": "Amazon Web Servicesは、米ラスベガスで11月30日から開催中の年次イベント「AWS re:Invent 2026」で、AIエージェントと数学的な論理の検証を用いて、非常に稀にしか発生しないようなバグであっても発見し修正する...",
+   "summaryOriginal": null,
+   "url": "https://www.publickey1.jp/blog/26/awsproject_c2ailean.html",
+   "source": "Publickey",
+   "region": "日本",
+   "categories": [
+    "製品・サービス",
+    "開発者向け"
+   ],
+   "publishedAt": "2026-12-01T06:09:38.000Z"
+  },
+  {
+   "title": "AIのおかげで、数学における最大の難題が解明された。さて、次は？",
+   "titleOriginal": "AI has helped crack the No. 1 problem in math. What now?",
+   "summary": "この記事は、AIに関する週刊ニュースレター『The Algorithm』に最初に掲載されたものです。このような記事をいち早くメールでお受け取りになりたい方は、こちらからご登録ください。先週、英国の国会議事堂で開催された会議で、フィールズ賞（最も権威ある…）を受賞したケンブリッジ大学の数学者、ティモシー・ガウアーズ氏は…",
+   "summaryOriginal": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. At a conference in the UK’s Houses of Parliament last week, Timothy Gowers, a mathematician at the University of Cambridge who won the Fields Medal (the most pres…",
+   "url": "https://www.technologyreview.com/2026/11/30/1150179/ai-has-helped-crack-the-no-1-problem-in-math-what-now/",
+   "source": "MIT Tech Review",
+   "region": "海外",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-11-30T18:19:07.000Z"
+  },
+  {
+   "title": "暗号化に対するAIの潜在的な脅威について、知っておくべきことは以下の通りです",
+   "titleOriginal": "Here’s what you need to know about AI’s potential threat to encryption",
+   "summary": "『MIT Technology Review』が解説：当誌のライター陣が、複雑で入り組んだ科学技術の世界を解きほぐし、今後の動向を理解するお手伝いをします。このシリーズのその他の記事はこちらからご覧いただけます。ある最先端の研究室が、大きな数を因数分解することをはるかに容易にする数学的なブレークスルーを秘めているとの噂があります…",
+   "summaryOriginal": "MIT Technology Review Explains: Let our writers untangle the complex, messy world of science and technology to help you understand what’s coming next. You can read more from the series here. A frontier lab is rumored to be sitting on a mathematical breakthrough that makes factoring large numbers far…",
+   "url": "https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/",
+   "source": "MIT Tech Review",
+   "region": "海外",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-11-30T16:40:30.000Z"
+  },
+  {
+   "title": "［速報］AWSがAIネイティブなOffice製品群「Quick Docs」「Quick Sheets」「Quick Slides」発表",
+   "titleOriginal": null,
+   "summary": "Amazon Web Servicesは、AIネイティブなOffice製品群として、ワードプロセッサの「Quick Docs」、スプレッドシートの「Quick Sheets」、プレゼンテーションツールの「Quick Slides」を発表しま...",
+   "summaryOriginal": null,
+   "url": "https://www.publickey1.jp/blog/26/awsaiofficequick_docsquick_sheetsquick_slides.html",
+   "source": "Publickey",
+   "region": "日本",
+   "categories": [
+    "製品・サービス"
+   ],
+   "publishedAt": "2026-11-30T15:38:48.000Z"
+  },
+  {
+   "title": "チューリッヒ大都市圏：物理AIの最先端研究拠点",
+   "titleOriginal": "Greater Zurich: A frontier lab for physical AI",
+   "summary": "チューリッヒを拠点とするスタートアップ「Enact Intelligence」は先ごろ、AIの先駆者であるヤン・ルカン氏、MistralのCEOアーサー・メンシュ氏、Hugging Faceの共同創業者トーマス・ウルフ氏らの出資を受け、3,000万ドルのプレシードラウンドを完了した。同社が注力しているのは、ロボットに触覚を与えることだ。ロボットはコップを一瞬で認識できるが、それを…",
+   "summaryOriginal": "Zurich-based startup Enact Intelligence recently closed a $30 million pre-seed round backed by AI pioneer Yann LeCun, Mistral CEO Arthur Mensch, and Hugging Face co-founder Thomas Wolf. Their bet is giving robots a sense of touch. A robot can recognize a drinking glass in a split second, but knowing…",
+   "url": "https://www.technologyreview.com/2026/11/30/1148915/greater-zurich-a-frontier-lab-for-physical-ai/",
+   "source": "MIT Tech Review",
+   "region": "海外",
+   "categories": [
+    "研究・技術"
+   ],
+   "publishedAt": "2026-11-30T13:00:00.000Z"
+  },
+  {
+   "title": "AIは私たちから学びます。では、私たちはAIからどのように学べばよいのでしょうか？",
+   "titleOriginal": "AI learns from us. How can we learn from AI?",
+   "summary": "「データは私たちを裏切っているのか？」――AI担当記者グレース・ハッキンズが、AIが科学を根本的に変えつつある実態を探った、受賞歴のある書籍企画書で解明しようとしたのは、まさにこの問いだった。その成果として生まれた著書『The Prediction Revolution: AI and the Future of Science』が、12月3日に米国で発売される。私は…",
+   "summaryOriginal": "“Is data failing us?” That was the question AI reporter Grace Huckins set out to answer in their award-winning book proposal, which explored how AI was fundamentally changing science. The resulting book, The Prediction Revolution: AI and the Future of Science is coming out on December 3 in the US. I…",
+   "url": "https://www.technologyreview.com/2026/11/30/1149877/ai-learns-from-us-how-can-we-learn-from-ai/",
+   "source": "MIT Tech Review",
+   "region": "海外",
+   "categories": [
+    "その他"
+   ],
+   "publishedAt": "2026-11-30T10:00:00.000Z"
+  }
+ ]
+}
