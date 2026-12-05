@@ -7,7 +7,6 @@
     { "id": "publickey", "name": "Publickey",       "region": "日本", "url": "https://www.publickey1.jp/atom.xml", "aiOnly": true },
     { "id": "techcrunch","name": "TechCrunch",      "region": "海外", "url": "https://techcrunch.com/category/artificial-intelligence/feed/", "aiOnly": false },
     { "id": "mit",       "name": "MIT Tech Review", "region": "海外", "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed/", "aiOnly": false },
-    { "id": "venturebeat","name": "VentureBeat",    "region": "海外", "url": "https://venturebeat.com/feed/", "aiOnly": true },
     { "id": "verge",     "name": "The Verge",       "region": "海外", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", "aiOnly": false }
   ],
   "aiKeywords": [
