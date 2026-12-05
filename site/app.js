@@ -177,7 +177,7 @@ function render() {
   app.innerHTML = `
     <header class="head">
       <div class="logo" aria-hidden="true">AI</div>
-      <div class="htxt"><h1>AIニュース</h1><p class="lead">国内・海外のAIニュースを毎時あつめて日本語で</p></div>
+      <div class="htxt"><h1>AIニュース</h1><p class="lead">国内・海外のAIニュースを3時間ごとにあつめて日本語で</p></div>
       ${updHtml}
     </header>
     <div class="bar">

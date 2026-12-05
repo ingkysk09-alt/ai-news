@@ -1,13 +1,13 @@
 # =====================================================================
 # 自動収集と公開の設定（GitHub Actions）
-# 1時間ごとに scripts/collect.js を動かしてニュースを集め、
+# 3時間ごとに scripts/collect.js を動かしてニュースを集め、
 # site フォルダの中身を GitHub Pages に公開する。
 # =====================================================================
 name: ニュースを集めて公開
 
 on:
   schedule:
-    - cron: "7 * * * *"   # 毎時7分に実行（時刻は世界標準時。混み合う0分を避けている）
+    - cron: "7 */3 * * *" # 3時間ごとの7分に実行（世界標準時の0時・3時…＝日本時間の9時・12時・15時…。混み合う0分を避けている）
   workflow_dispatch:       # 「Run workflow」ボタンで手動でも動かせる
   push:
     branches: [main]       # ファイルを更新したときにも動かす
@@ -27,19 +27,19 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
       - name: ファイルを取り出す
         uses: actions/checkout@v6
 
       - name: Node.js を用意する
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
       - name: Pages の設定を読む
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: ニュースを集める
         env:
@@ -59,10 +59,22 @@ jobs:
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
 
       - name: 公開するファイルをまとめる
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site
 
+      # ときどき GitHub 側の準備が間に合わず「まとめたファイルが見つからない」と
+      # 失敗することがある。そのときは止めずに、30秒待ってもう一度だけ公開する
       - name: GitHub Pages に公開する
         id: deployment
-        uses: actions/deploy-pages@v4
+        continue-on-error: true   # 失敗しても次の「もう一度」に進む
+        uses: actions/deploy-pages@v5
+
+      - name: 少し待つ（1回目が失敗したときだけ）
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+
+      - name: もう一度公開する（1回目が失敗したときだけ）
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5

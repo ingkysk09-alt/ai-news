@@ -1,6 +1,6 @@
 # AIニュース（自動収集ダッシュボード）
 
-国内・海外のAI関連ニュースを1時間ごとに自動で集め、スマホで見られる1枚のページに表示します。
+国内・海外のAI関連ニュースを3時間ごとに自動で集め、スマホで見られる1枚のページに表示します。
 海外記事のタイトルと概要文は DeepL で日本語に訳します。
 
 ## フォルダの中身
@@ -13,11 +13,11 @@
 | `site/news.json` | 集めたニュース（自動で作られるので、手で作らなくてよい） |
 | `config/config.json` | 設定。集めるサイト、AI記事に絞る言葉、カテゴリの言葉、残す日数と件数 |
 | `scripts/collect.js` | ニュースを集めて翻訳し、`site/news.json` を作るプログラム（Node.js） |
-| `.github/workflows/collect.yml` | 「1時間ごとに collect.js を動かして公開する」というGitHubへの指示 |
+| `.github/workflows/collect.yml` | 「3時間ごとに collect.js を動かして公開する」というGitHubへの指示 |
 
 ## 動くしくみ
 
-1. GitHub Actions（GitHubの自動実行機能）が毎時7分ごろに `scripts/collect.js` を動かす
+1. GitHub Actions（GitHubの自動実行機能）が3時間ごと（日本時間の0時・3時・6時…の7分ごろ）に `scripts/collect.js` を動かす
 2. 前回公開した `news.json` を読み、訳済みのタイトルは引き継ぐ（同じ文を訳し直さない）
 3. 各サイトのRSSを読み、AI記事に絞り、カテゴリをつけ、新しい海外記事だけDeepLで訳す
 4. `site` フォルダの中身を GitHub Pages（GitHubの無料公開機能）に公開する
@@ -46,7 +46,7 @@
 2. 1〜2分で緑のチェックになれば成功。「Settings」→「Pages」に表示されるURL（例：`https://ユーザー名.github.io/ai-news/`）を開く
 3. スマホでそのURLを開き、ホーム画面に追加しておくと便利です
 
-以降は何もしなくても1時間ごとに更新されます。
+以降は何もしなくても3時間ごとに更新されます。
 
 ## 設定を変えたいとき（`config/config.json`）
 
