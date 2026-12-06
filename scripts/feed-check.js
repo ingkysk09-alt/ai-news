@@ -1,18 +1,7 @@
 // 一時的な確認用：RSSのURLが取れるかと、最近のタイトルを表示する
 const urls = [
-  'https://openai.com/news/rss.xml',
-  'https://www.suzukikenichi.com/blog/feed/',
-  'https://developers.google.com/search/blog/feed.xml',
-  'https://webtan.impress.co.jp/rss.xml',
-  'https://markezine.jp/rss/new/20/index.xml',
-  'https://www.fsa.go.jp/fsaNewsListAll_rss2.xml',
-  'https://www.jpcert.or.jp/rss/jpcert.rdf',
-  'https://www.jpcert.or.jp/rss/jpcert-all.rdf',
-  'https://www.antiphishing.jp/rss.xml',
-  'https://www.antiphishing.jp/news/rss.xml',
-  'https://www.antiphishing.jp/feed',
-  'https://www.antiphishing.jp/news/alert/index.xml',
-  'https://www.antiphishing.jp/'
+  'https://www.antiphishing.jp/atom.xml',
+  'https://www.antiphishing.jp/news/alert/atom.xml'
 ];
 (async () => {
   for (const u of urls) {

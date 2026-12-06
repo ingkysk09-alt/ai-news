@@ -1,6 +1,7 @@
 // =====================================================================
-// AIニュースの画面
+// AI・Webニュースの画面
 // news.json（自動収集の結果）を読み込んで、記事の一覧を表示する。
+// 上の段で大きな分類（生成AI／Web／金融／セキュリティ）、下の段で小さな分類を選べる。
 // =====================================================================
 
 // ===== 設定 =====
@@ -8,12 +9,16 @@ const DATA_URL = 'news.json'; // 読み込むデータのファイル
 const PAGE = 20;              // 最初に見せる件数（「もっと見る」で20件ずつ増える）
 const NEW_MIN = 60;           // この分数以内の記事に「新着」をつける
 const STALE_HOURS = 3;        // 最終更新からこの時間がたったら「止まっているかも」と注意を出す
-const OTHER = 'その他';
+const ALL = 'すべて';
+// news.json に分類の一覧がないとき（古いデータ）に使う分類
+const DEFAULT_GROUPS = [{ name: '生成AI', subs: [] }, { name: 'Web', subs: [] }, { name: '金融', subs: [] }, { name: 'セキュリティ', subs: [] }];
+// 大きな分類ごとの色の名前（style.css の .g.ai などと対応）
+const GROUP_CLASS = { '生成AI': 'ai', 'Web': 'web', '金融': 'fin', 'セキュリティ': 'sec' };
 
 // ===== 画面の状態（いま選んでいるもの） =====
 const state = {
-  region: 'すべて',
-  cat: 'すべて',
+  group: ALL,  // 上の段で選んでいる大きな分類
+  sub: ALL,    // 下の段で選んでいる小さな分類
   q: '',
   limit: PAGE,
   status: 'loading', // loading（読み込み中）/ ok / error
@@ -50,12 +55,22 @@ const SOURCE_COLORS = {
   'ITmedia AI+': '#e4007f',
   'Publickey': '#2a7de1',
   'TechCrunch': '#0a9e01',
-  'MIT Tech Review': '#d6001c',
-  'VentureBeat': '#7b2cbf',
-  'The Verge': '#5200ff'
+  'The Verge': '#5200ff',
+  'OpenAI': '#10a37f',
+  '海外SEO情報ブログ': '#e8590c',
+  'Google検索セントラル': '#4285f4',
+  'Web担当者Forum': '#0b7285',
+  'MarkeZine': '#c2255c',
+  '金融庁': '#495057',
+  'JPCERT/CC': '#c92a2a',
+  'フィッシング対策協議会': '#862e9c'
 };
+// 国内の記事か（古いデータでは「日本」と書かれている）
+const isDomestic = a => a.region === '国内' || a.region === '日本';
+// 国内／海外のタグ
+const regionTag = a => isDomestic(a) ? '<span class="rg jp">国内</span>' : '<span class="rg en">海外</span>';
 function sourceBadge(a) {
-  const color = SOURCE_COLORS[a.source] || (a.region === '日本' ? '#3d4cff' : '#e5484d');
+  const color = SOURCE_COLORS[a.source] || (isDomestic(a) ? '#3d4cff' : '#e5484d');
   const initial = String(a.source || '?').trim().charAt(0).toUpperCase();
   return `<span class="av" style="--c:${color}" aria-hidden="true">${esc(initial)}</span><span class="src">${esc(a.source)}</span>`;
 }
@@ -66,8 +81,14 @@ function byKeyword(list) {
   const q = state.q.trim().toLowerCase();
   return list.filter(a => !q || `${a.title || ''} ${a.titleOriginal || ''}`.toLowerCase().includes(q));
 }
-const byRegion = (list, r) => list.filter(a => r === 'すべて' || a.region === r);
-const byCat = (list, c) => list.filter(a => c === 'すべて' || (a.categories || []).includes(c));
+const byGroup = (list, g) => list.filter(a => g === ALL || (a.groups || []).includes(g));
+const bySub = (list, c) => list.filter(a => c === ALL || (a.categories || []).includes(c));
+// 記事の分類タグ（大きな分類は色つき、小さな分類は灰色）
+function tagsHtml(a) {
+  const groups = (a.groups || []).map(g => `<span class="g ${GROUP_CLASS[g] || ''}">${esc(g)}</span>`).join('');
+  const subs = (a.categories || []).map(c => `<span class="cat">${esc(c)}</span>`).join('');
+  return (a.highlight ? '<span class="hl">★ 注目</span>' : '') + groups + subs;
+}
 
 // ===== 記事1件の表示 =====
 function itemHtml(a) {
@@ -78,28 +99,24 @@ function itemHtml(a) {
   const sum = showSummary(a);
   // 概要文が英語のまま（訳せなかった）なら lang="en" をつける
   const sumLang = !a.summary && a.summaryOriginal ? ' lang="en"' : '';
-  const flag = a.region === '日本' ? '<span class="rg jp">日本</span>' : '<span class="rg en">海外</span>';
   return `<li class="item"><a class="card" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener" data-i="${state.news.articles.indexOf(a)}">
     <span class="meta">
-      ${sourceBadge(a)}${flag}
+      ${sourceBadge(a)}${regionTag(a)}
       <span class="time num">${valid ? dateTime(d) : '日時不明'}${rel ? '・' + rel : ''}</span>
       ${isNew ? '<span class="new">NEW</span>' : ''}
     </span>
     <span class="ttl"${a.title ? '' : ' lang="en"'}>${esc(showTitle(a))}</span>
     ${a.title && a.titleOriginal ? `<span class="orig" lang="en">${esc(a.titleOriginal)}</span>` : ''}
     ${sum ? `<span class="sum"${sumLang}>${esc(sum)}</span>` : ''}
-    <span class="tags">
-      ${a.highlight ? '<span class="hl">★ 注目</span>' : ''}
-      ${(a.categories || []).map(c => `<span class="cat">${esc(c)}</span>`).join('')}
-    </span>
+    <span class="tags">${tagsHtml(a)}</span>
   </a></li>`;
 }
 
 // ===== 注目ニュースの欄（いちばん上に目立たせて出す） =====
 // 収集スクリプトが highlight をつけた記事を、点数（当たった言葉の数）の高い順に並べる。
-// 検索中やカテゴリを選んでいるときは、一覧に集中できるように出さない。
+// 検索中や分類を選んでいるときは、一覧に集中できるように出さない。
 function highlightHtml(list) {
-  if (state.q.trim() || state.cat !== 'すべて') return '';
+  if (state.q.trim() || state.group !== ALL) return '';
   const picks = list.filter(a => a.highlight)
     .sort((x, y) => (y.highlight.length - x.highlight.length) || (new Date(y.publishedAt) - new Date(x.publishedAt)));
   if (!picks.length) return '';
@@ -108,7 +125,7 @@ function highlightHtml(list) {
     const rel = isNaN(d) ? '' : ago(d);
     return `<li><a class="pcard p${i % 5}" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener" data-i="${state.news.articles.indexOf(a)}">
       <span class="rank num">${i + 1}</span>
-      <span class="meta">${sourceBadge(a)}${rel ? `<span class="time num">${rel}</span>` : ''}</span>
+      <span class="meta">${sourceBadge(a)}${regionTag(a)}${rel ? `<span class="time num">${rel}</span>` : ''}</span>
       <span class="ttl"${a.title ? '' : ' lang="en"'}>${esc(showTitle(a))}</span>
       <span class="why">${a.highlight.map(w => `<span>${esc(w)}</span>`).join('')}</span>
     </a></li>`;
@@ -129,7 +146,7 @@ function message(kind) {
     return `<div class="empty err" role="alert"><b>ニュースを読み込めませんでした</b>通信状態を確かめて、もう一度お試しください。${local}<br><button data-act="reload">もう一度読み込む</button></div>`;
   }
   if (kind === 'none') return `<div class="empty"><b>まだ記事がありません</b>自動収集が始まると、ここに新しい順で並びます。</div>`;
-  return `<div class="empty"><b>条件に合う記事はありません</b>キーワードやカテゴリを変えてみてください。<br><button data-act="reset">条件をすべてクリア</button></div>`;
+  return `<div class="empty"><b>条件に合う記事はありません</b>キーワードや分類を変えてみてください。<br><button data-act="reset">条件をすべてクリア</button></div>`;
 }
 
 // ===== 画面を組み立てる =====
@@ -146,23 +163,26 @@ function render() {
     updHtml = `<span class="upd${stale ? ' stale' : ''}"><i class="dot" aria-hidden="true"></i>${stale ? '更新が止まっているかも・' : ''}最終更新 <span class="num">${dateTime(updated)}</span></span>`;
   }
 
-  // キーワードで絞ったあと、タブごとの件数を数える
+  // キーワードで絞ったあと、上の段（大きな分類）ごとの件数を数える
   const hit = byKeyword(all).sort((x, y) => new Date(y.publishedAt) - new Date(x.publishedAt));
-  const tabs = ['すべて', '日本', '海外'].map(r => `<button role="tab" data-region="${r}" aria-selected="${state.region === r}">${r}<span class="cnt num">${all.length ? byRegion(hit, r).length : ''}</span></button>`).join('');
+  const groups = (news && Array.isArray(news.groups) && news.groups.length) ? news.groups : DEFAULT_GROUPS;
+  const tabs = [{ name: ALL }, ...groups].map(g => `<button role="tab" data-group="${esc(g.name)}" aria-selected="${state.group === g.name}">${esc(g.name)}<span class="cnt num">${all.length ? byGroup(hit, g.name).length : ''}</span></button>`).join('');
 
-  // カテゴリのボタン（いまの地域・キーワードで何件あるかも出す）
-  const inRegion = byRegion(hit, state.region);
-  const catNames = ['すべて', ...((news && news.categories) || []), OTHER];
-  const cats = catNames.map(c => `<button data-cat="${esc(c)}" aria-pressed="${state.cat === c}">${esc(c)}<span class="cnt num">${all.length ? byCat(inRegion, c).length : ''}</span></button>`).join('');
-  const rows = byCat(inRegion, state.cat);
+  // 下の段（小さな分類）のボタン。小さな分類がある大きな分類を選んだときだけ出す
+  const inGroup = byGroup(hit, state.group);
+  const current = groups.find(g => g.name === state.group);
+  const subNames = current && current.subs && current.subs.length ? [ALL, ...current.subs] : [];
+  const subs = subNames.map(c => `<button data-sub="${esc(c)}" aria-pressed="${state.sub === c}">${esc(c)}<span class="cnt num">${all.length ? bySub(inGroup, c).length : ''}</span></button>`).join('');
+  const rows = bySub(inGroup, state.sub);
+  const listTitle = state.group === ALL ? '新着順' : `${state.sub !== ALL ? state.sub : state.group}の新着`;
   const shown = rows.slice(0, state.limit);
 
   let body;
   if (state.status !== 'ok') body = message(state.status);
   else if (!all.length) body = message('none');
   else if (!rows.length) body = message('zero');
-  else body = highlightHtml(inRegion) + (state.q.trim() ? `<p class="info">「${esc(state.q.trim())}」の検索結果：<span class="num">${rows.length}</span>件</p>` : '')
-    + `<div class="sec-h"><h2>新着順</h2><span class="sub num">${rows.length}件</span></div><ul class="list">${shown.map(itemHtml).join('')}</ul>`
+  else body = highlightHtml(inGroup) + (state.q.trim() ? `<p class="info">「${esc(state.q.trim())}」の検索結果：<span class="num">${rows.length}</span>件</p>` : '')
+    + `<div class="sec-h"><h2>${esc(listTitle)}</h2><span class="sub num">${rows.length}件</span></div><ul class="list">${shown.map(itemHtml).join('')}</ul>`
     + (rows.length > shown.length ? `<button class="more" data-act="more">もっと見る（残り<span class="num">${rows.length - shown.length}</span>件）</button>` : '');
 
   // 取れなかったサイトがあれば、いちばん下にお知らせを出す
@@ -177,18 +197,18 @@ function render() {
   app.innerHTML = `
     <header class="head">
       <div class="logo" aria-hidden="true">AI</div>
-      <div class="htxt"><h1>AIニュース</h1><p class="lead">国内・海外のAIニュースを3時間ごとにあつめて日本語で</p></div>
+      <div class="htxt"><h1>AI・Webニュース</h1><p class="lead">生成AI・Web・金融・セキュリティの新着を3時間ごとにあつめて日本語で</p></div>
       ${updHtml}
     </header>
     <div class="bar">
-      <div class="tabs" role="tablist" aria-label="地域">${tabs}</div>
-      <div class="cats" aria-label="カテゴリ">${cats}</div>
-      <div class="sbox"><input id="q" type="search" placeholder="キーワードで探す（例：LLM）" value="${esc(state.q)}" aria-label="キーワード検索">
+      <div class="tabs" role="tablist" aria-label="大きな分類">${tabs}</div>
+      ${subs ? `<div class="cats" aria-label="小さな分類">${subs}</div>` : ''}
+      <div class="sbox"><input id="q" type="search" placeholder="キーワード（例：Claude、GA4）" value="${esc(state.q)}" aria-label="キーワード検索">
         ${state.q ? '<button class="x" data-act="clear" aria-label="検索をクリア">×</button>' : ''}</div>
     </div>
     ${body}
     ${failNote}
-    <p class="note">海外記事のタイトルと概要文は DeepL による自動翻訳です。記事をタップすると元のサイトが開きます。</p>`;
+    <p class="note">海外記事のタイトルと概要文は DeepL による自動翻訳です。記事をタップすると詳細が開き、そこから元のサイトを読めます。</p>`;
 
   if (typing) { const q = document.getElementById('q'); q.focus(); q.setSelectionRange(pos, pos); }
 }
@@ -204,13 +224,13 @@ function openDetail(a) {
   const sumLang = !a.summary && a.summaryOriginal ? ' lang="en"' : '';
   detail.querySelector('.sheet').innerHTML = `
     <div class="grab" aria-hidden="true"></div>
-    <div class="meta">${sourceBadge(a)}${a.region === '日本' ? '<span class="rg jp">日本</span>' : '<span class="rg en">海外</span>'}
+    <div class="meta">${sourceBadge(a)}${regionTag(a)}
       <span class="time num">${valid ? dateTime(d) : '日時不明'}${valid && ago(d) ? '・' + ago(d) : ''}</span></div>
     <h2 class="dttl" id="detail-title"${a.title ? '' : ' lang="en"'}>${esc(showTitle(a))}</h2>
     ${a.title && a.titleOriginal ? `<p class="orig" lang="en">${esc(a.titleOriginal)}</p>` : ''}
     <div class="dsum"${sumLang}>${sum ? esc(sum) : '<span class="none">このサイトは概要文を配信していません。元の記事で内容を確かめてください。</span>'}</div>
     ${a.region === '海外' && a.summary ? '<p class="credit">概要文はサイトの説明文を DeepL で自動翻訳したものです</p>' : ''}
-    <div class="tags">${a.highlight ? '<span class="hl">★ 注目</span>' : ''}${(a.categories || []).map(c => `<span class="cat">${esc(c)}</span>`).join('')}</div>
+    <div class="tags">${tagsHtml(a)}</div>
     <div class="dact">
       <a class="go" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">元の記事を読む ↗</a>
       <button class="close" data-act="close-detail">閉じる</button>
@@ -255,9 +275,10 @@ app.addEventListener('click', e => {
   }
   const t = e.target.closest('button');
   if (!t) return;
-  if (t.dataset.region) { state.region = t.dataset.region; state.limit = PAGE; render(); scrollTo(0, 0); }
-  if (t.dataset.cat) { state.cat = t.dataset.cat; state.limit = PAGE; render(); }
-  if (t.dataset.act === 'reset') { state.q = ''; state.cat = 'すべて'; state.region = 'すべて'; state.limit = PAGE; render(); }
+  // 大きな分類を変えたら、小さな分類は「すべて」に戻す
+  if (t.dataset.group) { state.group = t.dataset.group; state.sub = ALL; state.limit = PAGE; render(); scrollTo(0, 0); }
+  if (t.dataset.sub) { state.sub = t.dataset.sub; state.limit = PAGE; render(); }
+  if (t.dataset.act === 'reset') { state.q = ''; state.group = ALL; state.sub = ALL; state.limit = PAGE; render(); }
   if (t.dataset.act === 'more') { state.limit += PAGE; render(); }
   if (t.dataset.act === 'clear') { state.q = ''; state.limit = PAGE; render(); }
   if (t.dataset.act === 'reload') load();
