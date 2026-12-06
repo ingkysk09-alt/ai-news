@@ -24,7 +24,7 @@
         "SEO", "検索エンジン", "Google検索", "検索結果", "コアアップデート", "コア アップデート", "AIモード", "AI Overviews", "Search Console", "サーチコンソール", "GA4", "Google Analytics", "Googleアナリティクス", "アクセス解析", "Web解析",
         "A/Bテスト", "ABテスト", "CRO", "LPO", "EFO", "UX", "UI", "ユーザビリティ", "コンバージョン", "CVR", "フォーム", "ヒートマップ", "アクセシビリティ",
         "ブラウザ", "Chrome", "Safari", "Firefox", "CSS", "HTML", "JavaScript", "TypeScript", "WordPress", "CMS", "Webサイト", "ウェブサイト", "Web制作", "Webデザイン",
-        "代理店", "制作会社", "BPO", "デジタルマーケティング",
+        "代理店", "制作会社", "BPO", "デジタルマーケティング", "データ分析", "デザインツール",
         "Googlebot", "robots.txt", "structured data", "core update", "search ranking", "analytics", "A/B test", "conversion", "usability", "accessibility", "browser", "web development"
       ],
       "subs": [
@@ -48,7 +48,7 @@
   ],
 
   "excludeLists": {
-    "AI以外の話題": ["ロボット", "ロボ", "ロボティクス", "フィジカルAI", "ヒューマノイド", "自動運転", "半導体", "チップ", "ドローン", "量子", "データセンター", "工場", "製造", "生産", "Nvidia", "NVIDIA", "TSMC", "Jensen Huang", "Huang", "robot", "robots", "robotics", "humanoid", "self-driving", "autonomous vehicle", "robotaxi", "Waymo", "chip", "chips", "chipmaker", "semiconductor", "semiconductors", "drone", "drones", "quantum", "data center", "data centers", "compute"],
+    "AI以外の話題": ["ロボット", "ロボ", "ロボティクス", "フィジカルAI", "ヒューマノイド", "自動運転", "半導体", "チップ", "ドローン", "量子コンピュータ", "データセンター", "工場", "製造", "生産", "Nvidia", "NVIDIA", "TSMC", "Jensen Huang", "Huang", "robot", "robots", "robotics", "humanoid", "self-driving", "autonomous vehicle", "robotaxi", "Waymo", "chip", "chips", "chipmaker", "semiconductor", "semiconductors", "drone", "drones", "quantum computer", "quantum computing", "data center", "data centers", "compute"],
     "他社の事例": ["導入事例", "活用事例", "事例", "が導入", "導入した", "アプリ導入", "子会社化", "customer story", "case study", "^How ", "builds", "helps", "uses", "scales", "completes", "rethinking", "unlocks", "with Codex", "with ChatGPT"],
     "小さな資金調達": ["Series A", "Series B", "seed round", "pre-seed", "seed funding"],
     "告知・宣伝": ["プレゼント", "名様", "講座", "セミナー", "開催", "登壇", "受付中", "参加者募集", "飲み", "ボーナス", "手帳", "受賞", "ノミネート", "アワード", "Award", "ランキング", "お休み", "読者へご連絡", "Search Central Live", "speakers", "learning paths"],
@@ -68,8 +68,8 @@
     { "id": "publickey",  "name": "Publickey",            "region": "国内", "url": "https://www.publickey1.jp/atom.xml",                              "keep": "match", "matchGroups": ["ai", "web", "sec"], "exclude": ["AI以外の話題", "告知・宣伝"] },
     { "id": "suzuki",     "name": "海外SEO情報ブログ",    "region": "国内", "url": "https://www.suzukikenichi.com/blog/feed/",                         "keep": "all",   "mainGroup": "web", "exclude": ["告知・宣伝"] },
     { "id": "google",     "name": "Google検索セントラル", "region": "海外", "url": "https://developers.google.com/search/blog/feed.xml",               "keep": "all",   "mainGroup": "web", "exclude": ["告知・宣伝"] },
-    { "id": "webtan",     "name": "Web担当者Forum",       "region": "国内", "url": "https://webtan.impress.co.jp/rss.xml",                            "keep": "match", "mainGroup": "web", "exclude": ["告知・宣伝", "人事・決算"] },
-    { "id": "markezine",  "name": "MarkeZine",            "region": "国内", "url": "https://markezine.jp/rss/new/20/index.xml",                       "keep": "match", "matchGroups": ["ai", "web"], "mainGroup": "web", "exclude": ["告知・宣伝", "人事・決算", "他社の事例"] },
+    { "id": "webtan",     "name": "Web担当者Forum",       "region": "国内", "url": "https://webtan.impress.co.jp/rss.xml",                            "keep": "match", "matchGroups": ["web", "ai"], "addWords": ["AI", "エージェント"], "mainGroup": "web", "exclude": ["告知・宣伝", "人事・決算"] },
+    { "id": "markezine",  "name": "MarkeZine",            "region": "国内", "url": "https://markezine.jp/rss/new/20/index.xml",                       "keep": "match", "matchGroups": ["ai", "web"], "addWords": ["AI", "エージェント"], "mainGroup": "web", "exclude": ["告知・宣伝", "人事・決算", "他社の事例"] },
     { "id": "fsa",        "name": "金融庁",               "region": "国内", "url": "https://www.fsa.go.jp/fsaNewsListAll_rss2.xml",                   "keep": "match", "mainGroup": "fin", "include": ["AI", "人工知能", "生成AI", "デジタル", "DX", "広告", "表示", "サイバー", "セキュリティ", "フィッシング", "不正アクセス", "詐欺", "システム", "インターネット", "オンライン"] },
     { "id": "jpcert",     "name": "JPCERT/CC",            "region": "国内", "url": "https://www.jpcert.or.jp/rss/jpcert.rdf",                         "keep": "all",   "mainGroup": "sec", "exclude": ["定期レポート"] },
     { "id": "antiphishing", "name": "フィッシング対策協議会", "region": "国内", "url": "https://www.antiphishing.jp/atom.xml",                         "keep": "match", "mainGroup": "sec", "include": ["銀行", "信用金庫", "信金", "信用組合", "証券", "保険", "生命", "損保", "金融", "ネットバンキング", "バンキング", "クレジットカード", "カード会社", "信販", "決済"] }

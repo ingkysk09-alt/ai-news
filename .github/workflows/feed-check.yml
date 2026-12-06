@@ -16,3 +16,8 @@ jobs:
         env:
           DEBUG_FILTER: "1"
         run: node scripts/collect.js
+      - name: 試した結果を保存する
+        uses: actions/upload-artifact@v4
+        with:
+          name: news-json
+          path: site/news.json

@@ -209,7 +209,7 @@ function matchesAny(text, words) {
 //   2. keep が "all" のサイトは、外す言葉に当たらなければすべて残す
 //   3. 金融機関の言葉と AI の言葉（financeAiWords）の両方がある記事は残す
 //   4. keep が "match" のサイトは、残す言葉に当たった記事だけ残す
-//      残す言葉は include があればそれ、なければ分類（mainGroup・matchGroups）の言葉
+//      残す言葉は include があればそれ、なければ分類（mainGroup・matchGroups）の言葉＋addWords
 // ---------------------------------------------------------------------
 function shouldKeep(site, title, config) {
   const lists = config.excludeLists || {};
@@ -222,7 +222,7 @@ function shouldKeep(site, title, config) {
   // 金融機関とAIの両方の言葉がある記事は、どのサイトでも残す（金融機関のAI活用は大事な情報のため）
   if (matchesAny(title, config.exceptWords || []) && matchesAny(title, config.financeAiWords || [])) return { ok: true };
   const ids = site.matchGroups || [site.mainGroup];
-  const words = site.include || config.groups.filter(g => ids.includes(g.id)).flatMap(g => g.words);
+  const words = site.include || config.groups.filter(g => ids.includes(g.id)).flatMap(g => g.words).concat(site.addWords || []);
   return matchesAny(title, words) ? { ok: true } : { ok: false, why: '残す言葉に当たらない' };
 }
 
