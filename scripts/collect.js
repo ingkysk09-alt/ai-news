@@ -4,13 +4,16 @@
 // GitHub Actions（GitHubの自動実行機能）が3時間ごとにこのファイルを動かす。
 // やること：
 //   1. config/config.json に書いたサイトのRSS（更新情報）を読みに行く
-//   2. AIに関係する記事だけを残し、カテゴリを自動でつける
+//   2. サイトごとの決まり（残す言葉・外す言葉）で記事を絞る
 //   3. 海外記事のタイトルと概要文を DeepL で日本語に訳す（訳済みは訳し直さない）
+//   3-2. 大きな分類（生成AI／Web／金融／セキュリティ）と小さな分類を自動でつける
 //   4. 結果を site/news.json に書き出す（画面はこのファイルを読んで表示する）
 //
 // 追加のライブラリは使わず、Node.js（バージョン20以上）だけで動く。
 // 手元で試すとき：ターミナルでこのフォルダの1つ上に移動して
 //   node scripts/collect.js
+// どの記事を残し、どれを外したかを見たいときは、次のように動かす
+//   DEBUG_FILTER=1 node scripts/collect.js
 // =====================================================================
 
 const fs = require('fs');
@@ -23,6 +26,9 @@ const OUTPUT_FILE = path.join(ROOT, 'site', 'news.json');
 // DeepL のAPIキー（翻訳サービスを使うための合言葉）。
 // コードには書かず、GitHub の Secrets（秘密の値の保管場所）から受け取る。
 const DEEPL_API_KEY = process.env.DEEPL_API_KEY || '';
+
+// 1 にすると、記事ごとに「残す／外す」の判定を画面に書き出す（言葉のリストを調整するとき用）
+const DEBUG = process.env.DEBUG_FILTER === '1';
 
 // 前回の news.json の場所。訳済みのタイトルや、取れなかったサイトの記事を引き継ぐのに使う。
 // 公開中のページ（GitHub Pages）から読む。手元で試すときは site/news.json を読む。
@@ -45,13 +51,8 @@ async function main() {
   for (const site of config.sites) {
     try {
       const xml = await fetchText(site.url);
-      let items = parseFeed(xml);
+      const items = parseFeed(xml);
       if (items.length === 0) throw new Error('記事が1件も読み取れませんでした');
-
-      // AI以外の記事も多いサイトは、タイトルの言葉で絞る
-      if (site.aiOnly) {
-        items = items.filter(it => matchesAny(it.title, config.aiKeywords));
-      }
 
       let count = 0;
       for (const it of items) {
@@ -59,6 +60,10 @@ async function main() {
         // 公開日時がない記事は、前回見つけた時刻（はじめてなら今）を使う
         const published = it.date || (old && old.publishedAt) || now.toISOString();
         if (new Date(published).getTime() < oldest) continue; // 古すぎる記事は入れない
+        // サイトごとの決まりで、残すかどうかを決める（翻訳の前に絞るので、翻訳の文字数も減る）
+        const keep = shouldKeep(site, it.title, config);
+        if (DEBUG) console.log(`  ${keep.ok ? '残す' : '外す'}｜${site.name}｜${it.title}${keep.ok ? '' : `（${keep.why}）`}`);
+        if (!keep.ok) continue;
         articles.push(makeArticle(site, it, published, old, config));
         count++;
       }
@@ -67,6 +72,7 @@ async function main() {
     } catch (err) {
       // 取れなかったサイトは、前回の記事をそのまま残す
       const kept = previous.articles.filter(a => a.source === site.name && new Date(a.publishedAt).getTime() >= oldest);
+      for (const a of kept) a.region = site.region; // 古いデータの「日本」を「国内」にそろえる
       articles.push(...kept);
       sources.push({ name: site.name, region: site.region, ok: false, count: kept.length });
       console.log(`× ${site.name}：取得できませんでした（${err.message}）。前回の${kept.length}件を残します`);
@@ -81,8 +87,13 @@ async function main() {
   // --- 3. まだ訳していない海外記事を翻訳する ---
   await translateArticles(kept);
 
-  // --- 4. カテゴリをつける（訳したあとの日本語タイトルも使う） ---
-  for (const a of kept) a.categories = classify(a, config.categories);
+  // --- 4. 分類をつける（訳したあとの日本語タイトルと、原文タイトルの両方を見る） ---
+  const siteByName = new Map(config.sites.map(s => [s.name, s]));
+  for (const a of kept) {
+    const result = classify(a, siteByName.get(a.source), config);
+    a.groups = result.groups;
+    a.categories = result.categories;
+  }
 
   // --- 4-2. 注目ニュースを選ぶ（注目ワードに多く当たった、新しい記事） ---
   markHighlights(kept, config.highlight, now);
@@ -93,7 +104,8 @@ async function main() {
   const anyOk = sources.some(s => s.ok);
   const output = {
     updatedAt: anyOk ? now.toISOString() : (previous.updatedAt || null),
-    categories: config.categories.map(c => c.name),
+    // 画面が分類のボタンを作るための一覧（大きな分類と、その中の小さな分類）
+    groups: config.groups.map(g => ({ name: g.name, subs: (g.subs || []).map(s => s.name) })),
     sources,
     articles: kept
   };
@@ -107,12 +119,12 @@ async function main() {
 // ---------------------------------------------------------------------
 function makeArticle(site, it, published, old, config) {
   const summary = shorten(it.summary, config.summaryMaxLength);
-  if (site.region === '日本') {
+  if (site.region !== '海外') {
     return {
       title: it.title, titleOriginal: null,
       summary: summary || null, summaryOriginal: null,
       url: it.url, source: site.name, region: site.region,
-      categories: [], publishedAt: published
+      groups: [], categories: [], publishedAt: published
     };
   }
   // 海外記事：前回訳したものがあればそれを使う（同じ原文のときだけ）
@@ -124,7 +136,7 @@ function makeArticle(site, it, published, old, config) {
     summary: sameSummary ? old.summary : null,     // 概要文の日本語訳
     summaryOriginal: summary || null,              // 概要文の原文（訳せなかったときに表示する）
     url: it.url, source: site.name, region: site.region,
-    categories: [], publishedAt: published
+    groups: [], categories: [], publishedAt: published
   };
 }
 
@@ -176,10 +188,12 @@ async function translateArticles(list) {
 // 言葉の一致を調べる
 // 英語の言葉は単語として一致したときだけ（「AI」が「said」に一致しないように）
 // 日本語の言葉は、文の中に含まれていれば一致
+// 先頭に「^」をつけた言葉は、タイトルがその言葉で始まるときだけ一致（例：「^How 」）
 // ---------------------------------------------------------------------
 function matchesAny(text, words) {
   const t = String(text || '');
   return words.some(w => {
+    if (w.startsWith('^')) return t.startsWith(w.slice(1));
     if (/^[\x00-\x7F]+$/.test(w)) {
       const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       return new RegExp(`(^|[^A-Za-z0-9])${escaped}($|[^A-Za-z0-9])`, 'i').test(t);
@@ -188,11 +202,41 @@ function matchesAny(text, words) {
   });
 }
 
-// タイトル（日本語訳と原文の両方）の言葉でカテゴリを決める。当てはまらなければ「その他」
-function classify(a, categories) {
+// ---------------------------------------------------------------------
+// 記事を残すかどうかを、サイトごとの決まりで判断する
+//   1. 外す言葉（exclude で選んだリスト）に当たったら外す。
+//      ただし金融機関の言葉（exceptWords）も入っていれば、例外として残す
+//   2. keep が "all" のサイトは、外す言葉に当たらなければすべて残す
+//   3. 金融機関の言葉と AI の言葉（financeAiWords）の両方がある記事は残す
+//   4. keep が "match" のサイトは、残す言葉に当たった記事だけ残す
+//      残す言葉は include があればそれ、なければ分類（mainGroup・matchGroups）の言葉＋addWords
+// ---------------------------------------------------------------------
+function shouldKeep(site, title, config) {
+  const lists = config.excludeLists || {};
+  for (const name of site.exclude || []) {
+    if (matchesAny(title, lists[name] || []) && !matchesAny(title, config.exceptWords || [])) {
+      return { ok: false, why: `外す言葉：${name}` };
+    }
+  }
+  if (site.keep === 'all') return { ok: true };
+  // 金融機関とAIの両方の言葉がある記事は、どのサイトでも残す（金融機関のAI活用は大事な情報のため）
+  if (matchesAny(title, config.exceptWords || []) && matchesAny(title, config.financeAiWords || [])) return { ok: true };
+  const ids = site.matchGroups || [site.mainGroup];
+  const words = site.include || config.groups.filter(g => ids.includes(g.id)).flatMap(g => g.words).concat(site.addWords || []);
+  return matchesAny(title, words) ? { ok: true } : { ok: false, why: '残す言葉に当たらない' };
+}
+
+// ---------------------------------------------------------------------
+// 分類をつける
+// 大きな分類：サイトの mainGroup（必ずつく）＋ タイトルに言葉が当たった分類
+// 小さな分類：つけた大きな分類の中で、言葉が当たったもの（当たらなければ空）
+// 1つの記事が複数の分類に入ることもある
+// ---------------------------------------------------------------------
+function classify(a, site, config) {
   const text = `${a.title || ''} ${a.titleOriginal || ''}`;
-  const hits = categories.filter(c => matchesAny(text, c.words)).map(c => c.name);
-  return hits.length ? hits : ['その他'];
+  const hit = config.groups.filter(g => (site && g.id === site.mainGroup) || matchesAny(text, g.words));
+  const categories = hit.flatMap(g => (g.subs || []).filter(s => matchesAny(text, s.words)).map(s => s.name));
+  return { groups: hit.map(g => g.name), categories: [...new Set(categories)] };
 }
 
 // ---------------------------------------------------------------------
@@ -340,7 +384,7 @@ function guessPagesUrl() {
 }
 
 // テストのために一部の関数を外から使えるようにする
-module.exports = { main, parseFeed, matchesAny, classify, markHighlights, cleanText, shorten };
+module.exports = { main, parseFeed, matchesAny, shouldKeep, classify, markHighlights, cleanText, shorten };
 
 // 直接実行されたときだけ収集を始める
 if (require.main === module) {

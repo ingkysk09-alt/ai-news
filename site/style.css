@@ -1,4 +1,4 @@
-/* AIニュースの見た目（色・文字・余白）。色は最初の :root でまとめて変えられる */
+/* AI・Webニュースの見た目（色・文字・余白）。色は最初の :root でまとめて変えられる */
 /* VOICE 朝の数分で新着をざっと見る、今どきのニュースアプリ
    IDEA ニュースアプリのホーム：上に注目の大きなカード、下に新着のカード一覧
    PICTURE 横にスワイプできる注目カード（色つき）と、サイトごとの色の丸アイコン
@@ -18,9 +18,14 @@
   --chip:light-dark(#eceefa,#20233a);
   --brand:light-dark(#4f46e5,#8b85ff);  /* 主役の色（藍紫） */
   --brand-ink:light-dark(#ffffff,#0b0c17);  /* 主役の色の上の文字 */
-  --jp:light-dark(#2f5bea,#86a2ff);     /* 日本の色 */
+  --jp:light-dark(#2f5bea,#86a2ff);     /* 国内の色 */
   --en:light-dark(#e5484d,#ff8589);     /* 海外の色 */
   --warn:light-dark(#b45309,#ffc266);   /* 注意の色 */
+  /* 大きな分類の色（記事のタグに使う） */
+  --ai:light-dark(#7c3aed,#b69cff);     /* 生成AI */
+  --web:light-dark(#0f766e,#5eead4);    /* Web */
+  --fin:light-dark(#a16207,#facc15);    /* 金融 */
+  --sec:light-dark(#c2410c,#ffa270);    /* セキュリティ */
   --ok:light-dark(#16a34a,#4ade80);     /* 更新中の緑 */
   --shadow:0 1px 2px rgba(20,21,43,.06),0 4px 16px rgba(20,21,43,.06);
   --radius:16px;
@@ -49,12 +54,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 
 /* ===== 画面上に固定するタブ・カテゴリ・検索欄（後ろが少し透ける） ===== */
 .bar{position:sticky;top:0;z-index:2;margin:0 -16px;padding:10px 16px 8px;background:color-mix(in srgb,var(--bg) 85%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-/* 地域の切り替え：丸い「セグメント」ボタン */
-.tabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--chip)}
-.tabs button{flex:1;min-height:44px;border:0;border-radius:10px;background:none;color:var(--sub);font-weight:500;cursor:pointer;transition:background .2s,color .2s}
+/* 上の段：大きな分類の切り替え（丸い「セグメント」ボタン）。件数は名前の下に小さく出す */
+.tabs{display:flex;gap:2px;padding:4px;border-radius:14px;background:var(--chip)}
+.tabs button{flex:1 1 auto;min-height:48px;padding:4px 5px;border:0;border-radius:10px;background:none;color:var(--sub);font-size:13px;font-weight:500;line-height:1.2;white-space:nowrap;letter-spacing:-.02em;cursor:pointer;transition:background .2s,color .2s}
 .tabs button[aria-selected=true]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:var(--shadow)}
-.tabs .cnt{font-size:12px;margin-left:6px;opacity:.7}
-/* カテゴリのボタン列（横にスクロールできる） */
+.tabs .cnt{display:block;font-size:11px;opacity:.7}
+.tabs .cnt:empty{display:none}
+/* 下の段：小さな分類のボタン列（横にスクロールできる） */
 .cats{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
 .cats button{flex:none;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:14px;cursor:pointer;white-space:nowrap}
@@ -98,6 +104,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .pcard.p4{background:linear-gradient(140deg,#ea580c,#db2777)}
 .pcard .rank{position:absolute;right:12px;bottom:-14px;font:800 84px/1 Inter,sans-serif;opacity:.16;pointer-events:none}
 .pcard .meta,.pcard .src{color:rgba(255,255,255,.92)}
+.pcard .rg{color:#fff;background:rgba(255,255,255,.22)}
 .pcard .av{box-shadow:0 0 0 2px rgba(255,255,255,.7)}
 .pcard .ttl{font-size:17px;font-weight:700;line-height:1.5;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .pcard .why{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
@@ -116,6 +123,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
 .tags:empty{display:none}
 .cat{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--sub)}
+/* 大きな分類のタグ（色つき） */
+.g{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;color:var(--sub);background:var(--chip)}
+.g.ai{color:var(--ai);background:color-mix(in srgb,var(--ai) 12%,transparent)}
+.g.web{color:var(--web);background:color-mix(in srgb,var(--web) 12%,transparent)}
+.g.fin{color:var(--fin);background:color-mix(in srgb,var(--fin) 14%,transparent)}
+.g.sec{color:var(--sec);background:color-mix(in srgb,var(--sec) 12%,transparent)}
 .hl{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
 .more{display:block;width:100%;min-height:50px;margin:16px 0 0;border:0;border-radius:999px;background:var(--card);box-shadow:var(--shadow);color:var(--brand);font-weight:700;cursor:pointer}
 .note{font-size:13px;color:var(--sub);margin:16px 2px 0}

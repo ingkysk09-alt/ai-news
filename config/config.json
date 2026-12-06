@@ -2,35 +2,91 @@
   "keepDays": 7,
   "maxArticles": 200,
   "summaryMaxLength": 300,
+
+  "groups": [
+    {
+      "id": "ai", "name": "生成AI",
+      "words": [
+        "AI", "人工知能", "生成AI", "LLM", "大規模言語モデル", "言語モデル", "AIモデル", "AIエージェント", "AIアシスタント", "対話型AI", "チャットボット", "画像生成", "動画生成", "AI検索",
+        "ChatGPT", "OpenAI", "GPT", "Codex", "Sora", "Claude", "Anthropic", "Gemini", "Copilot", "Llama", "Mistral", "DeepSeek", "Grok", "Perplexity",
+        "generative AI", "GenAI", "language model", "AI model", "AI models", "AI agent", "AI agents", "agentic", "AI assistant", "chatbot", "chatbots", "AI search"
+      ],
+      "subs": [
+        { "name": "新サービス・新機能", "words": ["登場", "対応", "拡充", "開始", "可能に", "bringing", "expanding", "expands", "発表", "公開", "提供開始", "提供を開始", "リリース", "搭載", "新機能", "新モデル", "料金", "プラン", "値下げ", "値上げ", "無料", "有料", "launch", "launches", "launched", "release", "releases", "introducing", "introduces", "unveils", "announces", "new model", "rolls out", "pricing", "price", "plan", "plans", "available"] },
+        { "name": "活用・ノウハウ", "words": ["にするには", "方法", "解説", "実験", "調査", "調べ", "活用", "使い方", "事例", "開発", "プロンプト", "API", "SDK", "コーディング", "業務", "効率化", "how to", "guide", "tips", "developer", "developers", "coding", "build", "builds"] },
+        { "name": "企業・業界の動き", "words": ["協力", "共同", "参入", "発足", "展開へ", "戦略", "joint", "partner", "買収", "資金調達", "提携", "出資", "上場", "IPO", "投資", "売上", "決算", "CEO", "acquires", "acquisition", "raises", "funding", "partnership", "partners", "deal", "valuation", "investment", "investors", "revenue", "hires"] },
+        { "name": "ルール・リスク", "words": ["脆弱性", "暗号", "脅威", "人権", "申し立て", "アライメント", "評価者", "偽", "見分け", "ハッキング", "alignment", "complaint", "evaluators", "threat", "hacked", "vulnerabilities", "cryptography", "規制", "法案", "著作権", "訴訟", "安全性", "リスク", "ガイドライン", "倫理", "偽情報", "ディープフェイク", "regulation", "regulators", "law", "lawsuit", "sues", "sued", "copyright", "safety", "risk", "risks", "policy", "ban", "deepfake", "deepfakes", "misinformation", "privacy", "court", "ruling", "AI Act"] }
+      ]
+    },
+    {
+      "id": "web", "name": "Web",
+      "words": [
+        "SEO", "検索エンジン", "Google検索", "検索結果", "コアアップデート", "コア アップデート", "AIモード", "AI Overviews", "Search Console", "サーチコンソール", "GA4", "Google Analytics", "Googleアナリティクス", "アクセス解析", "Web解析",
+        "A/Bテスト", "ABテスト", "CRO", "LPO", "EFO", "UX", "UI", "ユーザビリティ", "コンバージョン", "CVR", "フォーム", "ヒートマップ", "アクセシビリティ",
+        "ブラウザ", "Chrome", "Safari", "Firefox", "CSS", "HTML", "JavaScript", "TypeScript", "WordPress", "CMS", "Webサイト", "ウェブサイト", "Web制作", "Webデザイン",
+        "代理店", "制作会社", "BPO", "デジタルマーケティング", "データ分析", "デザインツール",
+        "Googlebot", "robots.txt", "structured data", "core update", "search ranking", "analytics", "A/B test", "conversion", "usability", "accessibility", "browser", "web development"
+      ],
+      "subs": [
+        { "name": "集客・検索", "words": ["検索", "SEO", "検索エンジン", "Google検索", "検索結果", "検索順位", "コアアップデート", "コア アップデート", "AI検索", "AIモード", "AI Overviews", "クロール", "Googlebot", "robots.txt", "構造化データ", "Discover", "優先ソース", "search", "ranking", "core update", "crawl", "structured data"] },
+        { "name": "分析・改善", "words": ["分析", "GA4", "Google Analytics", "Googleアナリティクス", "アクセス解析", "Web解析", "解析", "計測", "Search Console", "サーチコンソール", "A/Bテスト", "ABテスト", "CRO", "LPO", "EFO", "UX", "UI", "ユーザビリティ", "フォーム", "コンバージョン", "CVR", "改善", "ヒートマップ", "analytics", "Search Analytics", "A/B test", "conversion", "usability", "performance reporting"] },
+        { "name": "制作・技術", "words": ["ブラウザ", "Chrome", "Safari", "Firefox", "CSS", "HTML", "JavaScript", "TypeScript", "WordPress", "CMS", "アクセシビリティ", "フレームワーク", "React", "Next.js", "CDN", "Web制作", "Webデザイン", "デザインツール", "browser", "accessibility", "web development"] },
+        { "name": "業界の動き", "words": ["マーケティング", "カスタマーサクセス", "支援", "参入", "発足", "AIサービス", "トレンド", "代理店", "制作会社", "BPO", "デジタルマーケティング", "DX支援", "資本業務提携", "買収", "業務提携", "agency", "agencies"] }
+      ]
+    },
+    {
+      "id": "fin", "name": "金融",
+      "words": ["金融庁", "金融機関", "銀行", "メガバンク", "地方銀行", "信用金庫", "証券", "保険会社", "フィンテック", "ネットバンキング", "MUFG", "三菱UFJ", "三井住友", "SMBC", "みずほ", "りそな", "ゆうちょ", "bank", "banks", "banking", "fintech"]
+    },
+    {
+      "id": "sec", "name": "セキュリティ",
+      "words": [
+        "脆弱性", "セキュリティ", "不正アクセス", "情報漏えい", "情報漏洩", "漏えい", "フィッシング", "ランサムウェア", "マルウェア", "サイバー攻撃", "乗っ取り", "プロンプトインジェクション", "注意喚起",
+        "vulnerability", "vulnerabilities", "security", "breach", "hacked", "hackers", "phishing", "malware", "ransomware", "prompt injection", "exploit", "CVE", "data leak"
+      ]
+    }
+  ],
+
+  "excludeLists": {
+    "AI以外の話題": ["ロボット", "ロボ", "ロボティクス", "フィジカルAI", "ヒューマノイド", "自動運転", "半導体", "チップ", "ドローン", "量子コンピュータ", "データセンター", "工場", "製造", "生産", "Nvidia", "NVIDIA", "TSMC", "Jensen Huang", "Huang", "robot", "robots", "robotics", "humanoid", "self-driving", "autonomous vehicle", "robotaxi", "Waymo", "chip", "chips", "chipmaker", "semiconductor", "semiconductors", "drone", "drones", "quantum computer", "quantum computing", "data center", "data centers", "compute"],
+    "他社の事例": ["導入事例", "活用事例", "事例", "が導入", "導入した", "アプリ導入", "子会社化", "customer story", "case study", "^How ", "builds", "helps", "uses", "scales", "completes", "rethinking", "unlocks", "with Codex", "with ChatGPT"],
+    "小さな資金調達": ["Series A", "Series B", "seed round", "pre-seed", "seed funding"],
+    "告知・宣伝": ["プレゼント", "名様", "講座", "セミナー", "開催", "登壇", "受付中", "参加者募集", "飲み", "ボーナス", "手帳", "受賞", "ノミネート", "アワード", "Award", "ランキング", "お休み", "読者へご連絡", "Search Central Live", "speakers", "learning paths"],
+    "人事・決算": ["人事", "就任", "決算", "売上", "過去最高"],
+    "定期レポート": ["Weekly Report"]
+  },
+
+  "financeAiWords": ["AI", "人工知能", "生成AI", "LLM"],
+
+  "exceptWords": ["金融機関", "銀行", "信用金庫", "証券会社", "保険会社", "メガバンク", "地銀", "地方銀行", "フィナンシャル", "MUFG", "三菱UFJ", "三井住友", "SMBC", "みずほ", "りそな", "ゆうちょ", "bank", "banks", "banking", "insurer", "insurers", "financial institution", "financial institutions"],
+
   "sites": [
-    { "id": "itmedia",   "name": "ITmedia AI+",     "region": "日本", "url": "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml", "aiOnly": false },
-    { "id": "publickey", "name": "Publickey",       "region": "日本", "url": "https://www.publickey1.jp/atom.xml", "aiOnly": true },
-    { "id": "techcrunch","name": "TechCrunch",      "region": "海外", "url": "https://techcrunch.com/category/artificial-intelligence/feed/", "aiOnly": false },
-    { "id": "mit",       "name": "MIT Tech Review", "region": "海外", "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed/", "aiOnly": false },
-    { "id": "verge",     "name": "The Verge",       "region": "海外", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", "aiOnly": false }
+    { "id": "itmedia",    "name": "ITmedia AI+",          "region": "国内", "url": "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml",                     "keep": "all"  , "mainGroup": "ai",  "exclude": ["AI以外の話題", "他社の事例"] },
+    { "id": "techcrunch", "name": "TechCrunch",           "region": "海外", "url": "https://techcrunch.com/category/artificial-intelligence/feed/",   "keep": "all"  , "mainGroup": "ai",  "exclude": ["AI以外の話題", "小さな資金調達"] },
+    { "id": "verge",      "name": "The Verge",            "region": "海外", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", "keep": "all"  , "mainGroup": "ai",  "exclude": ["AI以外の話題"] },
+    { "id": "openai",     "name": "OpenAI",               "region": "海外", "url": "https://openai.com/news/rss.xml",                                 "keep": "all",   "mainGroup": "ai",  "exclude": ["AI以外の話題", "他社の事例"] },
+    { "id": "publickey",  "name": "Publickey",            "region": "国内", "url": "https://www.publickey1.jp/atom.xml",                              "keep": "match", "matchGroups": ["ai", "web", "sec"], "exclude": ["AI以外の話題", "告知・宣伝"] },
+    { "id": "suzuki",     "name": "海外SEO情報ブログ",    "region": "国内", "url": "https://www.suzukikenichi.com/blog/feed/",                         "keep": "all",   "mainGroup": "web", "exclude": ["告知・宣伝"] },
+    { "id": "google",     "name": "Google検索セントラル", "region": "海外", "url": "https://developers.google.com/search/blog/feed.xml",               "keep": "all",   "mainGroup": "web", "exclude": ["告知・宣伝"] },
+    { "id": "webtan",     "name": "Web担当者Forum",       "region": "国内", "url": "https://webtan.impress.co.jp/rss.xml",                            "keep": "match", "matchGroups": ["web", "ai"], "addWords": ["AI", "エージェント"], "mainGroup": "web", "exclude": ["告知・宣伝", "人事・決算"] },
+    { "id": "markezine",  "name": "MarkeZine",            "region": "国内", "url": "https://markezine.jp/rss/new/20/index.xml",                       "keep": "match", "matchGroups": ["ai", "web"], "addWords": ["AI", "エージェント"], "mainGroup": "web", "exclude": ["告知・宣伝", "人事・決算", "他社の事例"] },
+    { "id": "fsa",        "name": "金融庁",               "region": "国内", "url": "https://www.fsa.go.jp/fsaNewsListAll_rss2.xml",                   "keep": "match", "mainGroup": "fin", "include": ["AI", "人工知能", "生成AI", "デジタル", "DX", "広告", "表示", "サイバー", "セキュリティ", "フィッシング", "不正アクセス", "詐欺", "システム", "インターネット", "オンライン"] },
+    { "id": "jpcert",     "name": "JPCERT/CC",            "region": "国内", "url": "https://www.jpcert.or.jp/rss/jpcert.rdf",                         "keep": "all",   "mainGroup": "sec", "exclude": ["定期レポート"] },
+    { "id": "antiphishing", "name": "フィッシング対策協議会", "region": "国内", "url": "https://www.antiphishing.jp/atom.xml",                         "keep": "match", "mainGroup": "sec", "include": ["銀行", "信用金庫", "信金", "信用組合", "証券", "保険", "生命", "損保", "金融", "ネットバンキング", "バンキング", "クレジットカード", "カード会社", "信販", "決済"] }
   ],
-  "aiKeywords": [
-    "AI", "生成", "LLM", "人工知能", "機械学習", "ディープラーニング", "深層学習", "言語モデル", "エージェント", "チャットボット",
-    "ChatGPT", "OpenAI", "Gemini", "Claude", "Anthropic", "Copilot", "GPT", "Llama", "Mistral", "DeepSeek",
-    "machine learning", "deep learning", "neural", "agent", "agents", "agentic", "chatbot", "model", "models", "inference", "GPU", "Nvidia"
-  ],
+
   "highlight": {
     "maxItems": 5,
     "withinHours": 24,
     "minScore": 2,
     "words": [
-      "OpenAI", "ChatGPT", "GPT", "Anthropic", "Claude", "Google", "Gemini", "Microsoft", "Copilot", "Meta", "Llama", "Nvidia", "Apple", "xAI", "DeepSeek",
+      "OpenAI", "ChatGPT", "GPT", "Anthropic", "Claude", "Google", "Gemini", "Microsoft", "Copilot", "Meta", "Nvidia", "Apple", "xAI", "DeepSeek",
       "新モデル", "新しいモデル", "最新モデル", "new model", "リリース", "release", "launch", "launches", "unveils",
-      "規制", "法案", "AI法", "regulation", "lawsuit", "訴訟", "Senate", "Congress",
+      "規制", "法案", "AI法", "regulation", "lawsuit", "訴訟",
       "買収", "acquisition", "acquires", "資金調達", "raises", "billion", "億ドル",
-      "脆弱性", "セキュリティ", "障害", "outage", "security", "vulnerability", "breach"
+      "コアアップデート", "コア アップデート", "core update", "GA4", "Search Console", "AIモード", "AI Overviews",
+      "金融庁", "銀行", "金融機関",
+      "緊急", "脆弱性", "注意喚起", "フィッシング", "セキュリティ", "障害", "outage", "security", "vulnerability", "breach"
     ]
-  },
-  "categories": [
-    { "name": "製品・サービス", "words": ["発表", "提供", "搭載", "対応", "新製品", "リリース", "公開", "アシスタント", "チャット", "launch", "launches", "unveil", "unveils", "release", "releases", "adds", "assistant", "app"] },
-    { "name": "ビジネス・投資", "words": ["資金調達", "買収", "予算", "広告", "導入", "事例", "スタートアップ", "企業", "市場", "売上", "raises", "funding", "acquire", "acquires", "acquisition", "budget", "enterprise", "enterprises", "startup", "ads", "revenue", "valuation", "IPO", "子会社化", "CEO", "提携", "partnership", "deal", "investors"] },
-    { "name": "研究・技術", "words": ["研究", "言語モデル", "指標", "性能", "チップ", "科学", "論文", "ベンチマーク", "research", "researchers", "language model", "scientific", "chip", "chips", "benchmark", "paper", "study", "モデル", "model", "models", "GPU", "compute", "reasoning"] },
-    { "name": "開発者向け", "words": ["開発", "コード", "オープンソース", "Kubernetes", "機械学習", "API", "SDK", "プログラミング", "coding", "code", "developer", "developers", "open source", "open-source", "framework"] },
-    { "name": "規制・社会", "words": ["規制", "法案", "著作権", "安全", "リスク", "人材", "育成", "文化庁", "政府", "訴訟", "regulation", "safety", "kids", "law", "lawsuit", "copyright", "policy", "government", "jobs", "議会", "訴追", "上院", "Senate", "Congress", "prosecuted", "ban", "misinformation", "privacy"] }
-  ]
+  }
 }
