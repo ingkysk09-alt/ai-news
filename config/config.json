@@ -7,15 +7,15 @@
     {
       "id": "ai", "name": "生成AI",
       "words": [
-        "生成AI", "LLM", "大規模言語モデル", "言語モデル", "AIモデル", "AIエージェント", "AIアシスタント", "対話型AI", "チャットボット", "画像生成", "動画生成", "AI検索",
+        "AI", "人工知能", "生成AI", "LLM", "大規模言語モデル", "言語モデル", "AIモデル", "AIエージェント", "AIアシスタント", "対話型AI", "チャットボット", "画像生成", "動画生成", "AI検索",
         "ChatGPT", "OpenAI", "GPT", "Codex", "Sora", "Claude", "Anthropic", "Gemini", "Copilot", "Llama", "Mistral", "DeepSeek", "Grok", "Perplexity",
         "generative AI", "GenAI", "language model", "AI model", "AI models", "AI agent", "AI agents", "agentic", "AI assistant", "chatbot", "chatbots", "AI search"
       ],
       "subs": [
-        { "name": "新サービス・新機能", "words": ["発表", "公開", "提供開始", "提供を開始", "リリース", "搭載", "新機能", "新モデル", "料金", "プラン", "値下げ", "値上げ", "無料", "有料", "launch", "launches", "launched", "release", "releases", "introducing", "introduces", "unveils", "announces", "new model", "rolls out", "pricing", "price", "plan", "plans", "available"] },
-        { "name": "活用・ノウハウ", "words": ["活用", "使い方", "事例", "開発", "プロンプト", "API", "SDK", "コーディング", "業務", "効率化", "how to", "guide", "tips", "developer", "developers", "coding", "build", "builds"] },
-        { "name": "企業・業界の動き", "words": ["買収", "資金調達", "提携", "出資", "上場", "IPO", "投資", "売上", "決算", "CEO", "acquires", "acquisition", "raises", "funding", "partnership", "partners", "deal", "valuation", "investment", "investors", "revenue", "hires"] },
-        { "name": "ルール・リスク", "words": ["規制", "法案", "著作権", "訴訟", "安全性", "リスク", "ガイドライン", "倫理", "偽情報", "ディープフェイク", "regulation", "regulators", "law", "lawsuit", "sues", "sued", "copyright", "safety", "risk", "risks", "policy", "ban", "deepfake", "deepfakes", "misinformation", "privacy", "court", "ruling", "AI Act"] }
+        { "name": "新サービス・新機能", "words": ["登場", "対応", "拡充", "開始", "可能に", "bringing", "expanding", "expands", "発表", "公開", "提供開始", "提供を開始", "リリース", "搭載", "新機能", "新モデル", "料金", "プラン", "値下げ", "値上げ", "無料", "有料", "launch", "launches", "launched", "release", "releases", "introducing", "introduces", "unveils", "announces", "new model", "rolls out", "pricing", "price", "plan", "plans", "available"] },
+        { "name": "活用・ノウハウ", "words": ["にするには", "方法", "解説", "実験", "調査", "調べ", "活用", "使い方", "事例", "開発", "プロンプト", "API", "SDK", "コーディング", "業務", "効率化", "how to", "guide", "tips", "developer", "developers", "coding", "build", "builds"] },
+        { "name": "企業・業界の動き", "words": ["協力", "共同", "参入", "発足", "展開へ", "戦略", "joint", "partner", "買収", "資金調達", "提携", "出資", "上場", "IPO", "投資", "売上", "決算", "CEO", "acquires", "acquisition", "raises", "funding", "partnership", "partners", "deal", "valuation", "investment", "investors", "revenue", "hires"] },
+        { "name": "ルール・リスク", "words": ["脆弱性", "暗号", "脅威", "人権", "申し立て", "アライメント", "評価者", "偽", "見分け", "ハッキング", "alignment", "complaint", "evaluators", "threat", "hacked", "vulnerabilities", "cryptography", "規制", "法案", "著作権", "訴訟", "安全性", "リスク", "ガイドライン", "倫理", "偽情報", "ディープフェイク", "regulation", "regulators", "law", "lawsuit", "sues", "sued", "copyright", "safety", "risk", "risks", "policy", "ban", "deepfake", "deepfakes", "misinformation", "privacy", "court", "ruling", "AI Act"] }
       ]
     },
     {
@@ -28,10 +28,10 @@
         "Googlebot", "robots.txt", "structured data", "core update", "search ranking", "analytics", "A/B test", "conversion", "usability", "accessibility", "browser", "web development"
       ],
       "subs": [
-        { "name": "集客・検索", "words": ["SEO", "検索エンジン", "Google検索", "検索結果", "検索順位", "コアアップデート", "コア アップデート", "AI検索", "AIモード", "AI Overviews", "クロール", "Googlebot", "robots.txt", "構造化データ", "Discover", "優先ソース", "search", "ranking", "core update", "crawl", "structured data"] },
-        { "name": "分析・改善", "words": ["GA4", "Google Analytics", "Googleアナリティクス", "アクセス解析", "Web解析", "解析", "計測", "Search Console", "サーチコンソール", "A/Bテスト", "ABテスト", "CRO", "LPO", "EFO", "UX", "UI", "ユーザビリティ", "フォーム", "コンバージョン", "CVR", "改善", "ヒートマップ", "analytics", "Search Analytics", "A/B test", "conversion", "usability", "performance reporting"] },
+        { "name": "集客・検索", "words": ["検索", "SEO", "検索エンジン", "Google検索", "検索結果", "検索順位", "コアアップデート", "コア アップデート", "AI検索", "AIモード", "AI Overviews", "クロール", "Googlebot", "robots.txt", "構造化データ", "Discover", "優先ソース", "search", "ranking", "core update", "crawl", "structured data"] },
+        { "name": "分析・改善", "words": ["分析", "GA4", "Google Analytics", "Googleアナリティクス", "アクセス解析", "Web解析", "解析", "計測", "Search Console", "サーチコンソール", "A/Bテスト", "ABテスト", "CRO", "LPO", "EFO", "UX", "UI", "ユーザビリティ", "フォーム", "コンバージョン", "CVR", "改善", "ヒートマップ", "analytics", "Search Analytics", "A/B test", "conversion", "usability", "performance reporting"] },
         { "name": "制作・技術", "words": ["ブラウザ", "Chrome", "Safari", "Firefox", "CSS", "HTML", "JavaScript", "TypeScript", "WordPress", "CMS", "アクセシビリティ", "フレームワーク", "React", "Next.js", "CDN", "Web制作", "Webデザイン", "デザインツール", "browser", "accessibility", "web development"] },
-        { "name": "業界の動き", "words": ["代理店", "制作会社", "BPO", "デジタルマーケティング", "DX支援", "資本業務提携", "買収", "業務提携", "agency", "agencies"] }
+        { "name": "業界の動き", "words": ["マーケティング", "カスタマーサクセス", "支援", "参入", "発足", "AIサービス", "トレンド", "代理店", "制作会社", "BPO", "デジタルマーケティング", "DX支援", "資本業務提携", "買収", "業務提携", "agency", "agencies"] }
       ]
     },
     {
