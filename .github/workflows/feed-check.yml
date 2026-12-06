@@ -12,10 +12,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - name: RSSを取りに行く
-        run: node scripts/feed-check.js
       - name: 新しい設定で収集を試す（翻訳はしない・公開しない）
         env:
           DEBUG_FILTER: "1"
-        run: |
-          if grep -q '"groups"' config/config.json; then node scripts/collect.js; fi
+        run: node scripts/collect.js

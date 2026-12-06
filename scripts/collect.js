@@ -51,15 +51,8 @@ async function main() {
   for (const site of config.sites) {
     try {
       const xml = await fetchText(site.url);
-      let items = parseFeed(xml);
+      const items = parseFeed(xml);
       if (items.length === 0) throw new Error('記事が1件も読み取れませんでした');
-
-      // サイトごとの決まりで、残す記事を選ぶ（翻訳の前に絞るので、翻訳の文字数も減る）
-      items = items.filter(it => {
-        const keep = shouldKeep(site, it.title, config);
-        if (DEBUG) console.log(`  ${keep.ok ? '残す' : '外す'}｜${site.name}｜${it.title}${keep.ok ? '' : `（${keep.why}）`}`);
-        return keep.ok;
-      });
 
       let count = 0;
       for (const it of items) {
@@ -67,6 +60,10 @@ async function main() {
         // 公開日時がない記事は、前回見つけた時刻（はじめてなら今）を使う
         const published = it.date || (old && old.publishedAt) || now.toISOString();
         if (new Date(published).getTime() < oldest) continue; // 古すぎる記事は入れない
+        // サイトごとの決まりで、残すかどうかを決める（翻訳の前に絞るので、翻訳の文字数も減る）
+        const keep = shouldKeep(site, it.title, config);
+        if (DEBUG) console.log(`  ${keep.ok ? '残す' : '外す'}｜${site.name}｜${it.title}${keep.ok ? '' : `（${keep.why}）`}`);
+        if (!keep.ok) continue;
         articles.push(makeArticle(site, it, published, old, config));
         count++;
       }
