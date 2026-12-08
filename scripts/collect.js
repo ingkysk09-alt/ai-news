@@ -7,6 +7,7 @@
 //   2. サイトごとの決まり（残す言葉・外す言葉）で記事を絞る
 //   3. 海外記事のタイトルと概要文を DeepL で日本語に訳す（訳済みは訳し直さない）
 //   3-2. 大きな分類（生成AI／Web／金融／セキュリティ）と小さな分類を自動でつける
+//   3-3. 重要度のタグ（要確認・話題）をつける
 //   4. 結果を site/news.json に書き出す（画面はこのファイルを読んで表示する）
 //
 // 追加のライブラリは使わず、Node.js（バージョン20以上）だけで動く。
@@ -100,8 +101,8 @@ async function main() {
     a.categories = result.categories;
   }
 
-  // --- 4-2. 注目ニュースを選ぶ（注目ワードに多く当たった、新しい記事） ---
-  markHighlights(kept, config.highlight, now);
+  // --- 4-2. 重要度のタグ（要確認・話題）をつける ---
+  markImportance(kept, config.importance, siteByName);
 
   // --- 5. 書き出す ---
   // 1サイトも取れなかったときは、最終更新の時刻を前回のままにする
@@ -321,25 +322,71 @@ function classify(a, site, config) {
 }
 
 // ---------------------------------------------------------------------
-// 注目ニュースの選び方
-// タイトル（日本語訳と原文）に注目ワードがいくつ入っているかを数えて点数にする。
-// 点数が minScore 以上で、withinHours 時間以内の記事から、点数の高い順に maxItems 件を選ぶ。
-// 選ばれた記事には highlight（当たった言葉の一覧）をつける。
+// 重要度のタグをつける（12月8日に決めた定義）
+//   要確認：仕事に影響がある記事（金融庁の発表、注意喚起、金融をかたるフィッシング、
+//           検索アップデート、GA4・Search Console の変更）
+//   話題  ：業界の大ニュース（大手AIの新モデル・新サービス、大型の買収・資金調達、
+//           AI規制の決定、複数のサイトが同じ話題を報道）
+// どちらの決まりも config.json の importance に書いてあり、言葉を足し引きできる。
+// 当たった記事には importance（[{ name: "要確認", why: "金融庁の発表" }] の形）をつける。
 // ---------------------------------------------------------------------
-function markHighlights(list, setting, now) {
-  for (const a of list) delete a.highlight;
-  if (!setting || !Array.isArray(setting.words)) return;
-  const since = now.getTime() - setting.withinHours * 60 * 60 * 1000;
-  const candidates = [];
+function markImportance(list, setting, siteByName) {
+  for (const a of list) { delete a.importance; delete a.highlight; } // highlight は以前の「注目」の印
+  if (!setting) return;
+  const levels = [setting.check, setting.hot].filter(Boolean);
+  // 「複数のサイトが報道」に当たる記事を先に調べておく
+  const sameTopic = setting.hot && setting.hot.sameTopic ? findSameTopic(list, setting.hot.sameTopic) : new Set();
+
   for (const a of list) {
-    if (new Date(a.publishedAt).getTime() < since) continue;
-    const text = `${a.title || ''} ${a.titleOriginal || ''}`;
-    const hits = setting.words.filter(w => matchesAny(text, [w]));
-    if (hits.length >= setting.minScore) candidates.push({ a, hits });
+    const site = siteByName.get(a.source);
+    const marks = [];
+    for (const level of levels) {
+      const rule = (level.rules || []).find(r => ruleMatches(r, a, site));
+      if (rule) marks.push({ name: level.name, why: rule.why });
+      else if (level === setting.hot && sameTopic.has(a)) marks.push({ name: level.name, why: level.sameTopic.why });
+    }
+    if (marks.length) a.importance = marks;
   }
-  // 点数が同じなら新しい記事を先にする
-  candidates.sort((x, y) => (y.hits.length - x.hits.length) || (new Date(y.a.publishedAt) - new Date(x.a.publishedAt)));
-  for (const c of candidates.slice(0, setting.maxItems)) c.a.highlight = c.hits;
+}
+
+// 決まり1つに当たるかどうか。書いてある条件は「すべて」満たす必要がある
+//   sites    ：このサイトの記事（サイトの id で書く）
+//   words    ：タイトルにこのどれかが入っている
+//   andWords ：さらに、タイトルにこのどれかも入っている
+//   notWords ：タイトルにこのどれかが入っていたら当たらない
+function ruleMatches(rule, a, site) {
+  const text = `${a.title || ''} ${a.titleOriginal || ''}`;
+  if (rule.sites && !(site && rule.sites.includes(site.id))) return false;
+  if (rule.words && !matchesAny(text, rule.words)) return false;
+  if (rule.andWords && !matchesAny(text, rule.andWords)) return false;
+  if (rule.notWords && matchesAny(text, rule.notWords)) return false;
+  return true;
+}
+
+// 違うサイトどうしで、タイトルがよく似ている記事を探す（同じ話題を複数のサイトが報じたとみなす）
+// 似ている度合い：タイトルを2文字ずつに区切り、共通する組の数 ÷ 短いほうのタイトルの組の数
+function findSameTopic(list, opt) {
+  const found = new Set();
+  const grams = list.map(a => titleGrams(a.title || a.titleOriginal));
+  for (let i = 0; i < list.length; i++) {
+    for (let j = i + 1; j < list.length; j++) {
+      const x = list[i], y = list[j];
+      if (x.source === y.source) continue;
+      const gap = Math.abs(new Date(x.publishedAt) - new Date(y.publishedAt));
+      if (!(gap <= opt.withinHours * 60 * 60 * 1000)) continue;
+      let shared = 0;
+      for (const g of grams[i]) if (grams[j].has(g)) shared++;
+      const size = Math.min(grams[i].size, grams[j].size);
+      if (size && shared >= opt.minShared && shared / size >= opt.minSimilarity) { found.add(x); found.add(y); }
+    }
+  }
+  return found;
+}
+function titleGrams(title) {
+  const t = String(title || '').toLowerCase().replace(/[\s「」『』（）()、。・,.:：!！?？"'“”‘’\-–—|｜\[\]【】［］]/g, '');
+  const set = new Set();
+  for (let i = 0; i < t.length - 1; i++) set.add(t.slice(i, i + 2));
+  return set;
 }
 
 // ---------------------------------------------------------------------
@@ -539,7 +586,7 @@ function guessPagesUrl() {
 }
 
 // テストのために一部の関数を外から使えるようにする
-module.exports = { main, parseFeed, matchesAny, shouldKeep, classify, markHighlights, cleanText, shorten, trimSummaryStart, findDescription };
+module.exports = { main, parseFeed, matchesAny, shouldKeep, classify, markImportance, findSameTopic, cleanText, shorten, trimSummaryStart, findDescription };
 
 // 直接実行されたときだけ収集を始める
 if (require.main === module) {
