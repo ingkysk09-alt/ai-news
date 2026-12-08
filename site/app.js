@@ -6,7 +6,7 @@
 
 // ===== 設定 =====
 const DATA_URL = 'news.json'; // 読み込むデータのファイル
-const RECENT_HOURS = 24;      // この時間以内の記事を「新着」としてそのまま並べる。それより前は日付ごとにまとめる
+const RECENT_HOURS = 24;      // この時間以内の記事を「新着」の欄に並べる。それより前は日付ごとにまとめる
 const NEW_MIN = 60;           // この分数以内の記事に「新着」をつける
 const STALE_HOURS = 3;        // 最終更新からこの時間がたったら「止まっているかも」と注意を出す
 const ALL = 'すべて';
@@ -75,7 +75,9 @@ function splitByDay(list) {
   }
   // 「日時不明」はいちばん下にする
   days.sort((x, y) => (x.key === 'unknown') - (y.key === 'unknown'));
-  return { recent, days };
+  // それぞれのまとまりの中を、重要度の高い順（同じなら新しい順）に並べ替える
+  for (const day of days) day.items = byImportance(day.items);
+  return { recent: byImportance(recent), days };
 }
 
 // 表示用のタイトルと概要文（翻訳に失敗していたら英語のまま）
@@ -123,10 +125,33 @@ function byKeyword(list) {
 const byGroup = (list, g) => list.filter(a => g === ALL || (a.groups || []).includes(g));
 const bySub = (list, c) => list.filter(a => c === ALL || (a.categories || []).includes(c));
 // 記事の分類タグ（大きな分類は色つき、小さな分類は灰色）
-function tagsHtml(a) {
+// withWhy が true のときは、重要タグに理由もつける（詳しい表示用）
+function tagsHtml(a, withWhy) {
   const groups = (a.groups || []).map(g => `<span class="g ${GROUP_CLASS[g] || ''}">${esc(g)}</span>`).join('');
   const subs = (a.categories || []).map(c => `<span class="cat">${esc(c)}</span>`).join('');
-  return (a.highlight ? '<span class="hl">★ 注目</span>' : '') + groups + subs;
+  return importanceTags(a, withWhy) + groups + subs;
+}
+
+// ===== 重要度（収集スクリプトがつけた「要確認」「話題」のタグ） =====
+// a.importance は [{ name: "要確認", why: "金融庁の発表" }] の形。ないときは重要タグなし
+const IMPORTANCE_CLASS = { '要確認': 'check', '話題': 'hot' };
+const importanceOf = a => Array.isArray(a.importance) ? a.importance : [];
+// withWhy が true のとき（詳しい表示）は「要確認：金融庁の発表」のように理由も出す
+function importanceTags(a, withWhy) {
+  return importanceOf(a).map(m =>
+    `<span class="imp ${IMPORTANCE_CLASS[m.name] || ''}">${esc(m.name)}${withWhy && m.why ? '：' + esc(m.why) : ''}</span>`
+  ).join('');
+}
+// 並べる順番の番号：要確認 → 0、話題 → 1、タグなし → 2（小さいほど上）
+function importanceRank(a) {
+  const names = importanceOf(a).map(m => m.name);
+  if (names.includes('要確認')) return 0;
+  if (names.includes('話題')) return 1;
+  return 2;
+}
+// 重要度の高い順に並べ、同じ重要度の中は新しい順にする
+function byImportance(list) {
+  return list.slice().sort((x, y) => (importanceRank(x) - importanceRank(y)) || (new Date(y.publishedAt) - new Date(x.publishedAt)));
 }
 
 // ===== 記事1件の表示 =====
@@ -150,30 +175,6 @@ function itemHtml(a) {
     <span class="tags">${tagsHtml(a)}</span>
   </a></li>`;
 }
-
-// ===== 注目ニュースの欄（いちばん上に目立たせて出す） =====
-// 収集スクリプトが highlight をつけた記事を、点数（当たった言葉の数）の高い順に並べる。
-// 検索中や分類を選んでいるときは、一覧に集中できるように出さない。
-function highlightHtml(list) {
-  if (state.q.trim() || state.group !== ALL) return '';
-  const picks = list.filter(a => a.highlight)
-    .sort((x, y) => (y.highlight.length - x.highlight.length) || (new Date(y.publishedAt) - new Date(x.publishedAt)));
-  if (!picks.length) return '';
-  const items = picks.map((a, i) => {
-    const d = new Date(a.publishedAt);
-    const rel = isNaN(d) ? '' : ago(d);
-    return `<li><a class="pcard p${i % 5}" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener" data-i="${state.news.articles.indexOf(a)}">
-      <span class="rank num">${i + 1}</span>
-      <span class="meta">${sourceBadge(a)}${regionTag(a)}${rel ? `<span class="time num">${rel}</span>` : ''}</span>
-      <span class="ttl"${a.title ? '' : ' lang="en"'}>${esc(showTitle(a))}</span>
-      <span class="why">${a.highlight.map(w => `<span>${esc(w)}</span>`).join('')}</span>
-    </a></li>`;
-  }).join('');
-  return `<section class="pick" aria-labelledby="pick-h">
-    <div class="sec-h"><h2 id="pick-h">注目ニュース</h2><span class="sub">注目ワードで自動選出</span></div>
-    <ul class="pscroll">${items}</ul></section>`;
-}
-
 
 // ===== 記事の一覧：新着はそのまま、それより前は日付ごとに折りたたむ =====
 // name は今選んでいる分類の名前（「すべて」のときは空）
@@ -249,7 +250,7 @@ function render() {
   if (state.status !== 'ok') body = message(state.status);
   else if (!all.length) body = message('none');
   else if (!rows.length) body = message('zero');
-  else body = highlightHtml(inGroup) + (state.q.trim() ? `<p class="info">「${esc(state.q.trim())}」の検索結果：<span class="num">${rows.length}</span>件</p>` : '')
+  else body = (state.q.trim() ? `<p class="info">「${esc(state.q.trim())}」の検索結果：<span class="num">${rows.length}</span>件</p>` : '')
     + listHtml(rows, name);
 
   // 取れなかったサイトがあれば、いちばん下にお知らせを出す
@@ -297,7 +298,7 @@ function openDetail(a) {
     ${a.title && a.titleOriginal ? `<p class="orig" lang="en">${esc(a.titleOriginal)}</p>` : ''}
     <div class="dsum"${sumLang}>${sum ? esc(sum) : '<span class="none">このサイトは概要文を配信していません。元の記事で内容を確かめてください。</span>'}</div>
     ${a.region === '海外' && a.summary ? '<p class="credit">概要文はサイトの説明文を DeepL で自動翻訳したものです</p>' : ''}
-    <div class="tags">${tagsHtml(a)}</div>
+    <div class="tags">${tagsHtml(a, true)}</div>
     <div class="dact">
       <a class="go" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">元の記事を読む ↗</a>
       <button class="close" data-act="close-detail">閉じる</button>

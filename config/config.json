@@ -83,18 +83,28 @@
     { "id": "secnext",    "name": "Security NEXT",        "region": "国内", "url": "https://www.security-next.com/feed",                              "keep": "match", "mainGroup": "sec", "include": ["フィッシング", "銀行", "金融", "信用金庫", "証券", "ネットバンキング", "不正送金", "AI", "生成AI", "ゼロデイ", "緊急", "深刻", "悪用", "WordPress", "Movable Type", "CMS", "ブラウザ", "Chrome", "Safari"] }
   ],
 
-  "highlight": {
-    "maxItems": 5,
-    "withinHours": 24,
-    "minScore": 2,
-    "words": [
-      "OpenAI", "ChatGPT", "GPT", "Anthropic", "Claude", "Google", "Gemini", "Microsoft", "Copilot", "Meta", "Nvidia", "Apple", "xAI", "DeepSeek",
-      "新モデル", "新しいモデル", "最新モデル", "new model", "リリース", "release", "launch", "launches", "unveils",
-      "規制", "法案", "AI法", "regulation", "lawsuit", "訴訟",
-      "買収", "acquisition", "acquires", "資金調達", "raises", "billion", "億ドル",
-      "コアアップデート", "コア アップデート", "core update", "GA4", "Search Console", "AIモード", "AI Overviews",
-      "金融庁", "銀行", "金融機関",
-      "緊急", "脆弱性", "注意喚起", "フィッシング", "セキュリティ", "障害", "outage", "security", "vulnerability", "breach"
-    ]
+  "importance": {
+    "check": {
+      "name": "要確認",
+      "rules": [
+        { "why": "金融庁の発表", "sites": ["fsa"] },
+        { "why": "JPCERT/CCの注意喚起", "sites": ["jpcert"] },
+        { "why": "金融をかたるフィッシング", "sites": ["antiphishing"], "notWords": ["月次報告"] },
+        { "why": "金融をかたるフィッシング", "words": ["フィッシング", "phishing"], "andWords": ["銀行", "信用金庫", "信金", "証券", "ネットバンキング", "バンキング", "不正送金", "金融", "bank", "banking"] },
+        { "why": "検索アップデート", "words": ["コアアップデート", "コア アップデート", "スパムアップデート", "スパム アップデート", "ランキングアップデート", "core update", "spam update", "ranking update"] },
+        { "why": "GA4・Search Consoleの変更", "sites": ["google"], "words": ["GA4", "Google Analytics", "Search Console", "サーチコンソール"] },
+        { "why": "GA4・Search Consoleの変更", "words": ["GA4", "Google Analytics", "Googleアナリティクス", "Search Console", "サーチコンソール"], "andWords": ["終了", "廃止", "変更", "仕様", "新機能", "機能", "提供開始", "追加", "移行", "deprecate", "deprecated", "deprecation", "sunset", "change", "changes", "new", "launch", "launches", "update", "updates"] }
+      ]
+    },
+    "hot": {
+      "name": "話題",
+      "rules": [
+        { "why": "大手AIの新モデル・新サービス", "words": ["OpenAI", "ChatGPT", "GPT", "Anthropic", "Claude", "Gemini", "Microsoft", "Copilot", "Meta", "Llama", "Apple", "xAI", "Grok", "DeepSeek"], "andWords": ["新モデル", "新しいモデル", "最新モデル", "発表", "リリース", "公開", "提供開始", "提供を開始", "登場", "launch", "launches", "launched", "release", "releases", "released", "unveils", "introduces", "introducing", "announces", "rolls out", "new model"], "notWords": ["非公開"] },
+        { "why": "大型の買収・資金調達", "words": ["買収", "acquires", "acquisition", "to acquire"] },
+        { "why": "大型の買収・資金調達", "words": ["資金調達", "raises", "funding", "valuation", "評価額"], "andWords": ["billion", "兆円", "兆ドル"] },
+        { "why": "AI規制の決定", "words": ["規制", "法案", "AI法", "AI新法", "AI Act", "regulation", "law", "bill", "executive order", "大統領令"], "andWords": ["成立", "可決", "施行", "決定", "承認", "署名", "閣議決定", "passes", "passed", "signs", "signed", "approves", "approved", "takes effect", "enacted", "enforce"] }
+      ],
+      "sameTopic": { "why": "複数のサイトが報道", "withinHours": 48, "minSimilarity": 0.33, "minShared": 6 }
+    }
   }
 }

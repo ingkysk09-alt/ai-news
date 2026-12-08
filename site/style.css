@@ -21,6 +21,7 @@
   --jp:light-dark(#2f5bea,#86a2ff);     /* 国内の色 */
   --en:light-dark(#e5484d,#ff8589);     /* 海外の色 */
   --warn:light-dark(#b45309,#ffc266);   /* 注意の色 */
+  --check:light-dark(#c81e1e,#ff8a8a);  /* 「要確認」「話題」のタグの色 */
   /* 大きな分類の色（記事のタグに使う） */
   --ai:light-dark(#7c3aed,#b69cff);     /* 生成AI */
   --web:light-dark(#0f766e,#5eead4);    /* Web */
@@ -87,28 +88,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .time{margin-left:auto}
 .new{font:700 11px/1.7 Inter,sans-serif;letter-spacing:.04em;color:#fff;background:linear-gradient(135deg,#f43f5e,#f97316);border-radius:999px;padding:0 8px}
 
-/* ===== 注目ニュース：横にスワイプできる色つきカード ===== */
-.pscroll{list-style:none;margin:0 -16px -12px;padding:2px 16px 20px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none}
-.pscroll::-webkit-scrollbar{display:none}
-.pscroll li{flex:none;width:min(82%,340px);scroll-snap-align:start}
-/* 広い画面では横スクロールをやめ、2列に並べる */
-@media (min-width:700px){
-  .pscroll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:0 0 8px;overflow:visible}
-  .pscroll li{width:auto}
-}
-.pcard{position:relative;display:flex;flex-direction:column;gap:10px;height:100%;min-height:190px;padding:16px;border-radius:20px;color:#fff;overflow:hidden;box-shadow:0 8px 24px rgba(40,30,120,.18)}
-.pcard.p0{background:linear-gradient(140deg,#4f46e5,#9333ea)}
-.pcard.p1{background:linear-gradient(140deg,#0ea5e9,#4f46e5)}
-.pcard.p2{background:linear-gradient(140deg,#db2777,#7c3aed)}
-.pcard.p3{background:linear-gradient(140deg,#0d9488,#2563eb)}
-.pcard.p4{background:linear-gradient(140deg,#ea580c,#db2777)}
-.pcard .rank{position:absolute;right:12px;bottom:-14px;font:800 84px/1 Inter,sans-serif;opacity:.16;pointer-events:none}
-.pcard .meta,.pcard .src{color:rgba(255,255,255,.92)}
-.pcard .rg{color:#fff;background:rgba(255,255,255,.22)}
-.pcard .av{box-shadow:0 0 0 2px rgba(255,255,255,.7)}
-.pcard .ttl{font-size:17px;font-weight:700;line-height:1.5;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.pcard .why{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
-.pcard .why span{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.2)}
 
 /* ===== 記事の一覧（白いカード） ===== */
 .list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -129,7 +108,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .g.web{color:var(--web);background:color-mix(in srgb,var(--web) 12%,transparent)}
 .g.fin{color:var(--fin);background:color-mix(in srgb,var(--fin) 14%,transparent)}
 .g.sec{color:var(--sec);background:color-mix(in srgb,var(--sec) 12%,transparent)}
-.hl{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+/* 重要度のタグ：要確認は塗りつぶし（いちばん目立たせる）、話題は同じ色の枠線だけ */
+.imp{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
+.imp.check{color:var(--brand-ink);background:var(--check)}
+.imp.hot{color:var(--check);box-shadow:inset 0 0 0 1.5px var(--check)}
 /* 24時間以内の記事がないときのひとこと */
 .none-new{margin:0;padding:16px;border-radius:var(--radius);border:1px dashed var(--line);font-size:14px;color:var(--sub)}
 
