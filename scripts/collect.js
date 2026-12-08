@@ -84,11 +84,14 @@ async function main() {
   unique.sort((x, y) => new Date(y.publishedAt) - new Date(x.publishedAt));
   const kept = unique.slice(0, config.maxArticles);
 
+  // --- 2-2. 概要文がないサイトは、記事ページの紹介文で補う（取りに行くのは1記事1回だけ） ---
+  const siteByName = new Map(config.sites.map(s => [s.name, s]));
+  await fillPageSummaries(kept, siteByName, oldByUrl, config.summaryMaxLength);
+
   // --- 3. まだ訳していない海外記事を翻訳する ---
   await translateArticles(kept);
 
   // --- 4. 分類をつける（訳したあとの日本語タイトルと、原文タイトルの両方を見る） ---
-  const siteByName = new Map(config.sites.map(s => [s.name, s]));
   for (const a of kept) {
     const result = classify(a, siteByName.get(a.source), config);
     a.groups = result.groups;
@@ -138,6 +141,77 @@ function makeArticle(site, it, published, old, config) {
     url: it.url, source: site.name, region: site.region,
     groups: [], categories: [], publishedAt: published
   };
+}
+
+// ---------------------------------------------------------------------
+// 記事ページの紹介文で概要文を補う
+// サイトの設定で pageSummary を true にしたサイトだけが対象（RSSに概要文が入っていないサイト）。
+// 紹介文とは、記事ページの <meta property="og:description"> や <meta name="description"> に
+// サイト自身が書いている1〜2文の説明（検索結果やSNSに出る文）のこと。
+// 一度取りに行った記事は pageTried を記録し、次の回からは取りに行かない（相手のサイトに負担をかけないため）
+// ---------------------------------------------------------------------
+const PAGE_FETCH_LIMIT = 20; // 1回の収集で取りに行く記事ページの上限
+
+async function fillPageSummaries(list, siteByName, oldByUrl, max) {
+  let fetched = 0, found = 0;
+  for (const a of list) {
+    const site = siteByName.get(a.source);
+    if (!site || !site.pageSummary) continue;
+    if (a.summary || a.summaryOriginal) continue; // RSSに概要文があれば何もしない
+    const field = a.region === '海外' ? 'summaryOriginal' : 'summary';
+    // 前回すでに取りに行った記事は、そのときの結果を使う
+    const old = oldByUrl.get(a.url);
+    if (old && old.pageTried) {
+      a.pageTried = true;
+      a[field] = old[field] || null;
+      if (field === 'summaryOriginal') a.summary = old.summary || null; // 訳済みも引き継ぐ
+      continue;
+    }
+    if (fetched >= PAGE_FETCH_LIMIT) continue; // 多すぎる分は次の回に回す
+    fetched++;
+    try {
+      const html = await fetchPage(a.url);
+      const text = shorten(cleanText(findDescription(html)), max);
+      // タイトルと同じだけの紹介文は意味がないので使わない
+      if (text && text !== a.title && text !== a.titleOriginal) { a[field] = text; found++; }
+      a.pageTried = true;
+    } catch (err) {
+      // 取れなくても画面は壊さない。ページがない（404など）ときは、もう取りに行かない。
+      // 通信の失敗など一時的なものなら pageTried をつけず、次の回にもう一度試す
+      if (/^HTTP 4/.test(err.message)) a.pageTried = true;
+      console.log(`紹介文：${a.source} の記事ページを読めませんでした（${err.message}）`);
+    }
+    await new Promise(r => setTimeout(r, 1000)); // 1秒あけて、相手のサイトに負担をかけない
+  }
+  if (fetched) console.log(`紹介文：記事ページ${fetched}件を読み、${found}件の概要文を補いました`);
+}
+
+// HTMLから紹介文を探す（og:description を優先し、なければ description）
+function findDescription(html) {
+  const metas = html.match(/<meta\b[^>]*>/gi) || [];
+  const pick = re => {
+    for (const m of metas) {
+      if (!re.test(m)) continue;
+      const c = m.match(/content\s*=\s*("([^"]*)"|'([^']*)')/i);
+      if (c) return c[2] ?? c[3] ?? '';
+    }
+    return '';
+  };
+  return pick(/property\s*=\s*["']og:description["']/i) || pick(/name\s*=\s*["']description["']/i);
+}
+
+// 記事ページを読む（文字コードが UTF-8 以外のページにも対応する）
+async function fetchPage(url) {
+  const res = await fetch(url, {
+    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; ai-news-dashboard/1.0; personal RSS reader)' },
+    signal: AbortSignal.timeout(20000)
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const buf = Buffer.from(await res.arrayBuffer());
+  let charset = ((res.headers.get('content-type') || '').match(/charset=([\w-]+)/i) || [])[1];
+  if (!charset) charset = (buf.toString('latin1', 0, 3000).match(/charset=["']?([\w-]+)/i) || [])[1];
+  try { return new TextDecoder(charset || 'utf-8').decode(buf); }
+  catch { return buf.toString('utf8'); }
 }
 
 // ---------------------------------------------------------------------
@@ -445,7 +519,7 @@ function guessPagesUrl() {
 }
 
 // テストのために一部の関数を外から使えるようにする
-module.exports = { main, parseFeed, matchesAny, shouldKeep, classify, markHighlights, cleanText, shorten, trimSummaryStart };
+module.exports = { main, parseFeed, matchesAny, shouldKeep, classify, markHighlights, cleanText, shorten, trimSummaryStart, findDescription };
 
 // 直接実行されたときだけ収集を始める
 if (require.main === module) {
