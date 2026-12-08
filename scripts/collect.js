@@ -84,11 +84,14 @@ async function main() {
   unique.sort((x, y) => new Date(y.publishedAt) - new Date(x.publishedAt));
   const kept = unique.slice(0, config.maxArticles);
 
+  // --- 2-2. 概要文がないサイトは、記事ページの紹介文で補う（取りに行くのは1記事1回だけ） ---
+  const siteByName = new Map(config.sites.map(s => [s.name, s]));
+  await fillPageSummaries(kept, siteByName, oldByUrl, config.summaryMaxLength);
+
   // --- 3. まだ訳していない海外記事を翻訳する ---
   await translateArticles(kept);
 
   // --- 4. 分類をつける（訳したあとの日本語タイトルと、原文タイトルの両方を見る） ---
-  const siteByName = new Map(config.sites.map(s => [s.name, s]));
   for (const a of kept) {
     const result = classify(a, siteByName.get(a.source), config);
     a.groups = result.groups;
@@ -118,7 +121,7 @@ async function main() {
 // 記事1件のデータを作る（企画書の「保存するデータ」の形）
 // ---------------------------------------------------------------------
 function makeArticle(site, it, published, old, config) {
-  const summary = shorten(it.summary, config.summaryMaxLength);
+  const summary = shorten(trimSummaryStart(it.summary, site.summaryStartAfter), config.summaryMaxLength);
   if (site.region !== '海外') {
     return {
       title: it.title, titleOriginal: null,
@@ -138,6 +141,77 @@ function makeArticle(site, it, published, old, config) {
     url: it.url, source: site.name, region: site.region,
     groups: [], categories: [], publishedAt: published
   };
+}
+
+// ---------------------------------------------------------------------
+// 記事ページの紹介文で概要文を補う
+// サイトの設定で pageSummary を true にしたサイトだけが対象（RSSに概要文が入っていないサイト）。
+// 紹介文とは、記事ページの <meta property="og:description"> や <meta name="description"> に
+// サイト自身が書いている1〜2文の説明（検索結果やSNSに出る文）のこと。
+// 一度取りに行った記事は pageTried を記録し、次の回からは取りに行かない（相手のサイトに負担をかけないため）
+// ---------------------------------------------------------------------
+const PAGE_FETCH_LIMIT = 20; // 1回の収集で取りに行く記事ページの上限
+
+async function fillPageSummaries(list, siteByName, oldByUrl, max) {
+  let fetched = 0, found = 0;
+  for (const a of list) {
+    const site = siteByName.get(a.source);
+    if (!site || !site.pageSummary) continue;
+    if (a.summary || a.summaryOriginal) continue; // RSSに概要文があれば何もしない
+    const field = a.region === '海外' ? 'summaryOriginal' : 'summary';
+    // 前回すでに取りに行った記事は、そのときの結果を使う
+    const old = oldByUrl.get(a.url);
+    if (old && old.pageTried) {
+      a.pageTried = true;
+      a[field] = old[field] || null;
+      if (field === 'summaryOriginal') a.summary = old.summary || null; // 訳済みも引き継ぐ
+      continue;
+    }
+    if (fetched >= PAGE_FETCH_LIMIT) continue; // 多すぎる分は次の回に回す
+    fetched++;
+    try {
+      const html = await fetchPage(a.url);
+      const text = shorten(cleanText(findDescription(html)), max);
+      // タイトルと同じだけの紹介文は意味がないので使わない
+      if (text && text !== a.title && text !== a.titleOriginal) { a[field] = text; found++; }
+      a.pageTried = true;
+    } catch (err) {
+      // 取れなくても画面は壊さない。ページがない（404など）ときは、もう取りに行かない。
+      // 通信の失敗など一時的なものなら pageTried をつけず、次の回にもう一度試す
+      if (/^HTTP 4/.test(err.message)) a.pageTried = true;
+      console.log(`紹介文：${a.source} の記事ページを読めませんでした（${err.message}）`);
+    }
+    await new Promise(r => setTimeout(r, 1000)); // 1秒あけて、相手のサイトに負担をかけない
+  }
+  if (fetched) console.log(`紹介文：記事ページ${fetched}件を読み、${found}件の概要文を補いました`);
+}
+
+// HTMLから紹介文を探す（og:description を優先し、なければ description）
+function findDescription(html) {
+  const metas = html.match(/<meta\b[^>]*>/gi) || [];
+  const pick = re => {
+    for (const m of metas) {
+      if (!re.test(m)) continue;
+      const c = m.match(/content\s*=\s*("([^"]*)"|'([^']*)')/i);
+      if (c) return c[2] ?? c[3] ?? '';
+    }
+    return '';
+  };
+  return pick(/property\s*=\s*["']og:description["']/i) || pick(/name\s*=\s*["']description["']/i);
+}
+
+// 記事ページを読む（文字コードが UTF-8 以外のページにも対応する）
+async function fetchPage(url) {
+  const res = await fetch(url, {
+    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; ai-news-dashboard/1.0; personal RSS reader)' },
+    signal: AbortSignal.timeout(20000)
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const buf = Buffer.from(await res.arrayBuffer());
+  let charset = ((res.headers.get('content-type') || '').match(/charset=([\w-]+)/i) || [])[1];
+  if (!charset) charset = (buf.toString('latin1', 0, 3000).match(/charset=["']?([\w-]+)/i) || [])[1];
+  try { return new TextDecoder(charset || 'utf-8').decode(buf); }
+  catch { return buf.toString('utf8'); }
 }
 
 // ---------------------------------------------------------------------
@@ -273,10 +347,22 @@ function parseFeed(xml) {
     if (!title || !url) continue;
     const dateText = tag(b, 'pubDate') || tag(b, 'published') || tag(b, 'updated') || tag(b, 'dc:date');
     const d = dateText ? new Date(dateText.trim()) : null;
-    const summary = cleanText(tag(b, 'description') || tag(b, 'summary') || tag(b, 'content'));
+    const summary = pickSummary(b);
     items.push({ title, url, summary, date: d && !isNaN(d) ? d.toISOString() : null });
   }
   return items;
+}
+
+// 概要文に使う文を選ぶ
+// ふつうは description（RSS）か summary（Atom）を使う。
+// ただし、それがないときや、サイト側で「...」と途中で切られているときは、
+// より長い content（本文の抜粋）があればそちらを使う（あとで文の区切りで短くする）
+function pickSummary(block) {
+  const main = cleanText(tag(block, 'description') || tag(block, 'summary'));
+  const content = cleanText(tag(block, 'content'));
+  if (!main) return content;
+  const cutBySite = /(\.{3,}|…+|\[…\])$/.test(main);
+  return cutBySite && content.length > main.length ? content : main;
 }
 
 // <名前>…</名前> の中身を取り出す
@@ -321,12 +407,61 @@ function decodeEntities(s) {
   });
 }
 
-// 長い概要文を決まった文字数で切る
+// 概要文の頭についている余計な部分（タイトルのくり返し・筆者名・日付・シェアボタンの文字など）を消す
+// サイトの設定 summaryStartAfter に書いた言葉が見つかったら、その言葉より後ろだけを使う
+// 例：Web担当者Forum は「…シェア ポスト はてブ Bluesky Googleのお気に入りに追加」のあとに本文が始まる
+function trimSummaryStart(s, marker) {
+  if (!s || !marker) return s || '';
+  const i = s.indexOf(marker);
+  return i >= 0 ? s.slice(i + marker.length).trim() : s;
+}
+
+// 長い概要文を決まった文字数におさめる
+// 文の途中でぶつ切りにすると、読みにくく、翻訳もおかしくなるため、
+// できるだけ「。」や「. 」など文の終わりで切る
 function shorten(s, max) {
   if (!s) return '';
   // 「The post ○○ appeared first on △△.」のような決まり文句を消す
   s = s.replace(/\s*The post .* appeared first on .*$/i, '').trim();
-  return s.length > max ? s.slice(0, max).trim() + '…' : s;
+  // 本文の後ろにつく「関連記事」の一覧から先を消す
+  s = s.replace(/\s+関連記事\s[\s\S]*$/, '').trim();
+  // 末尾の「続きを読む」「Read more」などを消す
+  s = s.replace(/\s*(続きを読む|続きを見る|もっと読む|Read more|Continue reading)\s*[»›>…]*\s*$/i, '').trim();
+
+  // サイト側で途中で切られている（末尾が「...」「…」）なら、最後の文の終わりまでに戻す
+  const cutBySite = /(\.{3,}|…+|\[…\])$/.test(s);
+  if (cutBySite) s = s.replace(/\s*(\.{3,}|…+|\[…\])$/, '');
+
+  if (s.length <= max && !cutBySite) return s;
+
+  // 上限までの範囲で、最後の文の終わりを探す
+  const head = s.slice(0, max + 1);
+  const end = lastSentenceEnd(head);
+  // 文の終わりが前のほう（上限の4割より前）にしかないなら、短くなりすぎるので使わない。
+  // ただしサイト側で途中で切られた文は、短くても切れ目のない文だけを残すほうを選ぶ
+  const enough = cutBySite ? 30 : max * 0.4;
+  if (end >= enough) return s.slice(0, end).trim();
+
+  // 文の終わりで切れないときは、英語なら単語の区切りで切って「…」をつける
+  let cut = s.slice(0, Math.min(max, s.length));
+  const space = cut.lastIndexOf(' ');
+  if (/[A-Za-z]$/.test(cut) && space >= max * 0.6) cut = cut.slice(0, space);
+  return cut.trim() + '…';
+}
+
+// 文の終わり（「。」「！」「？」、または英語の「. 」「! 」「? 」）の位置を後ろから探す
+// 見つかったら、その記号のすぐ後ろの位置を返す。なければ -1
+function lastSentenceEnd(t) {
+  let best = -1;
+  const re = /[。！？]|[.!?]["”’)）]?(?=\s|$)/g;
+  let m;
+  while ((m = re.exec(t)) !== null) {
+    // 「U.S.」「Inc.」のような略語の点は文の終わりとみなさない
+    const before = t.slice(Math.max(0, m.index - 4), m.index);
+    if (m[0][0] === '.' && /(^|\s)([A-Z]|[A-Z][a-z]{1,2}|[A-Z]\.[A-Z])$/.test(before)) continue;
+    best = m.index + m[0].length;
+  }
+  return best;
 }
 
 // ---------------------------------------------------------------------
@@ -384,7 +519,7 @@ function guessPagesUrl() {
 }
 
 // テストのために一部の関数を外から使えるようにする
-module.exports = { main, parseFeed, matchesAny, shouldKeep, classify, markHighlights, cleanText, shorten };
+module.exports = { main, parseFeed, matchesAny, shouldKeep, classify, markHighlights, cleanText, shorten, trimSummaryStart, findDescription };
 
 // 直接実行されたときだけ収集を始める
 if (require.main === module) {

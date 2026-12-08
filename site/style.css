@@ -119,7 +119,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .item a:visited .ttl{color:var(--seen)}
 .orig{display:block;font-size:13px;color:var(--sub);line-height:1.4}
 /* 概要文：2行まで表示し、長い分は「…」で省略する */
-.sum{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.65;color:var(--sub)}
+.sum{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.65;color:var(--sub)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
 .tags:empty{display:none}
 .cat{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--sub)}
