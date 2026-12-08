@@ -118,7 +118,7 @@ async function main() {
 // 記事1件のデータを作る（企画書の「保存するデータ」の形）
 // ---------------------------------------------------------------------
 function makeArticle(site, it, published, old, config) {
-  const summary = shorten(it.summary, config.summaryMaxLength);
+  const summary = shorten(trimSummaryStart(it.summary, site.summaryStartAfter), config.summaryMaxLength);
   if (site.region !== '海外') {
     return {
       title: it.title, titleOriginal: null,
@@ -273,10 +273,22 @@ function parseFeed(xml) {
     if (!title || !url) continue;
     const dateText = tag(b, 'pubDate') || tag(b, 'published') || tag(b, 'updated') || tag(b, 'dc:date');
     const d = dateText ? new Date(dateText.trim()) : null;
-    const summary = cleanText(tag(b, 'description') || tag(b, 'summary') || tag(b, 'content'));
+    const summary = pickSummary(b);
     items.push({ title, url, summary, date: d && !isNaN(d) ? d.toISOString() : null });
   }
   return items;
+}
+
+// 概要文に使う文を選ぶ
+// ふつうは description（RSS）か summary（Atom）を使う。
+// ただし、それがないときや、サイト側で「...」と途中で切られているときは、
+// より長い content（本文の抜粋）があればそちらを使う（あとで文の区切りで短くする）
+function pickSummary(block) {
+  const main = cleanText(tag(block, 'description') || tag(block, 'summary'));
+  const content = cleanText(tag(block, 'content'));
+  if (!main) return content;
+  const cutBySite = /(\.{3,}|…+|\[…\])$/.test(main);
+  return cutBySite && content.length > main.length ? content : main;
 }
 
 // <名前>…</名前> の中身を取り出す
@@ -321,12 +333,61 @@ function decodeEntities(s) {
   });
 }
 
-// 長い概要文を決まった文字数で切る
+// 概要文の頭についている余計な部分（タイトルのくり返し・筆者名・日付・シェアボタンの文字など）を消す
+// サイトの設定 summaryStartAfter に書いた言葉が見つかったら、その言葉より後ろだけを使う
+// 例：Web担当者Forum は「…シェア ポスト はてブ Bluesky Googleのお気に入りに追加」のあとに本文が始まる
+function trimSummaryStart(s, marker) {
+  if (!s || !marker) return s || '';
+  const i = s.indexOf(marker);
+  return i >= 0 ? s.slice(i + marker.length).trim() : s;
+}
+
+// 長い概要文を決まった文字数におさめる
+// 文の途中でぶつ切りにすると、読みにくく、翻訳もおかしくなるため、
+// できるだけ「。」や「. 」など文の終わりで切る
 function shorten(s, max) {
   if (!s) return '';
   // 「The post ○○ appeared first on △△.」のような決まり文句を消す
   s = s.replace(/\s*The post .* appeared first on .*$/i, '').trim();
-  return s.length > max ? s.slice(0, max).trim() + '…' : s;
+  // 本文の後ろにつく「関連記事」の一覧から先を消す
+  s = s.replace(/\s+関連記事\s[\s\S]*$/, '').trim();
+  // 末尾の「続きを読む」「Read more」などを消す
+  s = s.replace(/\s*(続きを読む|続きを見る|もっと読む|Read more|Continue reading)\s*[»›>…]*\s*$/i, '').trim();
+
+  // サイト側で途中で切られている（末尾が「...」「…」）なら、最後の文の終わりまでに戻す
+  const cutBySite = /(\.{3,}|…+|\[…\])$/.test(s);
+  if (cutBySite) s = s.replace(/\s*(\.{3,}|…+|\[…\])$/, '');
+
+  if (s.length <= max && !cutBySite) return s;
+
+  // 上限までの範囲で、最後の文の終わりを探す
+  const head = s.slice(0, max + 1);
+  const end = lastSentenceEnd(head);
+  // 文の終わりが前のほう（上限の4割より前）にしかないなら、短くなりすぎるので使わない。
+  // ただしサイト側で途中で切られた文は、短くても切れ目のない文だけを残すほうを選ぶ
+  const enough = cutBySite ? 30 : max * 0.4;
+  if (end >= enough) return s.slice(0, end).trim();
+
+  // 文の終わりで切れないときは、英語なら単語の区切りで切って「…」をつける
+  let cut = s.slice(0, Math.min(max, s.length));
+  const space = cut.lastIndexOf(' ');
+  if (/[A-Za-z]$/.test(cut) && space >= max * 0.6) cut = cut.slice(0, space);
+  return cut.trim() + '…';
+}
+
+// 文の終わり（「。」「！」「？」、または英語の「. 」「! 」「? 」）の位置を後ろから探す
+// 見つかったら、その記号のすぐ後ろの位置を返す。なければ -1
+function lastSentenceEnd(t) {
+  let best = -1;
+  const re = /[。！？]|[.!?]["”’)）]?(?=\s|$)/g;
+  let m;
+  while ((m = re.exec(t)) !== null) {
+    // 「U.S.」「Inc.」のような略語の点は文の終わりとみなさない
+    const before = t.slice(Math.max(0, m.index - 4), m.index);
+    if (m[0][0] === '.' && /(^|\s)([A-Z]|[A-Z][a-z]{1,2}|[A-Z]\.[A-Z])$/.test(before)) continue;
+    best = m.index + m[0].length;
+  }
+  return best;
 }
 
 // ---------------------------------------------------------------------
@@ -384,7 +445,7 @@ function guessPagesUrl() {
 }
 
 // テストのために一部の関数を外から使えるようにする
-module.exports = { main, parseFeed, matchesAny, shouldKeep, classify, markHighlights, cleanText, shorten };
+module.exports = { main, parseFeed, matchesAny, shouldKeep, classify, markHighlights, cleanText, shorten, trimSummaryStart };
 
 // 直接実行されたときだけ収集を始める
 if (require.main === module) {
