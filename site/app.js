@@ -55,15 +55,20 @@ const SOURCE_COLORS = {
   'ITmedia AI+': '#e4007f',
   'Publickey': '#2a7de1',
   'TechCrunch': '#0a9e01',
-  'The Verge': '#5200ff',
   'OpenAI': '#10a37f',
+  'Google Gemini': '#1a73e8',
   '海外SEO情報ブログ': '#e8590c',
   'Google検索セントラル': '#4285f4',
   'Web担当者Forum': '#0b7285',
-  'MarkeZine': '#c2255c',
+  'U-Site': '#5f3dc4',
+  'ベイジ': '#2b8a3e',
+  'gihyo.jp': '#d9480f',
+  'WebKit': '#1971c2',
   '金融庁': '#495057',
   'JPCERT/CC': '#c92a2a',
-  'フィッシング対策協議会': '#862e9c'
+  'フィッシング対策協議会': '#862e9c',
+  'ITmedia セキュリティ': '#a61e4d',
+  'Security NEXT': '#364fc7'
 };
 // 国内の記事か（古いデータでは「日本」と書かれている）
 const isDomestic = a => a.region === '国内' || a.region === '日本';

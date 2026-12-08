@@ -1,0 +1,44 @@
+# =====================================================================
+# 設定を変えたときの試運転（GitHub Actions）
+# PR（変更の提案）を作ったり更新したりしたときに、実際に各サイトのRSSを読みに行き、
+# 取れたか・何件残ったか・どの記事を外したかを記録（ログ）に出す。
+# 公開ページやデータは変えない（翻訳もしない）ので、何度動いても安全。
+# =====================================================================
+name: 設定の試運転
+
+on:
+  pull_request:
+    paths:
+      - "config/**"
+      - "scripts/**"
+  workflow_dispatch:       # 「Run workflow」ボタンで手動でも動かせる
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ファイルを取り出す
+        uses: actions/checkout@v6
+
+      - name: Node.js を用意する
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: RSSを読んで絞り込みを試す
+        env:
+          DEBUG_FILTER: "1"   # 記事ごとに「残す／外す」と理由を出す
+        run: node scripts/collect.js
+
+      - name: サイトごとの結果をまとめる
+        run: |
+          node -e '
+            const d = require("./site/news.json");
+            console.log("サイト | 取得 | 件数");
+            for (const s of d.sources) console.log(`${s.name} | ${s.ok ? "○" : "×"} | ${s.count}`);
+            const bad = d.sources.filter(s => !s.ok);
+            if (bad.length) { console.log("取得できなかったサイト：" + bad.map(s => s.name).join("、")); process.exitCode = 1; }
+          '

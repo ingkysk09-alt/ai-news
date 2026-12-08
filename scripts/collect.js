@@ -43,12 +43,14 @@ async function main() {
   const oldByUrl = new Map(previous.articles.map(a => [a.url, a]));
 
   const now = new Date();
-  const oldest = now.getTime() - config.keepDays * 24 * 60 * 60 * 1000;
+  const DAY = 24 * 60 * 60 * 1000;
   const articles = [];
   const sources = [];
 
   // --- 1. サイトごとにRSSを読む ---
   for (const site of config.sites) {
+    // 残す日数：サイトに keepDays があればそれ（更新が少ないサイト用）、なければ全体の keepDays
+    const oldest = now.getTime() - (site.keepDays || config.keepDays) * DAY;
     try {
       const xml = await fetchText(site.url);
       const items = parseFeed(xml);
@@ -61,7 +63,7 @@ async function main() {
         const published = it.date || (old && old.publishedAt) || now.toISOString();
         if (new Date(published).getTime() < oldest) continue; // 古すぎる記事は入れない
         // サイトごとの決まりで、残すかどうかを決める（翻訳の前に絞るので、翻訳の文字数も減る）
-        const keep = shouldKeep(site, it.title, config);
+        const keep = shouldKeep(site, it, config);
         if (DEBUG) console.log(`  ${keep.ok ? '残す' : '外す'}｜${site.name}｜${it.title}${keep.ok ? '' : `（${keep.why}）`}`);
         if (!keep.ok) continue;
         articles.push(makeArticle(site, it, published, old, config));
@@ -278,6 +280,7 @@ function matchesAny(text, words) {
 
 // ---------------------------------------------------------------------
 // 記事を残すかどうかを、サイトごとの決まりで判断する
+//   0. RSSのカテゴリが excludeCategories に当たったら外す
 //   1. 外す言葉（exclude で選んだリスト）に当たったら外す。
 //      ただし金融機関の言葉（exceptWords）も入っていれば、例外として残す
 //   2. keep が "all" のサイトは、外す言葉に当たらなければすべて残す
@@ -285,7 +288,11 @@ function matchesAny(text, words) {
 //   4. keep が "match" のサイトは、残す言葉に当たった記事だけ残す
 //      残す言葉は include があればそれ、なければ分類（mainGroup・matchGroups）の言葉＋addWords
 // ---------------------------------------------------------------------
-function shouldKeep(site, title, config) {
+function shouldKeep(site, item, config) {
+  const title = item.title;
+  // RSSのカテゴリ（サイト側がつけた分類名）で外す。例：OpenAI の「Research」「Startup」
+  const badCategory = (item.categories || []).find(c => (site.excludeCategories || []).some(x => x.toLowerCase() === c.toLowerCase()));
+  if (badCategory) return { ok: false, why: `外すカテゴリ：${badCategory}` };
   const lists = config.excludeLists || {};
   for (const name of site.exclude || []) {
     if (matchesAny(title, lists[name] || []) && !matchesAny(title, config.exceptWords || [])) {
@@ -348,7 +355,8 @@ function parseFeed(xml) {
     const dateText = tag(b, 'pubDate') || tag(b, 'published') || tag(b, 'updated') || tag(b, 'dc:date');
     const d = dateText ? new Date(dateText.trim()) : null;
     const summary = pickSummary(b);
-    items.push({ title, url, summary, date: d && !isNaN(d) ? d.toISOString() : null });
+    const categories = findCategories(b);
+    items.push({ title, url, summary, categories, date: d && !isNaN(d) ? d.toISOString() : null });
   }
   return items;
 }
@@ -363,6 +371,18 @@ function pickSummary(block) {
   if (!main) return content;
   const cutBySite = /(\.{3,}|…+|\[…\])$/.test(main);
   return cutBySite && content.length > main.length ? content : main;
+}
+
+// 記事についているカテゴリ名をすべて取り出す
+// RSSは <category>名前</category>、Atomは <category term="名前"/>
+function findCategories(block) {
+  const list = [];
+  for (const m of block.matchAll(/<category\b([^>]*?)(?:\/>|>([\s\S]*?)<\/category>)/gi)) {
+    const term = (m[1].match(/term=["']([^"']+)["']/i) || [])[1];
+    const name = cleanText(term || m[2] || '');
+    if (name) list.push(name);
+  }
+  return list;
 }
 
 // <名前>…</名前> の中身を取り出す
