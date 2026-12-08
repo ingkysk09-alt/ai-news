@@ -6,7 +6,7 @@
 
 // ===== 設定 =====
 const DATA_URL = 'news.json'; // 読み込むデータのファイル
-const PAGE = 20;              // 最初に見せる件数（「もっと見る」で20件ずつ増える）
+const RECENT_HOURS = 24;      // この時間以内の記事を「新着」としてそのまま並べる。それより前は日付ごとにまとめる
 const NEW_MIN = 60;           // この分数以内の記事に「新着」をつける
 const STALE_HOURS = 3;        // 最終更新からこの時間がたったら「止まっているかも」と注意を出す
 const ALL = 'すべて';
@@ -20,7 +20,7 @@ const state = {
   group: ALL,  // 上の段で選んでいる大きな分類
   sub: ALL,    // 下の段で選んでいる小さな分類
   q: '',
-  limit: PAGE,
+  dayOpen: {},  // 日付ごとのまとまりを、自分で開いた（true）・閉じた（false）記録
   status: 'loading', // loading（読み込み中）/ ok / error
   news: null         // 読み込んだ news.json の中身
 };
@@ -44,6 +44,40 @@ function ago(d) {
   if (min < 0 || min >= 1440) return '';
   return min < 60 ? `${min}分前` : `${Math.floor(min / 60)}時間前`;
 }
+// 日本時間の日付を「2026-12-07」の形にする（日付ごとにまとめるときの目印に使う）
+const dayKeyFmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' });
+const dayKey = d => isNaN(d) ? 'unknown' : dayKeyFmt.format(d);
+// 日付の見出し：「12月7日（月）」。今日・昨日にはそのことも添える
+const dayLabelFmt = new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric', weekday: 'short' });
+function dayLabel(key, d) {
+  if (key === 'unknown') return '日時不明';
+  const p = {};
+  dayLabelFmt.formatToParts(d).forEach(x => p[x.type] = x.value);
+  const label = `${p.month}月${p.day}日（${p.weekday}）`;
+  const today = dayKey(new Date());
+  const yesterday = dayKey(new Date(Date.now() - 86400000));
+  if (key === today) return `今日・${label}`;
+  if (key === yesterday) return `昨日・${label}`;
+  return label;
+}
+// 記事を「新着（24時間以内）」と「それより前（日付ごと）」に分ける。list は新しい順に並んでいる前提
+function splitByDay(list) {
+  const recent = [];
+  const days = []; // [{ key, label, items }] の形で、新しい日付から順に入る
+  for (const a of list) {
+    const d = new Date(a.publishedAt);
+    // 日時がない記事は新着に入れず、いちばん下の「日時不明」にまとめる
+    if (!isNaN(d) && minutesAgo(d) < RECENT_HOURS * 60) { recent.push(a); continue; }
+    const key = dayKey(d);
+    let day = days.find(x => x.key === key);
+    if (!day) { day = { key, label: dayLabel(key, d), items: [] }; days.push(day); }
+    day.items.push(a);
+  }
+  // 「日時不明」はいちばん下にする
+  days.sort((x, y) => (x.key === 'unknown') - (y.key === 'unknown'));
+  return { recent, days };
+}
+
 // 表示用のタイトルと概要文（翻訳に失敗していたら英語のまま）
 const showTitle = a => a.title || a.titleOriginal || '（タイトルなし）';
 const showSummary = a => a.summary || a.summaryOriginal || '';
@@ -141,6 +175,36 @@ function highlightHtml(list) {
 }
 
 
+// ===== 記事の一覧：新着はそのまま、それより前は日付ごとに折りたたむ =====
+// name は今選んでいる分類の名前（「すべて」のときは空）
+function listHtml(rows, name) {
+  const { recent, days } = splitByDay(rows);
+  const searching = !!state.q.trim();
+
+  // 新着（24時間以内）
+  let html = `<div class="sec-h"><h2>${esc(name ? name + 'の新着' : '新着')}</h2><span class="sub">24時間以内・<span class="num">${recent.length}</span>件</span></div>`;
+  html += recent.length
+    ? `<ul class="list">${recent.map(itemHtml).join('')}</ul>`
+    : `<p class="none-new">24時間以内の新しい記事はありません。下の日付から過去の記事を見られます。</p>`;
+
+  // それより前：日付ごとのまとまり（タップで開閉）
+  if (days.length) {
+    const older = days.reduce((n, day) => n + day.items.length, 0);
+    html += `<div class="sec-h"><h2>これまでの記事</h2><span class="sub">日付ごと・<span class="num">${older}</span>件</span></div><div class="days">`;
+    days.forEach((day, i) => {
+      // 開くかどうか：自分で開閉した記録があればそれ。なければ、検索中はすべて開く／新着が0件なら最新の日だけ開く
+      const auto = searching || (!recent.length && i === 0);
+      const open = searching ? true : (state.dayOpen[day.key] ?? auto);
+      html += `<details class="day" data-day="${esc(day.key)}"${open ? ' open' : ''}>
+        <summary><span class="dname">${esc(day.label)}</span><span class="dcnt num">${day.items.length}件</span></summary>
+        <ul class="list">${day.items.map(itemHtml).join('')}</ul>
+      </details>`;
+    });
+    html += '</div>';
+  }
+  return html;
+}
+
 // ===== データの状態ごとのメッセージ =====
 function message(kind) {
   if (kind === 'loading') return `<p class="info">読み込み中…</p>`;
@@ -179,16 +243,14 @@ function render() {
   const subNames = current && current.subs && current.subs.length ? [ALL, ...current.subs] : [];
   const subs = subNames.map(c => `<button data-sub="${esc(c)}" aria-pressed="${state.sub === c}">${esc(c)}<span class="cnt num">${all.length ? bySub(inGroup, c).length : ''}</span></button>`).join('');
   const rows = bySub(inGroup, state.sub);
-  const listTitle = state.group === ALL ? '新着順' : `${state.sub !== ALL ? state.sub : state.group}の新着`;
-  const shown = rows.slice(0, state.limit);
+  const name = state.group === ALL ? '' : (state.sub !== ALL ? state.sub : state.group);
 
   let body;
   if (state.status !== 'ok') body = message(state.status);
   else if (!all.length) body = message('none');
   else if (!rows.length) body = message('zero');
   else body = highlightHtml(inGroup) + (state.q.trim() ? `<p class="info">「${esc(state.q.trim())}」の検索結果：<span class="num">${rows.length}</span>件</p>` : '')
-    + `<div class="sec-h"><h2>${esc(listTitle)}</h2><span class="sub num">${rows.length}件</span></div><ul class="list">${shown.map(itemHtml).join('')}</ul>`
-    + (rows.length > shown.length ? `<button class="more" data-act="more">もっと見る（残り<span class="num">${rows.length - shown.length}</span>件）</button>` : '');
+    + listHtml(rows, name);
 
   // 取れなかったサイトがあれば、いちばん下にお知らせを出す
   const failed = news && news.sources ? news.sources.filter(s => !s.ok).map(s => s.name) : [];
@@ -272,6 +334,13 @@ async function load() {
 // ===== 操作への反応 =====
 app.addEventListener('click', e => {
   // 記事カードをタップしたら、元のページへ行かずに詳細（概要文の全文）を開く
+  // 日付の見出しをタップしたら、開いた／閉じたを覚えておく（1分ごとの描き直しや分類の切り替えでも元に戻らないように）
+  const sum = e.target.closest('details.day > summary');
+  if (sum) {
+    const day = sum.parentElement;
+    state.dayOpen[day.dataset.day] = !day.open; // タップの直後に開閉が切り替わるので、今の逆を記録する
+    return;
+  }
   const card = e.target.closest('a[data-i]');
   if (card) {
     e.preventDefault();
@@ -281,15 +350,14 @@ app.addEventListener('click', e => {
   const t = e.target.closest('button');
   if (!t) return;
   // 大きな分類を変えたら、小さな分類は「すべて」に戻す
-  if (t.dataset.group) { state.group = t.dataset.group; state.sub = ALL; state.limit = PAGE; render(); scrollTo(0, 0); }
-  if (t.dataset.sub) { state.sub = t.dataset.sub; state.limit = PAGE; render(); }
-  if (t.dataset.act === 'reset') { state.q = ''; state.group = ALL; state.sub = ALL; state.limit = PAGE; render(); }
-  if (t.dataset.act === 'more') { state.limit += PAGE; render(); }
-  if (t.dataset.act === 'clear') { state.q = ''; state.limit = PAGE; render(); }
+  if (t.dataset.group) { state.group = t.dataset.group; state.sub = ALL; render(); scrollTo(0, 0); }
+  if (t.dataset.sub) { state.sub = t.dataset.sub; render(); }
+  if (t.dataset.act === 'reset') { state.q = ''; state.group = ALL; state.sub = ALL; render(); }
+  if (t.dataset.act === 'clear') { state.q = ''; render(); }
   if (t.dataset.act === 'reload') load();
 });
 app.addEventListener('input', e => {
-  if (e.target.id === 'q') { state.q = e.target.value; state.limit = PAGE; render(); }
+  if (e.target.id === 'q') { state.q = e.target.value; render(); }
 });
 
 load();

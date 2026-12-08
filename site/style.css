@@ -71,7 +71,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .sbox input::-webkit-search-cancel-button{display:none}
 .sbox .x{position:absolute;right:2px;top:11px;width:44px;height:44px;border:0;background:none;color:var(--sub);font-size:20px;cursor:pointer}
 
-/* ===== 見出し（注目ニュース・新着順） ===== */
+/* ===== 見出し（注目ニュース・新着・これまでの記事） ===== */
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:20px 2px 10px}
 .sec-h h2{margin:0;font-size:18px;letter-spacing:-.01em}
 .sec-h .sub{font-size:13px;color:var(--sub)}
@@ -130,7 +130,22 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .g.fin{color:var(--fin);background:color-mix(in srgb,var(--fin) 14%,transparent)}
 .g.sec{color:var(--sec);background:color-mix(in srgb,var(--sec) 12%,transparent)}
 .hl{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
-.more{display:block;width:100%;min-height:50px;margin:16px 0 0;border:0;border-radius:999px;background:var(--card);box-shadow:var(--shadow);color:var(--brand);font-weight:700;cursor:pointer}
+/* 24時間以内の記事がないときのひとこと */
+.none-new{margin:0;padding:16px;border-radius:var(--radius);border:1px dashed var(--line);font-size:14px;color:var(--sub)}
+
+/* ===== これまでの記事：日付ごとのまとまり（タップで開閉） ===== */
+.days{display:grid;gap:10px}
+.day summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 16px;border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);font-weight:700;cursor:pointer;list-style:none}
+.day summary::-webkit-details-marker{display:none}
+/* 右端の「›」：閉じているときは右向き、開くと下向きになる */
+.day summary::after{content:"";flex:none;width:9px;height:9px;margin:0 4px 0 auto;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(-45deg);transition:transform .2s}
+.day[open] summary::after{transform:rotate(45deg)}
+.day summary:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.dname{font-size:16px}
+.dcnt{font-size:13px;font-weight:500;color:var(--sub);padding:1px 9px;border-radius:999px;background:var(--chip)}
+/* 開いたときの記事一覧：見出しの下に少しすき間をあける */
+.day .list{margin-top:10px}
+.day[open] summary{color:var(--brand)}
 .note{font-size:13px;color:var(--sub);margin:16px 2px 0}
 .note.warn{color:var(--warn)}
 
