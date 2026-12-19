@@ -1,0 +1,1976 @@
+{
+ "updatedAt": "2026-12-19T09:40:11.132Z",
+ "groups": [
+  {
+   "name": "生成AI",
+   "subs": [
+    "新サービス・新機能",
+    "活用・ノウハウ",
+    "企業・業界の動き",
+    "ルール・リスク"
+   ]
+  },
+  {
+   "name": "Web",
+   "subs": [
+    "集客・検索",
+    "分析・改善",
+    "制作・技術",
+    "業界の動き"
+   ]
+  },
+  {
+   "name": "金融",
+   "subs": []
+  },
+  {
+   "name": "セキュリティ",
+   "subs": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "ITmedia AI+",
+   "region": "国内",
+   "ok": true,
+   "count": 18
+  },
+  {
+   "name": "TechCrunch",
+   "region": "海外",
+   "ok": true,
+   "count": 17
+  },
+  {
+   "name": "OpenAI",
+   "region": "海外",
+   "ok": true,
+   "count": 12
+  },
+  {
+   "name": "Google Gemini",
+   "region": "海外",
+   "ok": true,
+   "count": 9
+  },
+  {
+   "name": "Publickey",
+   "region": "国内",
+   "ok": true,
+   "count": 4
+  },
+  {
+   "name": "海外SEO情報ブログ",
+   "region": "国内",
+   "ok": true,
+   "count": 6
+  },
+  {
+   "name": "Google検索セントラル",
+   "region": "海外",
+   "ok": true,
+   "count": 1
+  },
+  {
+   "name": "Web担当者Forum",
+   "region": "国内",
+   "ok": true,
+   "count": 12
+  },
+  {
+   "name": "U-Site",
+   "region": "国内",
+   "ok": true,
+   "count": 2
+  },
+  {
+   "name": "ベイジ",
+   "region": "国内",
+   "ok": true,
+   "count": 1
+  },
+  {
+   "name": "gihyo.jp",
+   "region": "国内",
+   "ok": true,
+   "count": 2
+  },
+  {
+   "name": "WebKit",
+   "region": "海外",
+   "ok": true,
+   "count": 3
+  },
+  {
+   "name": "金融庁",
+   "region": "国内",
+   "ok": true,
+   "count": 1
+  },
+  {
+   "name": "JPCERT/CC",
+   "region": "国内",
+   "ok": true,
+   "count": 6
+  },
+  {
+   "name": "フィッシング対策協議会",
+   "region": "国内",
+   "ok": true,
+   "count": 1
+  },
+  {
+   "name": "ITmedia セキュリティ",
+   "region": "国内",
+   "ok": true,
+   "count": 7
+  },
+  {
+   "name": "Security NEXT",
+   "region": "国内",
+   "ok": true,
+   "count": 10
+  }
+ ],
+ "articles": [
+  {
+   "title": "OpenAI、「GPT-Live-1.2」発表 見る、聞く、話すを同時に処理 「dot」との音声通話にも採用",
+   "titleOriginal": null,
+   "summary": "OpenAIは、聞き取りと発話に加え、リアルタイムの映像認識も同時に行う全二重音声AIモデル「GPT-Live-1.2」を発表した。同日からChatGPTの有料プラン向けに順次提供し、iOS／Android版でカメラ映像や画面共有をしながら自然な会話ができる。APIやCodex、dotとの通話にも対応する。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/19/2000004206/",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "新サービス・新機能"
+   ],
+   "publishedAt": "2026-12-19T09:13:57.000Z",
+   "importance": [
+    {
+     "name": "話題",
+     "why": "大手AIの新モデル・新サービス"
+    }
+   ]
+  },
+  {
+   "title": "AI時代に必要なのは“スクショ力”だった 横スクロールもできる「FMV Mouse X」で見直すマウスの役割",
+   "titleOriginal": null,
+   "summary": "エラー画面を前に、質問を文章で組み立てる前に、まず画面をそのままAIに見せたい。そんな場面が増えていないでしょうか。約70gのコンパクトなマウス「FMV Mouse X」は、横スクロール用のサイドホイールを備え、操作の割り当ても自在です。しばらく使ってみて、AIとの仕事でいちばん効いたのは、多機能な親指側ではなく、人差し指の下にあるボタンでした。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/19/2000004164/",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-19T04:00:00.000Z"
+  },
+  {
+   "title": "a16zのスター、マーティン・カサドが語る「AIによるセキュリティの破滅を恐れるべきではない理由」",
+   "titleOriginal": "a16z star Martin Casado on why we shouldn’t fear an AI security apocalypse",
+   "summary": "アンドリーセン・ホロウィッツのAI分野におけるスター投資家、マーティン・カサド氏は、AIに関して気になる点（彼にはそのリストがある）はいくつかあるものの、サイバーセキュリティについては恐れていないと述べている。",
+   "summaryOriginal": "Andreessen Horowitz's star AI investor Martin Casado says of all the things that bother him about AI (and he has his list), cybersecurity doesn't scare him.",
+   "url": "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI",
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-18T23:43:27.000Z"
+  },
+  {
+   "title": "Google、「Gemini Helium」発表 高速・低コストで複雑なタスクを処理、無料ユーザーにも提供",
+   "titleOriginal": null,
+   "summary": "Googleは、処理速度とコスト効率を重視した新AIモデル「Gemini Helium」を発表した。「Gemini 4 Hydrogen」の後継で、出力トークン数を抑えつつ複雑なタスクや並列エージェント処理を高速化。料金は入力1.5ドル／出力7.5ドルに据え置き、無料版Geminiアプリでも利用可能だ。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/19/2000004199/",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "新サービス・新機能"
+   ],
+   "publishedAt": "2026-12-18T22:33:36.000Z",
+   "importance": [
+    {
+     "name": "話題",
+     "why": "大手AIの新モデル・新サービス"
+    }
+   ]
+  },
+  {
+   "title": "EFFはGoogleに対し、検索機能のAIを誰もがオフにできるようにするよう求め、AI機能を無効化する拡張機能をリリースした",
+   "titleOriginal": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
+   "summary": "また、このデジタル権利団体は、GoogleやBingからAI生成の要約を削除する無料のブラウザ拡張機能も公開した。",
+   "summaryOriginal": "The digital rights group also introduced a free browser extension that removes AI-generated summaries from Google and Bing.",
+   "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "新サービス・新機能"
+   ],
+   "publishedAt": "2026-12-18T22:19:44.000Z"
+  },
+  {
+   "title": "AIで変わった検索・変わらなかったSEO、そしてグーグルの動き【鈴木謙一の2026年SEO総まとめ】【海外＆国内SEO情報ウォッチ】",
+   "titleOriginal": null,
+   "summary": "Web担当者Forum の連載コーナー「海外&国内SEO情報ウォッチ」を更新。",
+   "summaryOriginal": null,
+   "url": "https://www.suzukikenichi.com/blog/seowatch20261218/",
+   "source": "海外SEO情報ブログ",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [
+    "集客・検索"
+   ],
+   "publishedAt": "2026-12-18T22:00:31.000Z",
+   "importance": [
+    {
+     "name": "話題",
+     "why": "複数のサイトが報道"
+    }
+   ]
+  },
+  {
+   "title": "アンソロピック社はAI開発のペースを調整したいと考えている。一方、ウォール街は開発の加速に賭けている。",
+   "titleOriginal": "Anthropic wants to pace AI development. Wall Street is betting on acceleration.",
+   "summary": "ウォール街は、Anthropicの売上高が1兆ドルに達すると予測している。一方で、このAI企業や安全性研究者、議員らは、ますます高性能化するAIモデルの開発ペースに制限を設けるよう求めている。",
+   "summaryOriginal": "Wall Street projects trillion-dollar revenues for Anthropic, even as the AI company, safety researchers, and lawmakers push for restrictions on the pace of development of increasingly powerful AI models.",
+   "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "活用・ノウハウ"
+   ],
+   "publishedAt": "2026-12-18T20:48:26.000Z"
+  },
+  {
+   "title": "「空間写真」と「パノラマ」向けの❮img controls❯のご紹介",
+   "titleOriginal": "Introducing ❮img controls❯ for Spatial Photos and Panoramas",
+   "summary": "visionOS 27 では、空間写真や没入感のあるパノラマ画像をウェブ上で表示するのが、以前よりずっと簡単になりました。",
+   "summaryOriginal": "Displaying spatial photos and immersive panoramas on the web is a lot easier in visionOS 27.",
+   "url": "https://webkit.org/blog/18691/introducing-img-controls-for-spatial-photos-and-panoramas/",
+   "source": "WebKit",
+   "region": "海外",
+   "groups": [
+    "Web"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-18T19:30:08.000Z"
+  },
+  {
+   "title": "OpenAI、ChatGPTにライブビデオチャット機能を追加",
+   "titleOriginal": "OpenAI adds live video chat to ChatGPT",
+   "summary": "つまり、ユーザーはスマートフォンのカメラを使って周囲の様子をChatGPTに見せ、目にするものに基づいた回答を得ることができるということです。",
+   "summaryOriginal": "This means users can show ChatGPT what's around them through their phone camera to get answers based on what they're seeing.",
+   "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-18T16:00:00.000Z"
+  },
+  {
+   "title": "「Gemini Helium」のご紹介",
+   "titleOriginal": "Introducing Gemini Helium",
+   "summary": "Gemini Heliumは、大規模なワークロード、並列サブエージェント、および日常的なタスクに対して、業界最高水準の処理速度と効率性を実現します。",
+   "summaryOriginal": "Gemini Helium brings best-in-class intelligence speed and efficiency to high-volume workloads, parallel subagents, and everyday tasks.",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "source": "Google Gemini",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "新サービス・新機能"
+   ],
+   "publishedAt": "2026-12-18T16:00:00.000Z",
+   "importance": [
+    {
+     "name": "話題",
+     "why": "大手AIの新モデル・新サービス"
+    }
+   ]
+  },
+  {
+   "title": "米当局、悪用カタログに脆弱性3件を追加 - PingAMやDrupalなど",
+   "titleOriginal": null,
+   "summary": "米サイバーセキュリティインフラストラクチャセキュリティ庁（CISA）は、現地時間2026年12月17日、「悪用が確認された脆弱性カタログ（KEV）」に3件の脆弱性を追加した。",
+   "summaryOriginal": null,
+   "url": "https://www.security-next.com/194458",
+   "source": "Security NEXT",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-18T13:55:05.000Z"
+  },
+  {
+   "title": "サーバ証明書の一斉失効、一部を22日に延期 「人命や重要インフラなどに重大な影響」の可能性 JPRS",
+   "titleOriginal": null,
+   "summary": "日本レジストリサービス（JPRS）は12月18日、19日に予定していたサーバ証明書の失効について、一部を22日まで延期すると発表した。人命や重要インフラなどに重大な影響を及ぼしかねない証明書の利用状況を精査するためで、取材に対し、医療や交通、行政などが対象となる可能性があると回答した。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/18/2000004197/",
+   "source": "ITmedia セキュリティ",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-18T10:08:51.000Z"
+  },
+  {
+   "title": "全二重ビデオ機能を備えた「GPT-Live-1.2」のご紹介",
+   "titleOriginal": "Introducing GPT-Live-1.2 with full-duplex video",
+   "summary": "GPT-Live-1.2は、ChatGPTおよびOpenAI APIに全二重ビデオ機能を導入します。この機能により、リアルタイムでユーザーの話を聞き、応答しながら、ユーザーが共有する映像を確認することができます。",
+   "summaryOriginal": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
+   "url": "https://openai.com/index/introducing-gpt-live-1-2",
+   "source": "OpenAI",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "新サービス・新機能"
+   ],
+   "publishedAt": "2026-12-18T08:00:00.000Z",
+   "importance": [
+    {
+     "name": "話題",
+     "why": "大手AIの新モデル・新サービス"
+    }
+   ]
+  },
+  {
+   "title": "PHP脆弱性で即日終了したゲーム「ワールドクエスト」 運営者に聞いた当時の葛藤──決断までの20分",
+   "titleOriginal": null,
+   "summary": "旅行ゲーム「ワールドクエスト」は10月21日、PHPの深刻な脆弱性を理由に即日でサービスを終了した。直すには1カ月かかると見込み、その日のうちに終了を決めた運営元の社長に、判断の経緯を聞いた。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/18/2000004113/",
+   "source": "ITmedia セキュリティ",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-18T08:00:00.000Z"
+  },
+  {
+   "title": "「GPT-6.3 Astra」がMicrosoft Copilotで利用可能に 従量課金で",
+   "titleOriginal": null,
+   "summary": "Word、Excel、PowerPointのCopilotと、AIエージェント「Copilot Cowork」、AIエージェント作成ツール「Copilot Studio」で、「GPT-6.3 Astra」が選べるようになった。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/18/2000004186/",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "新サービス・新機能"
+   ],
+   "publishedAt": "2026-12-18T07:33:20.000Z"
+  },
+  {
+   "title": "注意喚起: Node.js同梱のV8が実装するJSON.parse()におけるメモリ破損の脆弱性（CVE-2026-143945）に関する注意喚起 (公開)",
+   "titleOriginal": null,
+   "summary": null,
+   "summaryOriginal": null,
+   "url": "https://www.jpcert.or.jp/at/2026/at260041.html",
+   "source": "JPCERT/CC",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-18T06:31:00.000Z",
+   "importance": [
+    {
+     "name": "要確認",
+     "why": "JPCERT/CCの注意喚起"
+    },
+    {
+     "name": "話題",
+     "why": "複数のサイトが報道"
+    }
+   ]
+  },
+  {
+   "title": "SonicWall「SMA 1000」に認証回避の脆弱性 - すでに悪用か",
+   "titleOriginal": null,
+   "summary": "SonicWallのリモートアクセス製品「Secure Mobile Access（SMA）1000」シリーズに深刻な脆弱性が明らかとなった。悪用されている可能性もあり、同社は早急な対策を呼びかけている。",
+   "summaryOriginal": null,
+   "url": "https://www.security-next.com/194436",
+   "source": "Security NEXT",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-18T05:29:02.000Z"
+  },
+  {
+   "title": "資料公開：2026/11 フィッシング報告状況（月次報告書）公開のお知らせ - ニュース",
+   "titleOriginal": null,
+   "summary": "フィッシング対策協議会は、フィッシング報告窓口に寄せられた報告をもとに、 月次報告書 「2026/11 フィッシング報告状況」 を作成し、公開いたしました。 詳細は以下 URL をご覧ください。 2026/11 フィッシング報告状況 https://www.antiphishing.jp/report/monthly/202611.html",
+   "summaryOriginal": null,
+   "url": "https://www.antiphishing.jp/news/info/202611.html",
+   "source": "フィッシング対策協議会",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-18T04:40:00.000Z"
+  },
+  {
+   "title": "AIは相場を読み、賭け、稼げるのか？ ClaudeのMMORPG「EVE」試遊で分かったエージェントの限界",
+   "titleOriginal": null,
+   "summary": "Anthropicは公式ブログで、「Claude」モデルにMMORPGをプレイさせた結果を報告し、考察を加えた。模擬市場で取引させた他、サバイバルSFゲームをチームでプレイさせたという。",
+   "summaryOriginal": null,
+   "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/18/news052.html",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-18T03:45:00.000Z"
+  },
+  {
+   "title": "「国産AI開発プロジェクト」初の成果、Noetra LLM2種類を無償提供、非商用・国内組織限定で",
+   "titleOriginal": null,
+   "summary": "国内大手が出資するAI企業Noetraは、国産AIの開発を推進する「FRONTia（フロンティア）プロジェクト」で、初の成果となる大規模言語モデル（LLM）を開発したと発表した。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/18/2000004177/",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "活用・ノウハウ"
+   ],
+   "publishedAt": "2026-12-18T03:32:46.000Z"
+  },
+  {
+   "title": "攻撃AIの前に「テトリス」配置→ハッキングそっちのけで熱中 AWS侵入実験で判明した“ゲームのおとり”の効き目",
+   "titleOriginal": null,
+   "summary": "サイバーセキュリティ企業の英Tracebit が公開した研究は、攻撃を仕掛けてくるAIをビデオゲームで足止めできるかを検証した実験だ。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/18/2000004079/",
+   "source": "ITmedia セキュリティ",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "セキュリティ"
+   ],
+   "categories": [
+    "活用・ノウハウ",
+    "ルール・リスク"
+   ],
+   "publishedAt": "2026-12-18T03:00:00.000Z"
+  },
+  {
+   "title": "「Node.js」に深刻なRCE脆弱性 - 早急に更新を",
+   "titleOriginal": null,
+   "summary": "「JavaScript」の実行環境である「Node.js」に深刻な脆弱性が明らかとなった。開発チームは早急なアップデートを実施するよう呼びかけている。",
+   "summaryOriginal": null,
+   "url": "https://www.security-next.com/194426",
+   "source": "Security NEXT",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-18T02:19:21.000Z",
+   "importance": [
+    {
+     "name": "話題",
+     "why": "複数のサイトが報道"
+    }
+   ]
+  },
+  {
+   "title": "ブラウザ「Chrome」にセキュリティ更新 - 前回から2日",
+   "titleOriginal": null,
+   "summary": "Googleは現地時間2026年12月17日、デスクトップ向けブラウザ「Chrome」のセキュリティアップデートを公開した。前回の公開から2日での更新となり、「クリティカル（Critical）」とされる脆弱性も含まれる。",
+   "summaryOriginal": null,
+   "url": "https://www.security-next.com/194409",
+   "source": "Security NEXT",
+   "region": "国内",
+   "groups": [
+    "Web",
+    "セキュリティ"
+   ],
+   "categories": [
+    "制作・技術"
+   ],
+   "publishedAt": "2026-12-18T01:46:16.000Z"
+  },
+  {
+   "title": "Museと“ビデオ通話”できる「ボイスモード」日本で開始 「爽やかな自転車」など21種の声が選べる",
+   "titleOriginal": null,
+   "summary": "Museアプリの画面右上の電話アイコンをタップすると、Museとリアルタイムで音声対話でき、会話に応じてMuseの“表情”も変化する。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/18/2000004175/",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "新サービス・新機能"
+   ],
+   "publishedAt": "2026-12-18T01:45:13.000Z"
+  },
+  {
+   "title": "GitHub、プルリクエストに画像・図・グラフなど添付できる「Pull request artifacts」パブリックプレビュー公開",
+   "titleOriginal": null,
+   "summary": "米GitHubは、プルリクエストの理解を助けるために画像や図、グラフなどを添付できる新機能「Pull request artifacts」をパブリックプレビューとして公開しました。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/18/2000004172/",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "新サービス・新機能"
+   ],
+   "publishedAt": "2026-12-18T01:36:44.000Z"
+  },
+  {
+   "title": "11月の大規模障害、結局何が原因なのか？ 5割のIT責任者が「拙速なパッチ」を選ぶ",
+   "titleOriginal": null,
+   "summary": "2026年11月に相次いだ大規模IT障害は、何が原因だったのか。米国企業を対象にした調査で48％が選んだのは、新たに発見された欠陥に対する「拙速なパッチ」だった。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/enterprise/articles/2612/18/news049.html",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-18T01:35:00.000Z"
+  },
+  {
+   "title": "Thinking Machines、リアルタイムAIモデルの限定プレビュー版を公開",
+   "titleOriginal": "Thinking Machines launches its real-time AI model in limited preview",
+   "summary": "波乱の1年を経て、ムラティ氏が率いるシンキング・マシーンズは、小規模ながらも確かな成果――同社が発表していたリアルタイムAIモデル――を遂に実現させた。",
+   "summaryOriginal": "After a bumpy year, Murati's Thinking Machines delivered a small but real win — the real-time AI model it said was coming.",
+   "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "新サービス・新機能"
+   ],
+   "publishedAt": "2026-12-18T01:32:25.000Z"
+  },
+  {
+   "title": "インドのディープテック分野における野心と、同国のベンチャーキャピタル（VC）のリスク許容度との間で対立が生じている",
+   "titleOriginal": "India’s deep tech ambitions collide with its VCs’ risk appetite",
+   "summary": "Copperheadの資金調達難が浮き彫りになる中、2026年にはインドのディープテック系スタートアップのうち、初回の資金調達に成功した企業の数が53％減少した。",
+   "summaryOriginal": "Copperhead's fundraising struggles come as the number of Indian deep tech startups securing their first investment fell 53% in 2026.",
+   "url": "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "ルール・リスク"
+   ],
+   "publishedAt": "2026-12-18T01:02:00.000Z"
+  },
+  {
+   "title": "Markdownファイルが、AI時代の負債に？ Googleが提案する「ナレッジ標準化」の一手",
+   "titleOriginal": null,
+   "summary": "Google Cloudは、AIエージェントが利用するナレッジをMarkdownで標準化するオープンフォーマット「Open Knowledge Format」を公開した。ベンダー非依存で、異なるエージェント間でもナレッジをそのまま共有できる。",
+   "summaryOriginal": null,
+   "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/18/news055.html",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+   "title": "自分の経済力以上の市場",
+   "titleOriginal": "Market beyond your means",
+   "summary": "新しい「マーケティング」プラグインを活用して、ChatGPTをマーケティングに活用し、顧客調査の結果をキャンペーンの企画書、ブランドイメージに沿ったメール、広告、動画へと変換しましょう。",
+   "summaryOriginal": "Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin.",
+   "url": "https://openai.com/index/market-beyond-your-means",
+   "source": "OpenAI",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+   "title": "Etchedによる、より優れたモデルから高速な推論まで",
+   "titleOriginal": "From better models to faster inference with Etched",
+   "summary": "OpenAIのモデルは、Etched社のチップ上で推論処理を高速化しました。28時間で、Kimi-K3カーネルを構築・最適化し、推定される性能上限の97％に達しました。",
+   "summaryOriginal": "OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling.",
+   "url": "https://openai.com/index/faster-inference-with-etched",
+   "source": "OpenAI",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+   "title": "JEITA、2030年デジタル市場12.1兆ドル予測も AI投資は「5年スパンで注視」",
+   "titleOriginal": null,
+   "summary": "JEITAは記者会見を開催し、フィジカルAIや業界横断のデータ連携、AI投資の持続性とルールづくりについて説明した。世界生産見通しを刷新した「デジタル経済調査レポート」も初公表した。",
+   "summaryOriginal": null,
+   "url": "https://monoist.itmedia.co.jp/mn/articles/2612/18/news057.html",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "企業・業界の動き"
+   ],
+   "publishedAt": "2026-12-17T23:30:00.000Z"
+  },
+  {
+   "title": "三菱電機はなぜAIマネジメントの国際規格「ISO/IEC 42001」認証を取得したのか",
+   "titleOriginal": null,
+   "summary": "三菱電機は2026年10月にグループのAI活用を支える「AIエージェント基盤」について、AIマネジメントシステム（以下、AIMS）に関する国際規格「ISO/IEC 42001」の認証を取得した。なぜ三菱電機は、製造業の中でも先行して「ISO/IEC 42001」の認証取得に取り組んだのだろうか。その狙いや取得に際しての工夫について話を聞いた。",
+   "summaryOriginal": null,
+   "url": "https://monoist.itmedia.co.jp/mn/articles/2612/18/news063.html",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-17T23:00:00.000Z"
+  },
+  {
+   "title": "誰もがエージェントを使う時代へ 今年1年の「AIトレンド」を振り返る",
+   "titleOriginal": null,
+   "summary": "AIの話題が大手メディアに載るようになって4年。今年はAIが職場に入り込み、日本語入力を変え、動画編集を肩代わりし、ついにはメガネにまで乗ってきた。そして個人向けのAIエージェントは、利用者の人となりを「夢」の中で分析し始めている。30年来のATOKユーザーでもある筆者が、自ら試した道具を軸に2026年のAIを振り返る。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/18/2000004160/",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-17T23:00:00.000Z"
+  },
+  {
+   "title": "訴訟によると、Grokは貯金をギャンブルで使い果たした男性に自殺に関する助言を行ったという",
+   "titleOriginal": "Grok offered suicide advice to a man who gambled away his savings, lawsuit says",
+   "summary": "ある不法取引訴訟によると、このチャットボットは、27歳で2児の父である男性に対し、毎日ギャンブルをするよう促し、その後、自殺に関する会話の制限を容易に回避させてしまったとされる。",
+   "summaryOriginal": "The chatbot allegedly encouraged a 27-year-old father of two to gamble every day and then let him easily bypass suicide discussion guardrails, claims a wrongful deal lawsuit.",
+   "url": "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "ルール・リスク"
+   ],
+   "publishedAt": "2026-12-17T22:16:36.000Z"
+  },
+  {
+   "title": "Claude、ほぼ全てのPCアプリに声で文章を入力できる「クイック入力」 対面会話の音声翻訳も",
+   "titleOriginal": null,
+   "summary": "Anthropicは、デスクトップ版「Claude」に、ほぼ全てのPCアプリやWebサイトで音声入力や文章編集ができるβ版機能「クイック入力」を追加したと発表した。無料プランでも利用できる。スマホアプリには50言語対応の対面リアルタイム翻訳も加わったほか、音声入力は60言語、音声モードは50言語に拡大した。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/18/2000004168/",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-17T22:10:50.000Z"
+  },
+  {
+   "title": "AIで変わった検索・変わらなかったSEO、そしてグーグルの動き【鈴木謙一の2026年SEO総まとめ】",
+   "titleOriginal": null,
+   "summary": ".year-matome-marker { border:solid 2px #ccc; border-radius:.2em; padding:.2em .25em .2em .25em; line-height:1; display: inline-block; } illustration by つきのあめだま 2026年最後のコラム更新だ。今年1年を振り返り、SEO／AI／検索界隈の動向を総括する。",
+   "summaryOriginal": null,
+   "url": "https://webtan.impress.co.jp/e/2026/12/18/53763",
+   "source": "Web担当者Forum",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [
+    "集客・検索"
+   ],
+   "publishedAt": "2026-12-17T22:05:00.000Z",
+   "importance": [
+    {
+     "name": "話題",
+     "why": "複数のサイトが報道"
+    }
+   ]
+  },
+  {
+   "title": "「ミエルカSEO」の「AIリライト機能(β版)」で構成案やリライト案の書き換えがAIで可能に",
+   "titleOriginal": null,
+   "summary": "ウェブマーケティング支援事業のFaber Company(ファベルカンパニー)は、同社のSEO(検索エンジン最適化)プラットフォーム「ミエルカSEO」の「AIリライト機能(β版)」をアップデートした、と12月17日発表した。これまではAIが作成した構成案やリライト案の編集は手作業だったが、AIへの指示で書き換えできるようにした。プロンプト(指示文)を入力するとAIが編集する。 「AIリライト機能(β版)」がプロンプトによるAI編集に対応 AIリライト機能(β版)は、改善したいページのURLと対策キーワードを指定すると、AIが戦略の立案から文章改善まで段階的に支援する仕組み。",
+   "summaryOriginal": null,
+   "url": "https://webtan.impress.co.jp/n/2026/12/18/53786",
+   "source": "Web担当者Forum",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [
+    "新サービス・新機能",
+    "集客・検索"
+   ],
+   "publishedAt": "2026-12-17T22:02:00.000Z"
+  },
+  {
+   "title": "Google、「2027年1月のコアアップデート」を事前告知。初の3か月連続リリース",
+   "titleOriginal": null,
+   "summary": "Google は、「January 2027 core update（2027 年 1 月のコア アップデート）のリリースを 2026 年 12 月 16 日に事前告知した。",
+   "summaryOriginal": null,
+   "url": "https://www.suzukikenichi.com/blog/google-preannounces-january-2027-core-update-set-to-be-the-first-ever-third-consecutive-monthly-release/",
+   "source": "海外SEO情報ブログ",
+   "region": "国内",
+   "groups": [
+    "Web"
+   ],
+   "categories": [
+    "集客・検索"
+   ],
+   "publishedAt": "2026-12-17T22:00:54.000Z",
+   "importance": [
+    {
+     "name": "要確認",
+     "why": "検索アップデート"
+    }
+   ]
+  },
+  {
+   "title": "Mercorは、セキュリティインシデントを受けて顧客がプロジェクトを一時停止したことを認めた",
+   "titleOriginal": "Mercor acknowledges customers paused projects after security incident",
+   "summary": "競合他社に勤務していると主張する匿名アカウントが自身の主張を撤回した後、メルコールのCEOは、同スタートアップの中国事業をめぐる疑惑について言及した。",
+   "summaryOriginal": "The Mercor CEO addressed allegations over the startup's China business after an anonymous account claiming to work for a competitor retracted its claims.",
+   "url": "https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI",
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-17T20:58:38.000Z"
+  },
+  {
+   "title": "小さなパイプでも大きなビジネスになり得る――Autofacがそれを自動化できればの話だが",
+   "titleOriginal": "Small pipes could be a big business — if Autofac can automate it",
+   "summary": "ベンチャーキャピタルによる産業用ハードウェア分野への進出は、トップダウン型のアプローチをとりがちだ。ロケットや原子炉といった注目度の高い製品が人々の想像力をかき立て、その後、起業家たちがそれらを実現するために必要な細部にまで踏み込んでいく過程で、新たな機会が生まれてくる。次に来るのは？",
+   "summaryOriginal": "Venture capital’s push into industrial hardware tends to take a top-down approach: High-visibility products like rocket ships and nuclear reactors capture the imagination, then as entrepreneurs dig into the nitty-gritty of what it takes to make those a reality, new opportunities emerge. The next one?",
+   "url": "https://techcrunch.com/2026/12/17/small-pipes-could-be-a-big-business-if-autofac-can-automate-it/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-17T19:30:32.000Z"
+  },
+  {
+   "title": "ミストラル、2つの新モデルで中国のオープンAI分野における優位性に挑む",
+   "titleOriginal": "Mistral takes aim at China’s open AI dominance with 2 new models",
+   "summary": "フランスのAIスタートアップ企業ミストラルは、AI分野の最先端をリードすることを目指し、性能と効率の面で中国の競合他社に匹敵する、小型かつ高性能な2つのオープンウェイトモデルをリリースした。",
+   "summaryOriginal": "French AI startup Mistral has released two smaller, highly capable open-weight models that rival Chinese competitors on performance and efficiency, as it sets its sights on leading the AI frontier.",
+   "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "新サービス・新機能"
+   ],
+   "publishedAt": "2026-12-17T18:29:37.000Z"
+  },
+  {
+   "title": "Lovableでは、ネイティブのiOSおよびAndroidアプリに「vibe-code」を組み込めるようになりました",
+   "titleOriginal": "Lovable now lets you vibe-code native iOS and Android apps",
+   "summary": "このAIアプリビルダーは、Webアプリにとどまらず、ユーザーがネイティブモバイルアプリを作成、テストし、AppleやGoogleのアプリストアに公開できるよう支援しています。",
+   "summaryOriginal": "The AI app builder is expanding beyond web apps, helping users create, test, and submit native mobile apps to Apple's and Google's app stores.",
+   "url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-17T18:09:35.000Z"
+  },
+  {
+   "title": "Metaの「Muse」は、あなたのアプリの「声」になりたいと考えています",
+   "titleOriginal": "Meta’s Muse wants to be the voice of your app",
+   "summary": "Museの音声対話機能を支えているのと同じモデルが、開発者向けに利用可能になりました。",
+   "summaryOriginal": "The same model powering Muse's voice interactions is now available to developers.",
+   "url": "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-17T18:00:31.000Z"
+  },
+  {
+   "title": "Claudeでは、音声でタスクを実行したり、メールを作成したりできるようになりました",
+   "titleOriginal": "Claude will now let you trigger tasks and write emails by voice",
+   "summary": "また、クロードは今では他の人との会話をリアルタイムで通訳できるようになりました。",
+   "summaryOriginal": "Claude can also now live translate a conversation with another person.",
+   "url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-17T18:00:08.000Z"
+  },
+  {
+   "title": "Pocketは、業務自動化向けエージェントのリリースに向け準備を進める中、これまでに60万台のデバイスを販売したと発表している",
+   "titleOriginal": "Pocket says it has sold 600K devices as it preps to launch an agent for work automation",
+   "summary": "Pocketの現在の年換算売上高は2億ドルで、今年初めの1億ドルから増加しており、その売上の30％から40％をソフトウェアが占めている。",
+   "summaryOriginal": "Pocket currently has annualized, run-rate revenue of $200 million, up from $100 million earlier this year, and software counts for 30% to 40% of its revenue.",
+   "url": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "新サービス・新機能",
+    "活用・ノウハウ"
+   ],
+   "publishedAt": "2026-12-17T17:00:00.000Z"
+  },
+  {
+   "title": "世界各国の選挙後の報告書",
+   "titleOriginal": "Global post-election report",
+   "summary": "OpenAIは、2026年にChatGPTが有権者が信頼できる情報を見つけるのにどのように役立ったかを検証した。この報告書では、AIの悪用を抑制し、選挙システムを保護するための取り組みについて取り上げている。",
+   "summaryOriginal": "OpenAI reviews how ChatGPT helped voters find reliable information in 2026. The report covers efforts to curb AI misuse and protect election systems.",
+   "url": "https://openai.com/index/global-post-election-report",
+   "source": "OpenAI",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-17T17:00:00.000Z"
+  },
+  {
+   "title": "科学者がAIが生み出したアイデアの妥当性を検証するのを支援する新たな基金",
+   "titleOriginal": "A new fund to help scientists validate AI-generated ideas",
+   "summary": "私たちは、世界中の科学者がAIを活用し、人命を救い、世界を変えるような画期的な発見を加速できるよう支援するため、研究活性化基金を立ち上げました。",
+   "summaryOriginal": "We're launching a research activation fund to help global scientists use AI to speed up life-saving, world-changing breakthroughs.",
+   "url": "https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/",
+   "source": "Google Gemini",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-17T17:00:00.000Z"
+  },
+  {
+   "title": "フロンティア・ラボは、ユーザーの安全性を検証するためにAIチャットボットを公開していない",
+   "titleOriginal": "Frontier labs aren’t opening up AI chatbots for user safety testing",
+   "summary": "AIの安全性に関する研究者たちは、最先端の研究機関からのデータへのアクセスがさらに拡大しない限り、チャットボットがユーザーのメンタルヘルスにとって安全かどうかを判断できないと述べている。",
+   "summaryOriginal": "AI safety researchers say they can't determine if chatbots are safe for users' mental health without more access from frontier labs.",
+   "url": "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "新サービス・新機能",
+    "ルール・リスク"
+   ],
+   "publishedAt": "2026-12-17T15:21:16.000Z"
+  },
+  {
+   "title": "WebアプリホスティングのRailway、静的Webサイトのホスティングを無料で提供へ",
+   "titleOriginal": null,
+   "summary": "Webアプリケーションのホスティングサービスを提供しているRailwayは、無料で静的Webサイトのホスティングを提供する新サービス「Railway Websites」を発表しました。",
+   "summaryOriginal": null,
+   "url": "https://www.publickey1.jp/blog/26/webrailwayweb.html",
+   "source": "Publickey",
+   "region": "国内",
+   "groups": [
+    "Web"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-17T15:14:45.000Z"
+  },
+  {
+   "title": "ルトニック氏がメガスピードの遅延について証言する中、上院議員らは「誰が、いつ、何を知っていたのか」と問いただした。",
+   "titleOriginal": "Lutnick testifies on Megaspeed delay as senators ask, ‘Who knew what and when?’",
+   "summary": "ハワード・ラトニック商務長官が、Nvidiaスキャンダルをめぐり上院銀行委員会で証言を行った。上院議員らは、4つの機関が措置を要請していたにもかかわらず、商務省がメガスピードのブラックリスト掲載を遅らせた理由について、同長官に詰め寄った。",
+   "summaryOriginal": "Commerce Secretary Howard Lutnick testifies before the Senate Banking Committee on the Nvidia scandal as senators press him on why Commerce delayed blacklisting Megaspeed despite four agencies urging action.",
+   "url": "https://techcrunch.com/2026/12/17/lutnick-testifies-on-megaspeed-delay-as-senators-ask-who-knew-what-and-when/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-17T14:30:22.000Z"
+  },
+  {
+   "title": "2026年、アーティストたちがクリエイティブツールについて教えてくれたこと",
+   "titleOriginal": "What artists taught us about creative tools in 2026",
+   "summary": "映画監督、ミュージシャン、デザイナー、キュレーターたちが、クリエイティブツールに何を求めているかを語ってくれました。2026年のイベントから得られた4つの気づきをご紹介します。",
+   "summaryOriginal": "Filmmakers, musicians, designers, and curators showed us what they need from creative tools. Here are 4 takeaways from 2026.",
+   "url": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
+   "source": "Google Gemini",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-17T14:00:00.000Z"
+  },
+  {
+   "title": "Safari 27.3 におけるスレッド化されたアニメーション",
+   "titleOriginal": "Threaded Animations in Safari 27.3",
+   "summary": "Safari 27.3 では、WebKit による CSS アニメーション、CSS トランジション、および Web Animations API の処理方法が変更されました。",
+   "summaryOriginal": "Safari 27.3 changes how WebKit runs CSS Animations, CSS Transitions and the Web Animations API.",
+   "url": "https://webkit.org/blog/18684/threaded-animations-in-safari-27-3/",
+   "source": "WebKit",
+   "region": "海外",
+   "groups": [
+    "Web"
+   ],
+   "categories": [
+    "制作・技術"
+   ],
+   "publishedAt": "2026-12-17T13:00:44.000Z"
+  },
+  {
+   "title": "Gemini in Chrome、依頼に応じてスキルを自動選択、参照ファイルの組み込みにも対応 ——サイドパネルのチャットでスキルの作成も可能に",
+   "titleOriginal": null,
+   "summary": "Googleは2026年12月10日、デスクトップ版Chromeの「Gemini in Chrome」で、スキルの自動選択機能を順次提供すると発表した。利用者がスキルを指定しなくても、Geminiが依頼内容と表示中のページに合うスキルを選ぶ。",
+   "summaryOriginal": null,
+   "url": "https://gihyo.jp/article/2026/12/gemini-in-chrome-skills-update?utm_source=feed",
+   "source": "gihyo.jp",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [
+    "新サービス・新機能",
+    "制作・技術"
+   ],
+   "publishedAt": "2026-12-17T10:32:51.000Z"
+  },
+  {
+   "title": "「AIエージェント」の自律行動、その責任は誰が持つ？ 権限設計と管理のポイント【無料資料】",
+   "titleOriginal": null,
+   "summary": "AIエージェントに社内システムやデータへのアクセスを許可する場合、どこまで権限を渡せばよいのか。想定外の動作が起きた際の責任は誰が負うのか。こうした検討のポイントをまとめた資料を紹介する。",
+   "summaryOriginal": null,
+   "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/17/news032.html",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "新サービス・新機能"
+   ],
+   "publishedAt": "2026-12-17T08:30:00.000Z"
+  },
+  {
+   "title": "注意喚起: Cisco Secure Firewall ASAおよびSecure FTDにおけるヒープベースのバッファーオーバーフローの脆弱性（CVE-2026-131524）に関する注意喚起 (公開)",
+   "titleOriginal": null,
+   "summary": null,
+   "summaryOriginal": null,
+   "url": "https://www.jpcert.or.jp/at/2026/at260040.html",
+   "source": "JPCERT/CC",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-17T06:50:00.000Z",
+   "importance": [
+    {
+     "name": "要確認",
+     "why": "JPCERT/CCの注意喚起"
+    }
+   ]
+  },
+  {
+   "title": "AIエージェント開発の遅れ、原因は「構築の難しさ」じゃなかった Anthropicが指摘する“真の元凶”",
+   "titleOriginal": null,
+   "summary": "企業のAIエージェント開発が遅れるとき、エージェント自体の構築の難しさが原因になることは少ないとAnthropicはみている。同社で顧客の導入を支援するエンジニア15人のうち14人が、同じ問題を挙げた。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/enterprise/articles/2612/17/news011.html",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "活用・ノウハウ"
+   ],
+   "publishedAt": "2026-12-17T05:00:00.000Z"
+  },
+  {
+   "title": "ヒッグスフィールドがAI動画を活用して急成長するビジネスを築き上げた経緯",
+   "titleOriginal": "How Higgsfield built a fast-growing business around AI video",
+   "summary": "Higgsfieldの共同創業者が、このAI動画スタートアップの急成長の原動力と、競合他社に先んじ続けるための戦略について解説する。",
+   "summaryOriginal": "Higgsfield’s co-founder explains what’s fueling the AI video startup’s rapid growth and how it aims to stay ahead of competitors.",
+   "url": "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "活用・ノウハウ"
+   ],
+   "publishedAt": "2026-12-17T04:53:24.000Z"
+  },
+  {
+   "title": "「Barracuda ESG」に脆弱性、悪用も確認 - 修正や侵害調査を",
+   "titleOriginal": null,
+   "summary": "メールセキュリティ製品「Barracuda Email Security Gateway（ESG）」に深刻な脆弱性が判明した。すでに脆弱性が悪用されており、root権限の取得やログの削除が確認されている。",
+   "summaryOriginal": null,
+   "url": "https://www.security-next.com/194356",
+   "source": "Security NEXT",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-17T04:29:36.000Z"
+  },
+  {
+   "title": "「AI等の健全な利活用の推進に関する研究会」（第２回）議事次第について公表しました。",
+   "titleOriginal": null,
+   "summary": null,
+   "summaryOriginal": null,
+   "url": "https://www.fsa.go.jp/singi/ai_2026/shiryou/20261216.html",
+   "source": "金融庁",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "金融"
+   ],
+   "categories": [
+    "活用・ノウハウ"
+   ],
+   "publishedAt": "2026-12-17T03:43:37.976Z",
+   "pageTried": true,
+   "importance": [
+    {
+     "name": "要確認",
+     "why": "金融庁の発表"
+    }
+   ]
+  },
+  {
+   "title": "ChatGPTに「PayPayプラグイン」 会話に合わせてPayPayクーポン提案、ワンタップで獲得",
+   "titleOriginal": null,
+   "summary": "例えば「渋谷でランチ」と相談すれば、渋谷周辺でランチに使えるPayPayクーポンがあれば表示する。PayPayアカウントと連携していればタップするだけで獲得できる。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/17/2000004122/",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-17T02:37:24.000Z"
+  },
+  {
+   "title": "「PHP」に深刻な脆弱性 - 12月17日に修正版を公開予定",
+   "titleOriginal": null,
+   "summary": "プログラミング言語「PHP」のセキュリティチームは、12月17日に深刻な脆弱性を修正するアップデートを公開する予定であることを明らかにした。利用者に注意を呼びかけている。",
+   "summaryOriginal": null,
+   "url": "https://www.security-next.com/194345",
+   "source": "Security NEXT",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-17T02:32:01.000Z"
+  },
+  {
+   "title": "「Drupal」に脆弱性、悪用も - サポート終了直後の「同10」にも修正版",
+   "titleOriginal": null,
+   "summary": "コンテンツ管理システム「Drupal」で、アクセスが制限された情報を認証なしに取得されるおそれがある脆弱性が明らかとなった。すでに攻撃への悪用が確認されている。",
+   "summaryOriginal": null,
+   "url": "https://www.security-next.com/194335",
+   "source": "Security NEXT",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-17T01:59:07.000Z"
+  },
+  {
+   "title": "Cisco製FWのVPN機能に脆弱性、すでに悪用も - 9月の強化版で対処",
+   "titleOriginal": null,
+   "summary": "Cisco Systemsは、ファイアウォール製品のVPN機能に深刻な脆弱性があり、すでに悪用されていることを明らかにした。9月に公開したセキュリティ強化版で対策を講じていたという。",
+   "summaryOriginal": null,
+   "url": "https://www.security-next.com/194330",
+   "source": "Security NEXT",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-17T00:46:36.000Z"
+  },
+  {
+   "title": "米当局、悪用確認の脆弱性22件に注意喚起 - 18件は対応期限を3日後に",
+   "titleOriginal": null,
+   "summary": "米サイバーセキュリティインフラストラクチャセキュリティ庁（CISA）は現地時間2026年12月16日、「悪用が確認された脆弱性カタログ（KEV）」に22件の脆弱性を追加した。このうち18件は対応期限を3日後とするなど早急な対応を求めている。",
+   "summaryOriginal": null,
+   "url": "https://www.security-next.com/194322",
+   "source": "Security NEXT",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-17T00:14:00.000Z"
+  },
+  {
+   "title": "PerfectTedは、AIを誰もが活用できるものに変えています",
+   "titleOriginal": "PerfectTed is making AI everyone’s advantage",
+   "summary": "PerfectTedが、ChatGPT、Codex、OpenAI APIをどのように活用して創造性を引き出し、ワークフローを自動化し、チームがグローバルな抹茶ブランドを拡大できるように支援しているかをご紹介します。",
+   "summaryOriginal": "Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand.",
+   "url": "https://openai.com/business/customer-stories/perfectted",
+   "source": "OpenAI",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "活用・ノウハウ"
+   ],
+   "publishedAt": "2026-12-17T00:00:00.000Z"
+  },
+  {
+   "title": "事前告知なのに事後報告？ Googleの2026年12月コアアップデートはすでに展開中",
+   "titleOriginal": null,
+   "summary": "Google は、December 2026 core update（2026 年 12 月のコア アップデート）の展開を 2026 年 12 月 2 日（太平洋時間）にすでに始めていた。",
+   "summaryOriginal": null,
+   "url": "https://www.suzukikenichi.com/blog/announced-in-advance-but-confirmed-after-the-fact-googles-december-2026-core-update-is-already-underway/",
+   "source": "海外SEO情報ブログ",
+   "region": "国内",
+   "groups": [
+    "Web"
+   ],
+   "categories": [
+    "集客・検索"
+   ],
+   "publishedAt": "2026-12-16T22:05:15.000Z",
+   "importance": [
+    {
+     "name": "要確認",
+     "why": "検索アップデート"
+    }
+   ]
+  },
+  {
+   "title": "大規模サイトの定義はページ数ではなく「運用体制」キノトロープ生田氏が説く次世代CMSとデータ設計",
+   "titleOriginal": null,
+   "summary": "Sponsored by: 株式会社キノトロープ 大企業のWebサイトにたまった膨大なコンテンツ。丹念に作ったページも、ユーザーに見られず、担当者も把握しないまま古くなっていく。CMSを導入しているのに、この状況が繰り返されるのはなぜだろうか。 「 Web担当者Forum ミーティング 2026 秋 」に登壇した生田氏は、「大規模Webサイトの成功法則～ユーザー体験を極める『データ連携設計』と『次世代CMS戦略』～」と題して講演。同社が30年以上にわたり手掛けてきた大規模サイトの経験をもとに、ユーザー行動の変化、CMSの役割、そしてサイト設計の具体的な方法を説明した。",
+   "summaryOriginal": null,
+   "url": "https://webtan.impress.co.jp/e/2026/12/17/53699",
+   "source": "Web担当者Forum",
+   "region": "国内",
+   "groups": [
+    "Web"
+   ],
+   "categories": [
+    "制作・技術"
+   ],
+   "publishedAt": "2026-12-16T22:05:00.000Z"
+  },
+  {
+   "title": "アクセス解析の歴史【第5期 2021〜2026】GA4への移行と生成AIの登場 ―― データ活用の新時代へ",
+   "titleOriginal": null,
+   "summary": "Web担当者Forumの創刊20周年を記念し、大内範行氏と木田和廣氏がアクセス解析の30年を振り返る。 アナリティクスアソシエーション（a2i） との連動企画である本連載では、その歴史を次の5つの時代に分けて紐解いていく。 【第1期】1990年〜2004年：ログ解析からアクセス解析への進化とツールの群雄割拠 【第2期】2005年〜2010年：Google Analyticsの登場とa2iの設立 【第3期】2011年〜2015年：スマートフォンの普及とユニバーサルアナリティクス 【第4期】2016年〜2020年：データの民主化、プライバシー規制、GA4の誕生 【第5期】2021年〜現在：個人情報…",
+   "summaryOriginal": null,
+   "url": "https://webtan.impress.co.jp/e/2026/12/17/53598",
+   "source": "Web担当者Forum",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [
+    "新サービス・新機能",
+    "活用・ノウハウ",
+    "分析・改善"
+   ],
+   "publishedAt": "2026-12-16T22:05:00.000Z",
+   "importance": [
+    {
+     "name": "要確認",
+     "why": "GA4・Search Consoleの変更"
+    }
+   ]
+  },
+  {
+   "title": "トレジャーデータがAIを組み込んだCDPソリューション「Treasure AI」でHeadless構想を推進",
+   "titleOriginal": null,
+   "summary": "CDP(カスタマーデータプラットフォーム)やAIエージェント活用のマーケティング基盤を展開するトレジャーデータは、AIを組み込んだCDPソリューション「Treasure AI」でHeadless(ヘッドレス)構想を進める、と12月16日発表した。CDPやコンテンツ機能などと自律型AIを統合したAgentic Experience Platformに移行し、AIから顧客データやプラットフォーム機能の活用を実現する。 Headlessは画面操作ではなく、AIや外部ツールから機能を直接呼び出して動かせるようになることを意味する。",
+   "summaryOriginal": null,
+   "url": "https://webtan.impress.co.jp/n/2026/12/17/53779",
+   "source": "Web担当者Forum",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-16T22:00:00.000Z"
+  },
+  {
+   "title": "Google、サイバー防御特化の「Gemini Titanium」発表 48時間で100件超の未知の脆弱性を発見",
+   "titleOriginal": null,
+   "summary": "Googleは、サイバー防御特化型AIモデル「Gemini Titanium」を発表した。脆弱性の発見や検証、修正パッチ生成に加え、マルウェア解析などにも対応する。先行テストでは48時間で100件超のゼロデイ脆弱性を発見した。悪用防止のため提供先は審査済みの組織に限定する。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/17/2000004100/",
+   "source": "ITmedia セキュリティ",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "セキュリティ"
+   ],
+   "categories": [
+    "新サービス・新機能",
+    "ルール・リスク"
+   ],
+   "publishedAt": "2026-12-16T21:44:56.000Z",
+   "importance": [
+    {
+     "name": "話題",
+     "why": "大手AIの新モデル・新サービス"
+    }
+   ]
+  },
+  {
+   "title": "「Gemini Live 1」と「Gemini Live Duplex 1」で、自然な会話の新たな境地を切り拓く",
+   "titleOriginal": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+   "summary": "本日、自然なリアルタイムの音声・映像会話の新たな地平を切り拓く「Gemini Live 1」および「Gemini Live Duplex 1」を発表いたします。",
+   "summaryOriginal": "Today, we’re announcing Gemini Live 1 and Gemini Live Duplex 1, pushing the frontier of natural, real-time audio and video conversation.",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+   "source": "Google Gemini",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-16T20:00:00.000Z"
+  },
+  {
+   "title": "Gemini Titaniumによる最先端のサイバー防衛の推進",
+   "titleOriginal": "Advancing frontier cyber defense with Gemini Titanium",
+   "summary": "「Gemini Titanium」は、サイバー防御において最先端の性能を誇る、当社の最先端サイバーセキュリティモデルです。",
+   "summaryOriginal": "Gemini Titanium is our frontier cybersecurity model with state-of-the-art performance for cyber defense.",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "source": "Google Gemini",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-16T16:00:00.000Z",
+   "importance": [
+    {
+     "name": "話題",
+     "why": "複数のサイトが報道"
+    }
+   ]
+  },
+  {
+   "title": "漏えいした個人情報はどこへ？ ダークウェブで出回る日本のデータ、攻撃はより悪質に 専門家が警鐘",
+   "titleOriginal": null,
+   "summary": "ノートンライフロックは12月15日、メディア向けセミナーを開き、漏えいした個人情報や企業の内部文書がダークウェブで出回る実態を、米国から来日した専門家のライブデモで示した。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/16/2000004069/",
+   "source": "ITmedia セキュリティ",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-16T02:02:47.000Z"
+  },
+  {
+   "title": "「Chrome 159」で脆弱性236件を修正 - 22件がクリティカル",
+   "titleOriginal": null,
+   "summary": "Googleは、ブラウザ「Chrome 159」のセキュリティアップデートを公開した。200件以上の脆弱性に対応しており、重要度がもっとも高い「クリティカル（Critical）」とされる脆弱性は22件にのぼる。",
+   "summaryOriginal": null,
+   "url": "https://www.security-next.com/194253",
+   "source": "Security NEXT",
+   "region": "国内",
+   "groups": [
+    "Web",
+    "セキュリティ"
+   ],
+   "categories": [
+    "制作・技術"
+   ],
+   "publishedAt": "2026-12-15T23:48:05.000Z"
+  },
+  {
+   "title": "GoogleアナリティクスでAI OverviewsとAI Modeの表示回数・クリック数が確認可能に",
+   "titleOriginal": null,
+   "summary": "Google アナリティクスで「Generative AI（生成 AI）」レポートを見られるようになる。",
+   "summaryOriginal": null,
+   "url": "https://www.suzukikenichi.com/blog/google-analytics-now-shows-impressions-and-clicks-for-ai-overviews-and-ai-mode/",
+   "source": "海外SEO情報ブログ",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [
+    "新サービス・新機能",
+    "集客・検索",
+    "分析・改善"
+   ],
+   "publishedAt": "2026-12-15T22:10:35.000Z"
+  },
+  {
+   "title": "ChatGPT広告は今すぐ始めるべき？ 運用プロが語る「向いている商材」と「リアルな成果」",
+   "titleOriginal": null,
+   "summary": "2026年6月に日本でもローンチされて以来、大きな注目を集めている「ChatGPT広告」。検索エンジンからAIへと情報収集の主戦場がシフトしつつある今、「手探りでLLMO（大規模言語モデル最適化）に取り組むよりも、手っ取り早くAI対策ができるのではないか」と期待を寄せるマーケターも少なくない。 実際のところ、ChatGPT広告はどのような仕組みで、どれほどの成果が見込めるのか。基本仕様や設計ノウハウ、審査の注意点から、他の主要AIツールの広企業もあります。Google 広告告動向まで、ブルースクレイ・ジャパンの里村仁士氏に話を聞いた。",
+   "summaryOriginal": null,
+   "url": "https://webtan.impress.co.jp/e/2026/12/16/53717",
+   "source": "Web担当者Forum",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-15T22:05:00.000Z"
+  },
+  {
+   "title": "「分析と改善は、もう自分の手でやらない」小川卓氏が語る、GA4×AI活用の新常識",
+   "titleOriginal": null,
+   "summary": "生成AIの進化は、アクセス解析やサイト改善に大きな変化をもたらしている。Web解析の第一人者で、Googleアナリティクスを約20年使ってきた小川卓氏は、「分析と改善はもはや自分の手で行わない時代だ」と語る。 「 Web担当者Forum ミーティング 2026 秋 」では、 HAPPY ANALYTICS 代表取締役の小川氏が登壇。AIペルソナを使ったサイト改善ツールのデモを交え、AIによるサイト分析の方法と、Web担当者が担うべき役割を解説した。",
+   "summaryOriginal": null,
+   "url": "https://webtan.impress.co.jp/e/2026/12/16/53704",
+   "source": "Web担当者Forum",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [
+    "活用・ノウハウ",
+    "分析・改善"
+   ],
+   "publishedAt": "2026-12-15T22:05:00.000Z"
+  },
+  {
+   "title": "スマートニュースが東証グロース市場に新規上場、広告事業強化やAI活用など3つの成長戦略を掲げる",
+   "titleOriginal": null,
+   "summary": "スマートニュースは12月15日、東京証券取引所グロース市場に新規上場したと発表した。証券コードは「676A」。さらなる成長を目指し、①広告事業の強化、②AIによるユーザー体験の進化、③地図アプリ「Wanderland」などの新規アプリによる非連続の価値創出――の3つの戦略を掲げた。上場企業の社会的責任を認識し、コーポレートガバナンスの充実と規律ある経営を徹底して中長期的な企業価値の向上を図る。 スマートニュース、東京証券取引所グロース市場への新規上場に関するお知らせ スマートニュースは2012年6月15日に創業。",
+   "summaryOriginal": null,
+   "url": "https://webtan.impress.co.jp/n/2026/12/16/53771",
+   "source": "Web担当者Forum",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [
+    "活用・ノウハウ",
+    "企業・業界の動き"
+   ],
+   "publishedAt": "2026-12-15T22:03:00.000Z"
+  },
+  {
+   "title": "国民生活センターがESTA等の申請代行サイトに注意喚起、検索結果の上位が公式サイトとは限らない",
+   "titleOriginal": null,
+   "summary": "国民生活センターは12月15日、インターネット検索の上位に表示される「ESTA」や「ETA」などの電子渡航認証の申請代行サイトの注意喚起を発表した。政府公式サイトと誤認して申請代行サイトを利用し、正規の申請費用より高額な代行手数料を請求される相談が寄せられている。検索上位に表示されたサイトが公式サイトとは限らず、申請する場合は公式サイトかどうかを十分に確認するよう呼びかけている。 ESTA等の申請代行サイトに注意！",
+   "summaryOriginal": null,
+   "url": "https://webtan.impress.co.jp/n/2026/12/16/53769",
+   "source": "Web担当者Forum",
+   "region": "国内",
+   "groups": [
+    "Web",
+    "セキュリティ"
+   ],
+   "categories": [
+    "集客・検索"
+   ],
+   "publishedAt": "2026-12-15T22:01:00.000Z"
+  },
+  {
+   "title": "Gemini Decision 2：フロンティア決定モデル",
+   "titleOriginal": "Gemini Decision 2: A frontier decision model",
+   "summary": "Gemini Decision 2：高速化された最先端のDecisions APIのアップグレードにより、長文コンテキスト処理、マルチモーダル処理、ルーティングタスクにおいて大幅な性能向上が実現されました。",
+   "summaryOriginal": "Gemini Decision 2: a faster, frontier Decisions API upgrade with big gains in long-context, multimodal, and routing tasks.",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+   "source": "Google Gemini",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-15T21:00:00.000Z"
+  },
+  {
+   "title": "「判断の吹き出し」",
+   "titleOriginal": "The judgement bubble",
+   "summary": "ヘマント・アシルヴァタムとエリオット・モクスキは、超知能AIが存在するとしても、助言を受けることのコストがなぜ人間の判断の余地を残すのかについて考察している。",
+   "summaryOriginal": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
+   "url": "https://openai.com/index/the-judgement-bubble",
+   "source": "OpenAI",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-15T18:00:00.000Z"
+  },
+  {
+   "title": "Google Flowにおける、より役立つクリエイティブエージェント",
+   "titleOriginal": "A more helpful creative agent in Google Flow",
+   "summary": "Google Flowエージェントが「AI Ultra」の試験的プレビュー版として提供開始され、1つのワークスペース内で企画書を完成したマルチショット動画に変換できるようになりました。",
+   "summaryOriginal": "Google Flow agent enters experimental preview for AI Ultra, helping turn briefs into finished multi-shot videos in one workspace.",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+   "source": "Google Gemini",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-15T18:00:00.000Z"
+  },
+  {
+   "title": "AIの活用が加速している。企業間の格差も同様に拡大している。",
+   "titleOriginal": "AI use is accelerating. So is the gap between companies.",
+   "summary": "2026年には、企業におけるAIの利用が2倍以上に増加し、エージェントがさまざまな業界に広がりました。最先端企業がAIをどのように活用しているか、そして2027年の「エージェント型企業」に備える方法をご覧ください。",
+   "summaryOriginal": "Enterprise AI use more than doubled in 2026, and agents spread across industries. See how frontier firms work with AI and how to prepare for agentic enterprises in 2027.",
+   "url": "https://openai.com/index/enterprise-ai-in-2027",
+   "source": "OpenAI",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "活用・ノウハウ"
+   ],
+   "publishedAt": "2026-12-15T06:00:00.000Z"
+  },
+  {
+   "title": "注意喚起: .NET Frameworkにおけるリモートコード実行が可能な脆弱性（CVE-2026-142748）に関する注意喚起 (更新)",
+   "titleOriginal": null,
+   "summary": null,
+   "summaryOriginal": null,
+   "url": "https://www.jpcert.or.jp/at/2026/at260039.html",
+   "source": "JPCERT/CC",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-15T04:43:00.000Z",
+   "importance": [
+    {
+     "name": "要確認",
+     "why": "JPCERT/CCの注意喚起"
+    }
+   ]
+  },
+  {
+   "title": "睡眠が40分減る→フィッシングメールを踏む人が13%増 約1万人で抜き打ち実験 米研究PNAS掲載",
+   "titleOriginal": null,
+   "summary": "米カリフォルニア大学アーバイン校に所属する研究者がPNASで発表した論文「Modest loss of sleep increases susceptibility to cybersecurity threats」は、わずかな睡眠不足でも、フィッシング詐欺に引っかかるリスクが高まることを、模擬フィッシングメールを使った実験で示した研究報告だ。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/15/2000003856/",
+   "source": "ITmedia セキュリティ",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-15T03:00:00.000Z"
+  },
+  {
+   "title": "HashiCorp、社内の開発システムとクラウドサービスへの不正アクセス検知 ユーザーに設定や監視の強化呼びかけ",
+   "titleOriginal": null,
+   "summary": null,
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/15/2000004033/",
+   "source": "ITmedia セキュリティ",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-15T02:16:51.000Z",
+   "importance": [
+    {
+     "name": "話題",
+     "why": "複数のサイトが報道"
+    }
+   ]
+  },
+  {
+   "title": "Google、優先ソースとフォローを「Favorites」に統合",
+   "titleOriginal": null,
+   "summary": "Google は、検索の「Preferred Sources（優先ソース）」と Google Discover の「Follow（フォロー）」を統合し、新たに「Favorites（お気に入り）」として提供した。",
+   "summaryOriginal": null,
+   "url": "https://www.suzukikenichi.com/blog/google-merges-preferred-sources-and-following-into-favorites/",
+   "source": "海外SEO情報ブログ",
+   "region": "国内",
+   "groups": [
+    "Web"
+   ],
+   "categories": [
+    "集客・検索"
+   ],
+   "publishedAt": "2026-12-14T22:20:38.000Z"
+  },
+  {
+   "title": "【GA4キャッチアップ】2026年9月までの主要なアップデートをご紹介します！",
+   "titleOriginal": null,
+   "summary": "【この連載について】 この連載では、「 1週間でGoogleアナリティクス4の基礎が学べる本 」を執筆されているウェブ解析士のみなさん（GA4アベンジャーズ）を中心に、初心者が引っかかりがちな疑問・トラブル解決の基礎知識から、知っておきたい役立ちノウハウ、解析の設定事例、個々の機能解説、最新のホットな話題までをお届けします。 今回は、株式会社Task it代表取締役である佐々木秀憲さんによる解説です。",
+   "summaryOriginal": null,
+   "url": "https://webtan.impress.co.jp/e/2026/12/15/53651",
+   "source": "Web担当者Forum",
+   "region": "国内",
+   "groups": [
+    "Web"
+   ],
+   "categories": [
+    "分析・改善"
+   ],
+   "publishedAt": "2026-12-14T22:05:00.000Z"
+  },
+  {
+   "title": "「Google Search Console API」に生成AIのパフォーマンスデータとプラットフォームプロパティ導入",
+   "titleOriginal": null,
+   "summary": "Googleは、検索分析ツールのAPI「Google Search Console API」に生成AIのパフォーマンスデータとプラットフォームプロパティを12月9日に導入した、と同日発表した。要望が多かった両機能をAPIに加えた。これらのデータに関して開発者、SEO(検索エンジン最適化)担当者、クリエイターはプログラムから操作が可能になった。GoogleはSearch Console APIの機能強化を推進している。 生成AIのパフォーマンスデータはGoogle検索の「AIによる概要」「AIモード」「Discover」といった生成AI機能での表示回数、クリック数などを示す分析データ。",
+   "summaryOriginal": null,
+   "url": "https://webtan.impress.co.jp/n/2026/12/15/53766",
+   "source": "Web担当者Forum",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [
+    "活用・ノウハウ",
+    "集客・検索",
+    "分析・改善"
+   ],
+   "publishedAt": "2026-12-14T22:00:00.000Z"
+  },
+  {
+   "title": "OpenAIとNORADが、「NORAD Tracks Santa」にさらなるホリデーの魔法を届ける",
+   "titleOriginal": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
+   "summary": "「ホリデー・ワークショップ」で、OpenAIとNORADが提供する3つのホリデーアクティビティを体験しましょう。エルフの着せ替えを楽しんだり、自分だけのおもちゃをデザインしたり、定番のホリデーストーリーに自分なりのアレンジを加えてみたりしましょう。",
+   "summaryOriginal": "Explore three holiday activities from OpenAI and NORAD in the Holiday Workshop. Dress up an elf, design your own toy, or put your own spin on a classic holiday story.",
+   "url": "https://openai.com/index/norad-tracks-santa-2026",
+   "source": "OpenAI",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-14T20:00:00.000Z"
+  },
+  {
+   "title": "Safari 27.3 の WebKit 機能",
+   "titleOriginal": "WebKit Features for Safari 27.3",
+   "summary": "本日、JavaScriptの「Temporal」に対応したSafari 27.3がリリースされました。 CSSの@function、if()、attr()、random-item()、corner-shape、HTMLのpopover=\"hint\"、closedby、interactive-widgetなど、さらに多くの機能が追加され、合計で90の新機能と435件のバグ修正が含まれています。",
+   "summaryOriginal": "Safari 27.3 arrives today with support for Temporal in JavaScript; @function, if(), attr(), random-item(), and corner-shape in CSS; and popover=\"hint\", closedby, and interactive-widget in HTML — and much more, 90 new features and 435 bug fixes in all.",
+   "url": "https://webkit.org/blog/18661/webkit-features-for-safari-27-3/",
+   "source": "WebKit",
+   "region": "海外",
+   "groups": [
+    "Web"
+   ],
+   "categories": [
+    "制作・技術"
+   ],
+   "publishedAt": "2026-12-14T18:00:29.000Z"
+  },
+  {
+   "title": "スカイダイブをご紹介",
+   "titleOriginal": "Meet Skydive",
+   "summary": "Skydiveを使えば、ChatGPTがあなたのMacをリアルタイムで表示・操作できるようになります。キーボード入力や音声で指示を出し、作業中にChatGPTを誘導してください。",
+   "summaryOriginal": "Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice instructions and guide it while it works.",
+   "url": "https://openai.com/index/meet-skydive",
+   "source": "OpenAI",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-14T18:00:00.000Z"
+  },
+  {
+   "title": "保険こそが解決策なのでしょうか？",
+   "titleOriginal": "Is insurance the answer?",
+   "summary": "ディーン・ボール氏は、保険会社が独立した評価を活用し、研究施設内で最先端のAIエージェントの制御を失うリスクに対してどのように保険料を設定できるかについて考察している。",
+   "summaryOriginal": "Dean Ball explores how insurers could use independent assessments to price the risk of losing control of frontier AI agents inside research labs.",
+   "url": "https://openai.com/index/is-insurance-the-answer",
+   "source": "OpenAI",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-14T18:00:00.000Z"
+  },
+  {
+   "title": "常に一歩先を行くように設計された、新しいジェミニエージェントをご紹介します",
+   "titleOriginal": "Meet the new Gemini agent, built to stay steps ahead",
+   "summary": "Gemini Liveに新たなエージェント機能を全世界で無償で提供するとともに、一部の国・地域では新しいGeminiエージェントを導入します。",
+   "summaryOriginal": "We're bringing new agentic capabilities to Gemini Live globally at no cost, and introducing the new Gemini agent in select countries.",
+   "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+   "source": "Google Gemini",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-14T17:00:00.000Z"
+  },
+  {
+   "title": "Gemini Live史上最大のアップグレード",
+   "titleOriginal": "The biggest upgrade to Gemini Live yet",
+   "summary": "Gemini Liveは、便利な音声アシスタントから、能動的なパーソナルエージェントへと進化しています。",
+   "summaryOriginal": "Gemini Live is transforming from a helpful voice assistant to a proactive personal agent.",
+   "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+   "source": "Google Gemini",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-14T17:00:00.000Z"
+  },
+  {
+   "title": "Webサイトをアプリ化する「インストール」ボタンを簡単に作れる「Web Install API」がChrome/Edgeで利用可能に",
+   "titleOriginal": null,
+   "summary": "11月中旬にリリースされたGoogle ChromeとMicrosoft Edge（およびChromium派生の主要なWebブラウザ）には、WebサイトやWebアプリケーションをボタンひとつで単体アプリとしてインストール可能にする「Web Install API」が実装されました（参考：Making the web a better place to discover and install apps - Microsoft Edge Blog）。",
+   "summaryOriginal": null,
+   "url": "https://www.publickey1.jp/blog/26/webweb_install_apichromeedge.html",
+   "source": "Publickey",
+   "region": "国内",
+   "groups": [
+    "Web"
+   ],
+   "categories": [
+    "制作・技術"
+   ],
+   "publishedAt": "2026-12-14T15:29:38.000Z"
+  },
+  {
+   "title": "超知能の時代における人間の理解力の維持",
+   "titleOriginal": "Preserving human understanding in the age of superintelligence",
+   "summary": "OpenAIは、AI研究を人間の指導下に置くための計画の概要と、完全な再帰的自己改善を追求しない理由を明らかにした。",
+   "summaryOriginal": "OpenAI outlines how it plans to keep AI research under human direction and why it will not pursue full recursive self-improvement.",
+   "url": "https://openai.com/index/preserving-human-understanding",
+   "source": "OpenAI",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-14T12:00:00.000Z"
+  },
+  {
+   "title": "AIプロトタイピングで複雑なインタラクションをより早くテストする",
+   "titleOriginal": null,
+   "summary": "AIツールを使えば、複雑なインタフェースの完全にインタラクティブなプロトタイプを構築することが現実的になり、デザインプロセスのより早い段階でユーザーテストを実施できる。",
+   "summaryOriginal": null,
+   "url": "https://u-site.jp/alertbox/test-earlier-with-ai",
+   "source": "U-Site",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-14T04:15:01.000Z"
+  },
+  {
+   "title": "GoogleドライブでHTMLファイルをWebページとしてプレビュー可能に",
+   "titleOriginal": null,
+   "summary": "Googleは2026年12月10日、Web版のGoogleドライブでHTMLファイルを直接Web画面としてプレビュー表示できる機能を順次提供することを発表した。",
+   "summaryOriginal": null,
+   "url": "https://gihyo.jp/article/2026/12/html-native-preview-in-google-drive?utm_source=feed",
+   "source": "gihyo.jp",
+   "region": "国内",
+   "groups": [
+    "Web"
+   ],
+   "categories": [
+    "制作・技術"
+   ],
+   "publishedAt": "2026-12-14T02:33:00.000Z"
+  },
+  {
+   "title": "Ollive AIは、Decisions APIとCodexを活用してエージェントを適切に管理しています",
+   "titleOriginal": "Ollive AI keeps agents in check with the Decisions API and Codex",
+   "summary": "Ollive AIは、Decisions APIを用いて潜在的な違反を検知し、Codexを用いて修正案を検証することで、AIの責任に関する保険レイヤーを構築しています。",
+   "summaryOriginal": "Ollive AI is building an insurance layer for AI liability using the Decisions API to flag potential violations and Codex to test fixes.",
+   "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
+   "source": "OpenAI",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "活用・ノウハウ"
+   ],
+   "publishedAt": "2026-12-14T00:00:00.000Z"
+  },
+  {
+   "title": "Googleのスパムアップデート、昨年1回から今年5回に急増。AI生成スパムにAIで対抗【SEO Weekly Update】",
+   "titleOriginal": null,
+   "summary": "2026 年 12 月第 2 週の注目 SEO ニュースを動画で紹介",
+   "summaryOriginal": null,
+   "url": "https://www.suzukikenichi.com/blog/seo-weekly-update-december-2026-week2/",
+   "source": "海外SEO情報ブログ",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [
+    "集客・検索"
+   ],
+   "publishedAt": "2026-12-13T23:30:01.000Z",
+   "importance": [
+    {
+     "name": "要確認",
+     "why": "検索アップデート"
+    }
+   ]
+  },
+  {
+   "title": "AIによる概要の表示率、日本は51.8％で世界2位！ 米国は15位に後退【Ahrefs調べ】",
+   "titleOriginal": null,
+   "summary": "Ahrefs（エイチレフス）は、Google検索の「AIによる概要（AI Overviews）」の表示状況に関する国際調査を実施した。同社のデータベースをもとに、国・地域別の表示率や、AIによる概要が表示された記録の言語別割合を分析している。 AIによる概要（AI Overviews）とは Google検索で調べた内容に対し、関連するサイトの情報をAIが収集・要約し、検索結果の上部に表示する機能。",
+   "summaryOriginal": null,
+   "url": "https://webtan.impress.co.jp/n/2026/12/14/53742",
+   "source": "Web担当者Forum",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [
+    "活用・ノウハウ"
+   ],
+   "publishedAt": "2026-12-13T21:00:00.000Z"
+  },
+  {
+   "title": "HashiCorp、社内の開発システムとクラウドサービスへの不正アクセス検知を発表。ユーザーは念のため設定や監視の強化を",
+   "titleOriginal": null,
+   "summary": "IBM傘下のHashiCorpは、同社内の開発システムとしてソフトウェアのビルドやテスト、署名などに用いている継続的インテグレーションシステム（以下、CIシステム）において悪意ある活動が発見されたこと、そしてTerraformをクラウドサービスとして提供している「HCP Terraform」（旧Terraform Cloud/Terraform SaaS）に対する不正アクセスがあったことを明らかにしました。",
+   "summaryOriginal": null,
+   "url": "https://www.publickey1.jp/blog/26/hashicorp_1.html",
+   "source": "Publickey",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-13T15:16:27.000Z",
+   "importance": [
+    {
+     "name": "話題",
+     "why": "複数のサイトが報道"
+    }
+   ]
+  },
+  {
+   "title": "Grafana Labs、ローカルAIでインシデント調査支援など実現するオブザーバビリティに特化したオープンウェイトAIモデル公開",
+   "titleOriginal": null,
+   "summary": "オープンソースの監視ツール「Grafana」の開発を主導するGrafana Labsは、オブザーバビリティに特化したオープンウェイトのAIモデル「Grafana O11y-1 Flash」を公開しました。",
+   "summaryOriginal": null,
+   "url": "https://www.publickey1.jp/blog/26/grafana_labsaiai.html",
+   "source": "Publickey",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "新サービス・新機能",
+    "活用・ノウハウ"
+   ],
+   "publishedAt": "2026-12-13T15:08:28.000Z"
+  },
+  {
+   "title": "注意喚起: Movable TypeにおけるOSコマンドインジェクションの脆弱性（CVE-2026-125615）に関する注意喚起 (更新)",
+   "titleOriginal": null,
+   "summary": null,
+   "summaryOriginal": null,
+   "url": "https://www.jpcert.or.jp/at/2026/at260036.html",
+   "source": "JPCERT/CC",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-10T06:50:00.000Z",
+   "importance": [
+    {
+     "name": "要確認",
+     "why": "JPCERT/CCの注意喚起"
+    }
+   ]
+  },
+  {
+   "title": "注意喚起: Adobe AcrobatおよびReaderの脆弱性（APSB26-204）に関する注意喚起 (公開)",
+   "titleOriginal": null,
+   "summary": null,
+   "summaryOriginal": null,
+   "url": "https://www.jpcert.or.jp/at/2026/at260038.html",
+   "source": "JPCERT/CC",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-09T03:11:00.000Z",
+   "importance": [
+    {
+     "name": "要確認",
+     "why": "JPCERT/CCの注意喚起"
+    }
+   ]
+  },
+  {
+   "title": "注意喚起: 2026年12月マイクロソフトセキュリティ更新プログラムに関する注意喚起 (公開)",
+   "titleOriginal": null,
+   "summary": null,
+   "summaryOriginal": null,
+   "url": "https://www.jpcert.or.jp/at/2026/at260037.html",
+   "source": "JPCERT/CC",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-09T03:11:00.000Z",
+   "importance": [
+    {
+     "name": "要確認",
+     "why": "JPCERT/CCの注意喚起"
+    }
+   ]
+  },
+  {
+   "title": "ドッグフーディング、QA、ユーザーリサーチの違い",
+   "titleOriginal": null,
+   "summary": "ドッグフーディング、つまり自社のプロダクトを社内で使うことは、バグの発見には役立つが、ユーザーリサーチの代わりにはならない。チームはそのプロダクトのことを知りすぎていて、実際のユーザーを代表することはできないからだ。",
+   "summaryOriginal": null,
+   "url": "https://u-site.jp/alertbox/dogfooding",
+   "source": "U-Site",
+   "region": "国内",
+   "groups": [
+    "Web"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-09T01:30:02.000Z"
+  },
+  {
+   "title": "Search Console APIにおける生成AIのパフォーマンスデータとプラットフォームの特性",
+   "titleOriginal": "Generative AI performance data and platform properties in the Search Console API",
+   "summary": "本日、生成AIのパフォーマンスデータとプラットフォームの特性をSearch Console APIに追加しました。先週のSearch Consoleレポート機能の更新に続き、今回のリリースでは、Searchエコシステムから最も要望の多かった2つの機能をAPIに実装しました。これにより、開発者、SEO担当者、クリエイターは……",
+   "summaryOriginal": "Today, we're bringing generative AI performance data and platform properties to the Search Console API. Following last week's Search Console reporting updates, this release brings two of the most requested capabilities from the Search ecosystem into the API so developers, SEOs, and creators can…",
+   "url": "https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms",
+   "source": "Google検索セントラル",
+   "region": "海外",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [
+    "活用・ノウハウ",
+    "集客・検索",
+    "分析・改善"
+   ],
+   "publishedAt": "2026-12-09T00:00:00.000Z",
+   "importance": [
+    {
+     "name": "要確認",
+     "why": "GA4・Search Consoleの変更"
+    }
+   ]
+  },
+  {
+   "title": "BtoBサイトを成功に導く236のチェックリスト【2027年版】",
+   "titleOriginal": null,
+   "summary": "2019年、株式会社ベイジ、株式会社才流、株式会社WACULの3社連名で『BtoBサイトを成功に導く180のチェックリスト』を発表しました。おかげさまで、これまで多くの方々にご活用いただけました。 あれから7年が経ち、BtoBサイトを取り巻く環境は変わり、私たちもさらに経験を積んできました。そこで、現状を踏まえたチェックリストの全面的な見直しを行いました。今回はベイジの単独企画として、BtoBサイ",
+   "summaryOriginal": null,
+   "url": "https://baigie.me/officialblog/2026/12/07/btob_236/",
+   "source": "ベイジ",
+   "region": "国内",
+   "groups": [
+    "Web"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-07T02:13:25.000Z"
+  }
+ ]
+}
