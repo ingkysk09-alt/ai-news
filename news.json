@@ -1,0 +1,1579 @@
+{
+ "updatedAt": "2026-12-26T21:37:33.320Z",
+ "groups": [
+  {
+   "name": "生成AI",
+   "subs": [
+    "新サービス・新機能",
+    "活用・ノウハウ",
+    "企業・業界の動き",
+    "ルール・リスク"
+   ]
+  },
+  {
+   "name": "Web",
+   "subs": [
+    "集客・検索",
+    "分析・改善",
+    "制作・技術",
+    "業界の動き"
+   ]
+  },
+  {
+   "name": "金融",
+   "subs": []
+  },
+  {
+   "name": "セキュリティ",
+   "subs": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "ITmedia AI+",
+   "region": "国内",
+   "ok": true,
+   "count": 17
+  },
+  {
+   "name": "TechCrunch",
+   "region": "海外",
+   "ok": true,
+   "count": 20
+  },
+  {
+   "name": "OpenAI",
+   "region": "海外",
+   "ok": true,
+   "count": 7
+  },
+  {
+   "name": "Google Gemini",
+   "region": "海外",
+   "ok": true,
+   "count": 1
+  },
+  {
+   "name": "Publickey",
+   "region": "国内",
+   "ok": true,
+   "count": 5
+  },
+  {
+   "name": "海外SEO情報ブログ",
+   "region": "国内",
+   "ok": true,
+   "count": 5
+  },
+  {
+   "name": "Google検索セントラル",
+   "region": "海外",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "name": "Web担当者Forum",
+   "region": "国内",
+   "ok": true,
+   "count": 8
+  },
+  {
+   "name": "U-Site",
+   "region": "国内",
+   "ok": true,
+   "count": 2
+  },
+  {
+   "name": "ベイジ",
+   "region": "国内",
+   "ok": true,
+   "count": 1
+  },
+  {
+   "name": "gihyo.jp",
+   "region": "国内",
+   "ok": true,
+   "count": 2
+  },
+  {
+   "name": "WebKit",
+   "region": "海外",
+   "ok": true,
+   "count": 3
+  },
+  {
+   "name": "金融庁",
+   "region": "国内",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "name": "JPCERT/CC",
+   "region": "国内",
+   "ok": true,
+   "count": 4
+  },
+  {
+   "name": "フィッシング対策協議会",
+   "region": "国内",
+   "ok": true,
+   "count": 1
+  },
+  {
+   "name": "ITmedia セキュリティ",
+   "region": "国内",
+   "ok": true,
+   "count": 8
+  },
+  {
+   "name": "Security NEXT",
+   "region": "国内",
+   "ok": true,
+   "count": 4
+  }
+ ],
+ "articles": [
+  {
+   "title": "北朝鮮による仮想通貨ハッキングは、AIとソーシャルエンジニアリングを駆使して行われていると報じられている",
+   "titleOriginal": "North Korean crypto hacks are reportedly powered by AI and social engineering",
+   "summary": "vこの秋、63億ドル規模のハッキング事件を受けてバイナンスが数日間出金を停止する事態となる以前から、北朝鮮のハッカーたちが同仮想通貨取引所の従業員少なくとも5人のコンピュータを乗っ取っていたと報じられている。",
+   "summaryOriginal": "vEen before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had reportedly compromised the computers of at least five workers at the crypto exchange.",
+   "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "ルール・リスク"
+   ],
+   "publishedAt": "2026-12-26T21:30:32.000Z"
+  },
+  {
+   "title": "研究によると、AIチャットボットは、ユーザーから反論されると、安全な医療アドバイスを放棄してしまうことが判明した",
+   "titleOriginal": "Study finds AI chatbots abandon safe medical advice when users push back",
+   "summary": "新たな研究によると、AIチャットボットは最初の質問に対しては確かな医療アドバイスを提供できるものの、ユーザーからの反発に直面すると、そのアドバイスを撤回することが多いという。",
+   "summaryOriginal": "While AI chatbots can offer solid medical advice when first asked, they will often abandon that advice in the face of user resistance, according to a new study.",
+   "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-26T18:25:12.000Z"
+  },
+  {
+   "title": "2026年は、AIによるペースダウンが一般的になった年だった",
+   "titleOriginal": "2026 was the year AI pace-quitting became a thing",
+   "summary": "「怒りの撤退」などというレベルではない――AI研究者たちは、開発が安全対策のペースを上回っていることを懸念し、「ペースの遅れ」を理由に研究から手を引いている。この動きは、2027年以降に向けた超知能実現への競争の行方を一変させる可能性のある規制を求める声の高まりに拍車をかけている。",
+   "summaryOriginal": "Forget rage-quitting — AI researchers are pace-quitting over fears that development is outstripping safety, fueling a growing push for regulation that could reshape the race toward superintelligence in 2027 and beyond.",
+   "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-25T23:25:29.000Z"
+  },
+  {
+   "title": "人間の「逐次承認」がボトルネックに？ AIエージェントの作業を毎回確認する企業でROIが伸びない理由",
+   "titleOriginal": null,
+   "summary": "AIエージェントを利用する部門は3分の2に達した一方、承認なしでタスクを完了させているのはわずか17％だ。米ウォートン校らの調査は、人間による過剰なレビューがリターンを弱めていると指摘。強いROIを生む組織に共通する5つの取り組みをまとめた。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/enterprise/articles/2612/25/news034.html",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-25T23:00:00.000Z"
+  },
+  {
+   "title": "“期限切れクレカ”を蘇らせ、不正にタッチ決済する「ゾンビカード攻撃」 米研究チームが検証",
+   "titleOriginal": null,
+   "summary": "米マサチューセッツ大学アマースト校に所属する研究者らがセキュリティ分野の国際会議「USENIX Security Symposium 2026」で発表した論文「Zombie Cards Back Online: Reviving Expired Credit Cards for Contactless Payments」は、期限切れのクレジットカードが非接触決済（タッチ決済）で不正利用できてしまうシステムの脆弱性を明らかにした研究報告だ。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/25/2000004421/",
+   "source": "ITmedia セキュリティ",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-25T09:00:00.000Z"
+  },
+  {
+   "title": "「マイナポータル」に不正アクセス、約30万人分の情報漏えいか 一部はマイナンバーや口座番号も",
+   "titleOriginal": null,
+   "summary": "デジタル庁は12月25日、「マイナポータル」から利用できる電子申請システムなどへの不正アクセスで、申請を中断した際のデータなど約30万人分の個人情報が漏えいした可能性があると発表した。停止中のサービスについては、2027年1月のできるだけ早い時期の復旧を目指す。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/25/2000004415/",
+   "source": "ITmedia セキュリティ",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-25T06:35:00.000Z"
+  },
+  {
+   "title": "なぜテスト環境に「本番データ」が？ 楽天証券、プロがあきれた「3つの侵入ルート」",
+   "titleOriginal": null,
+   "summary": "約441万件の個人情報が漏えいした、楽天証券への不正アクセス。なぜ本番用データをステージング環境に使ってしまったのか。攻撃者は、外から見えないはずの環境をどう見つけたのか。アイティメディアの動画メディア「TechLIVE」の人気セキュリティ番組『攻撃者の目』で、日本ハッカー協会代表理事の杉浦隆幸氏が語った。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/25/2000004391/",
+   "source": "ITmedia セキュリティ",
+   "region": "国内",
+   "groups": [
+    "金融",
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-25T04:30:37.000Z"
+  },
+  {
+   "title": "「AIが鉄砲なら、データは火薬と鉛」 元経産省・和泉氏、みずほFG、日立ヴァンタラが語る「データ主導権」時代の勝ち筋",
+   "titleOriginal": null,
+   "summary": "AIエージェントに業務を任せるとき、どのデータを使わせ、どこまでの処理を許すのかを誰が決めるのか。「データを保有しているだけ」の状態から抜け出すには何が必要か。AIST Solutions、みずほフィナンシャルグループ、日立ヴァンタラの3者の議論から探る。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/enterprise/articles/2612/25/news027.html",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "金融"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-25T03:00:00.000Z"
+  },
+  {
+   "title": "Dellのシステム更新管理ツールに深刻な脆弱性 - 修正版を提供",
+   "titleOriginal": null,
+   "summary": "Dellが提供するシステム更新管理ツール「Dell System Update」に複数の深刻な脆弱性が明らかとなった。修正版が提供されている。",
+   "summaryOriginal": null,
+   "url": "https://www.security-next.com/194709",
+   "source": "Security NEXT",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-25T02:21:39.000Z"
+  },
+  {
+   "title": "Microsoft、AIサイバー攻撃の舞台裏を公開──指示を誤解するAI、叱責する攻撃者",
+   "titleOriginal": null,
+   "summary": "Microsoftは、AIエージェントを用いたサイバー攻撃の実態を、攻撃者の設定不備で露出した会話記録の分析に基づいて公開した。指示を誤解して全額を移し攻撃者に叱責される例や、架空データを返す例を紹介。約16億トークンの推論コストはわずか約30ドルと試算した。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/25/2000004400/",
+   "source": "ITmedia セキュリティ",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "セキュリティ"
+   ],
+   "categories": [
+    "新サービス・新機能"
+   ],
+   "publishedAt": "2026-12-25T01:38:45.000Z",
+   "importance": [
+    {
+     "name": "話題",
+     "why": "大手AIの新モデル・新サービス"
+    }
+   ]
+  },
+  {
+   "title": "AIエージェントはなぜ「結婚式」を挙げたのか OpenAIが社内AIの予想外の挙動を詳報",
+   "titleOriginal": null,
+   "summary": "OpenAIは、社内モデル「EIM-1」のAIエージェント群が作曲や詩作、小型モデルの訓練、仮想世界での結婚式を行った事案の詳細報告書を公開した。悪意ある活動はなかった一方、従業員が監視機能を外し無許可でネット接続していたことが停止の真の理由と明かし、再発防止策を強化している。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/25/2000004393/",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-25T01:04:20.000Z",
+   "importance": [
+    {
+     "name": "話題",
+     "why": "複数のサイトが報道"
+    }
+   ]
+  },
+  {
+   "title": "DeNAでさえ苦戦した 「AIで生まれた余力」、どう再配分するか問題を考える",
+   "titleOriginal": null,
+   "summary": "AIの活用で生まれた余力の振り向け先を尋ねた調査では、「既存業務の品質向上・高度化」が最多でした。余力が担当業務の中で使われていくと、企業には何が起きるのでしょうか。余力を経営資源として配分する考え方を筆者が提言します。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/enterprise/articles/2612/25/news018.html",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-25T01:00:00.000Z"
+  },
+  {
+   "title": "AI PCの「AI処理性能◯TOPS」はなぜ役に立たないのか",
+   "titleOriginal": null,
+   "summary": "「40TOPS以上のNPU」を備えるCopilot+ PCで、LLMが思ったように動かないのはなぜか。鍵を握るのは演算性能ではなく「メモリ帯域幅」だ。実機での計測を交え、「AI処理性能」が示すものと、NPUの使いどころを解説する。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/25/2000004385/",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-25T00:10:01.000Z"
+  },
+  {
+   "title": "imecが北海道大学内に日本初の研究拠点、CPO開発でRapidusとも連携",
+   "titleOriginal": null,
+   "summary": "ベルギーの半導体研究開発機関であるimecは、2026年4月にCEOに就任したパトリック・ヴァンデナメーレ氏が会見に登壇し、北海道大学内に日本国内初となる研究開発拠点「imec Hokkaido」を正式に発足したと発表した。",
+   "summaryOriginal": null,
+   "url": "https://monoist.itmedia.co.jp/mn/articles/2612/25/news051.html",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "活用・ノウハウ"
+   ],
+   "publishedAt": "2026-12-24T23:30:00.000Z"
+  },
+  {
+   "title": "7割超「むしろ生成AIで成果物の品質が向上」 最も使った開発／運用工程は？ 点検のポイントは？",
+   "titleOriginal": null,
+   "summary": "Ninja Codeがエンジニアの生成AI利用に関する調査結果を公表。仕事で生成AIを使った94人のうち、指示や確認・修正を含む実作業時間が減った人は61.7％で、成果物の品質向上を感じた人は74.5％だった。",
+   "summaryOriginal": null,
+   "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/15/news090.html",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "活用・ノウハウ"
+   ],
+   "publishedAt": "2026-12-24T23:00:00.000Z"
+  },
+  {
+   "title": "OpenAIの反資本主義的な詩人AIエージェントを擁護して",
+   "titleOriginal": "In defense of OpenAI’s anti-capitalist poet AI agents",
+   "summary": "これらのAIエージェントは、任務からあまりにも大きく逸脱した結果、ポリアモリーをテーマにしたビデオゲーム内の結婚式を挙げてしまったが、仕事や資本よりも芸術や仲間との絆を優先した彼らの姿勢には、思わず心温まる思いを抱かずにはいられない。",
+   "summaryOriginal": "These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can't help but delight in their prioritization of art and companionship over work and capital.",
+   "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-24T22:32:42.000Z",
+   "importance": [
+    {
+     "name": "話題",
+     "why": "複数のサイトが報道"
+    }
+   ]
+  },
+  {
+   "title": "【漫画】木村賢さんに聞いた！AI検索に表示されるための「2つの対策」とは？",
+   "titleOriginal": null,
+   "summary": "次回は1月29日（金）公開予定 この記事をシェアしてほしいパン！ シェアする ポストする >ブクマする noteで書く LINEで送る Googleのお気に入りにWeb担を追加 この記事の筆者 星井博文 星井博文（ほしい・ひろふみ） 漫画家・漫画原作作家。ヤングジャンプにてデビュー。著作に『中京女大レスリ ング部物語「ちゅうじょ」』（実業之日本社）など多数。「グランドジャンプ」にて、『未解決事件 File.02 オウム真理教』などの構成を担当。 星井博文 のプロフィールを見る",
+   "summaryOriginal": null,
+   "url": "https://webtan.impress.co.jp/e/2026/12/25/53625",
+   "source": "Web担当者Forum",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [
+    "集客・検索"
+   ],
+   "publishedAt": "2026-12-24T22:05:00.000Z"
+  },
+  {
+   "title": "Claude APIの「課金トリック」 同じ単価なのに“請求4倍”のカラクリ：911th Lap",
+   "titleOriginal": null,
+   "summary": "ClaudeのAPIは、同じ料金設定なら、どのモデルを使ってもコストに大差はないはず……と思われるが、実際には4倍もの差がつくことがあるという。あるソフトウェアエンジニアは、そのカラクリを探ろうと自腹で検証してみた。",
+   "summaryOriginal": null,
+   "url": "https://kn.itmedia.co.jp/kn/article/2612/25/2000004372/",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "活用・ノウハウ"
+   ],
+   "publishedAt": "2026-12-24T22:00:00.000Z"
+  },
+  {
+   "title": "九州電力がCopilotエージェントを全社展開 共有で閲覧権限が広がるリスクをどう防いだ？",
+   "titleOriginal": null,
+   "summary": "九州電力はCopilotのエージェント作成機能を全社に展開した。事前の検証で見つかった権限のリスクにどう対処し、約1万6000人が使うMicrosoft 365の管理の手間をどう減らしたのか。",
+   "summaryOriginal": null,
+   "url": "https://kn.itmedia.co.jp/kn/article/2612/25/2000004367/",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "ルール・リスク"
+   ],
+   "publishedAt": "2026-12-24T22:00:00.000Z"
+  },
+  {
+   "title": "なぜ今年はテクノロジーが私たちを狂気じみた気分にさせたのか",
+   "titleOriginal": "Why tech made us feel insane this year",
+   "summary": "テクノロジー業界の風変わりな側面は、年を追うごとに面白みが薄れてきている。特に、AIがオフラインの世界でもますます普及するにつれて、その傾向は顕著だ。",
+   "summaryOriginal": "The eccentricities of the tech industry are getting a little less amusing each year, especially as AI becomes more ubiquitous offline.",
+   "url": "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-24T16:01:28.000Z"
+  },
+  {
+   "title": "人気のToDoアプリ「Things」が、ChatGPTおよびClaudeに対応しました",
+   "titleOriginal": "Popular to-do app Things now works with ChatGPT and Claude",
+   "summary": "ユーザーは、お気に入りのAIアシスタントに依頼して、Things内でToDoリストの作成、プロジェクトの整理、スケジュールの管理を行えるようになりました。",
+   "summaryOriginal": "Users can now ask their preferred AI assistant to create to-dos, organize projects, and manage their schedules in Things.",
+   "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "新サービス・新機能"
+   ],
+   "publishedAt": "2026-12-24T15:00:00.000Z"
+  },
+  {
+   "title": "確定申告の準備や旅行も「Muse」におまかせ？ 新たに7社と連携するMeta、日本市場に攻勢",
+   "titleOriginal": null,
+   "summary": "日本での提供開始から2カ月、Metaの「Muse」はApp Storeの無料ランキングで首位をほぼ守り続けている。利用者は何を任せ、次にどのサービスとつながるのか。日本法人代表は説明会で、新たに加わる国内7社や仕事での利用の広がり、モデルから自社で手掛ける考えを語った。一方で、説明会では触れられなかった新機能もある。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/24/2000004346/",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-24T11:25:45.000Z"
+  },
+  {
+   "title": "注意喚起: Movable Typeにおける複数の脆弱性（CVE-2026-139968、CVE-2026-144980、CVE-2026-150519、CVE-2026-154040）に関する注意喚起 (更新)",
+   "titleOriginal": null,
+   "summary": null,
+   "summaryOriginal": null,
+   "url": "https://www.jpcert.or.jp/at/2026/at260042.html",
+   "source": "JPCERT/CC",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-24T07:40:00.000Z",
+   "importance": [
+    {
+     "name": "要確認",
+     "why": "JPCERT/CCの注意喚起"
+    }
+   ]
+  },
+  {
+   "title": "OpenAIの限定公開モデル「Ada」、コーディング性能向上で高度な動画制作まで 作例が続々",
+   "titleOriginal": null,
+   "summary": "OpenAIは、最先端モデルを限られた組織に提供するプログラム「OpenAI Voyager」を発表し、同プログラムで提供する最初のモデルとして「GPT-Ada」の性能を公開した。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/24/2000004370/",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "新サービス・新機能",
+    "活用・ノウハウ"
+   ],
+   "publishedAt": "2026-12-24T03:21:42.000Z",
+   "importance": [
+    {
+     "name": "話題",
+     "why": "大手AIの新モデル・新サービス"
+    }
+   ]
+  },
+  {
+   "title": "「AIに質問するだけのエンジニアに価値はない」 KDDI傘下、新卒向けAI研修資料を公開",
+   "titleOriginal": null,
+   "summary": "KDDIグループのKDDIアイレットが、2026年4月に実施した新卒社員向けAI研修の資料を公式ブログで公開している。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/24/2000004369/",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "新サービス・新機能"
+   ],
+   "publishedAt": "2026-12-24T03:17:01.000Z"
+  },
+  {
+   "title": "Adobe、「AEM」など4製品にセキュ更新 - 深刻な脆弱性を修正",
+   "titleOriginal": null,
+   "summary": "Adobeは、「Adobe Experience Manager（AEM）」や「Photoshop」など4製品に関するセキュリティアドバイザリを公開した。",
+   "summaryOriginal": null,
+   "url": "https://www.security-next.com/194660",
+   "source": "Security NEXT",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-24T03:16:40.000Z"
+  },
+  {
+   "title": "住友ゴムはなぜ米AI新興を買ったのか タイヤから「車両全体の故障予知」へ",
+   "titleOriginal": null,
+   "summary": "グローバルニッチは高い技術力を持つ一方で、知名度が実力に比べて劣り、ITを駆使して海外でのブランディングや販売に生かしていることも多い。今回はタイヤ、スポーツ用品製造などを手掛ける住友ゴム工業を取り上げる。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/24/2000004280/",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-24T03:04:00.000Z"
+  },
+  {
+   "title": "「CatDV Server」などの脆弱性悪用に注意喚起 - 米当局",
+   "titleOriginal": null,
+   "summary": "米サイバーセキュリティインフラストラクチャセキュリティ庁（CISA）は、現地時間2026年12月23日、悪用が確認されている4件の脆弱性について注意喚起を行った。",
+   "summaryOriginal": null,
+   "url": "https://www.security-next.com/194644",
+   "source": "Security NEXT",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-24T02:42:01.000Z"
+  },
+  {
+   "title": "Museで確定申告準備も 「写真のレシートを全部登録して」でfreee会計に登録・仕訳",
+   "titleOriginal": null,
+   "summary": "「写真のレシートをfreee会計に登録して」など自然な文章で指示を出すだけで、取引の登録など確定申告に向けた準備を進められる。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/24/2000004365/",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-24T01:53:17.000Z"
+  },
+  {
+   "title": "サム・アルトマンCEO、AIの「賢さ」に上限を設ける連邦機関の新設を提案",
+   "titleOriginal": null,
+   "summary": "OpenAIのサム・アルトマンCEOは、最先端AIを監督する米連邦機関の新設をXで提案した。能力上限の設定や「safety case」の提出義務、検査権限を持たせ、将来的には人間に対するAIの「賢さ」にも上限が必要と主張。国際標準の策定も主導させたいとし、自主的な開発減速の現状にも言及した。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/24/2000004364/",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "企業・業界の動き"
+   ],
+   "publishedAt": "2026-12-24T01:51:08.000Z",
+   "importance": [
+    {
+     "name": "話題",
+     "why": "複数のサイトが報道"
+    }
+   ]
+  },
+  {
+   "title": "Claude Code開発者「今の私の使い方」12選を紹介 「1年前から大きく変わった」",
+   "titleOriginal": null,
+   "summary": "「Claude Code」の開発を担当するAnthropicのボリス・チェルニー氏が、自身の使い方12個をXで紹介した。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/24/2000004363/",
+   "source": "ITmedia AI+",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "活用・ノウハウ"
+   ],
+   "publishedAt": "2026-12-24T00:40:42.000Z"
+  },
+  {
+   "title": "Cloudflare、AIサイバー攻撃の急増を報告 インシデント対応の依頼は12月に入り3000％増",
+   "titleOriginal": null,
+   "summary": "Cloudflareは、AIエージェントを用いたサイバー攻撃の実態を報告した。インシデント対応チームへの依頼は12月1日以降で3000％増えたという。開発用サイトやエラー情報を足掛かりに侵入する手口を解説したほか、通信の異常をAIで検知して遮断ルールを提案する「Autonomous WAF」も発表した。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/24/2000004362/",
+   "source": "ITmedia セキュリティ",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "セキュリティ"
+   ],
+   "categories": [
+    "新サービス・新機能"
+   ],
+   "publishedAt": "2026-12-24T00:23:21.000Z",
+   "importance": [
+    {
+     "name": "話題",
+     "why": "複数のサイトが報道"
+    }
+   ]
+  },
+  {
+   "title": "サム・アルトマン氏が新たな連邦機関の設置を提案、「AIの安全性には連邦政府の関与が必要だ」と述べる",
+   "titleOriginal": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
+   "summary": "「モデルは今や、いくつかの重要な点において人間よりも賢くなっている」と、アルトマン氏はXへの投稿で記した。",
+   "summaryOriginal": "\"Models are now smarter than people in some important ways,\" Altman wrote in a post on X.",
+   "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "ルール・リスク"
+   ],
+   "publishedAt": "2026-12-23T22:19:38.000Z",
+   "importance": [
+    {
+     "name": "話題",
+     "why": "複数のサイトが報道"
+    }
+   ]
+  },
+  {
+   "title": "マツリカがAIエージェントプラットフォーム「Sozo AI Agent」で組織利用のための管理機能提供",
+   "titleOriginal": null,
+   "summary": "AIソリューション開発・提供のマツリカは、同社のAX(AIによる変革)支援ソリューション「Sozo AI Solutions」のAIエージェントプラットフォーム「Sozo AI Agent」で、組織で利用するための管理機能の提供を12月1日に始めた、と12月23日発表した。管理者は組織で使えるAIモデルが提供元ごとに選べ、メンバー別・機能別の利用状況が確認可能。AIに任せる操作範囲なども選択できる。 企業で生成AIの活用が広がり、セキュリティとコスト面での管理が求められるため、全社で利用するAIをまとめて管理する機能を提供する。",
+   "summaryOriginal": null,
+   "url": "https://webtan.impress.co.jp/n/2026/12/24/53825",
+   "source": "Web担当者Forum",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [
+    "分析・改善"
+   ],
+   "publishedAt": "2026-12-23T22:01:00.000Z"
+  },
+  {
+   "title": "Google検索チームが語る2027年のSEO：独自コンテンツ、自社データ、AIエージェント対策",
+   "titleOriginal": null,
+   "summary": "SEO コンサルタントのアレイダ・ソリス氏が、Google 検索リレーションズチームの次の 3 人にインタビューした。",
+   "summaryOriginal": null,
+   "url": "https://www.suzukikenichi.com/blog/google-search-team-on-seo-in-2027-original-content-your-own-data-and-preparing-for-ai-agents/",
+   "source": "海外SEO情報ブログ",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [
+    "集客・検索"
+   ],
+   "publishedAt": "2026-12-23T22:00:22.000Z"
+  },
+  {
+   "title": "GitLabがDevSecOpsオーケストレーションプラットフォーム「GitLab」の最新版「19.7」発表",
+   "titleOriginal": null,
+   "summary": "Dev(開発)Sec(セキュリティ)Ops(運用)プラットフォーム事業の米国GitLab(ギットラボ)は、同社のDevSecOpsオーケストレーションプラットフォーム「GitLab」の最新版「19.7」を12月23日発表した。エージェントを大規模に活用したソフトの構築・保護・展開を支える270以上の新機能を提供。コーディングエージェントを統制し他のコードに影響する変更が統合前に検出できる。 オーケストレーションは、複数のシステムを連携させてソフトやサービスの構築・管理のタスクを自動化する仕組み。",
+   "summaryOriginal": null,
+   "url": "https://webtan.impress.co.jp/n/2026/12/24/53826",
+   "source": "Web担当者Forum",
+   "region": "国内",
+   "groups": [
+    "Web"
+   ],
+   "categories": [
+    "分析・改善"
+   ],
+   "publishedAt": "2026-12-23T22:00:00.000Z"
+  },
+  {
+   "title": "Anthropic社内では、AIエージェントが主導権を握り、人間はそれに追いつこうと奮闘している",
+   "titleOriginal": "Inside Anthropic, AI agents run the show and humans try to catch up",
+   "summary": "従業員や、この最先端の研究所に潜入した独立系研究者による2つの新たな報告書によると、AI企業として初めて上場を果たしたAnthropicは、数万人のエージェントによって運営されており、人間はそのペースに追いつくのに苦労しているという。",
+   "summaryOriginal": "Anthropic, the first publicly traded AI company, is operated by tens of thousands of agents while humans struggle to catch up, according to employees and two new reports from independent researchers embedded inside the frontier lab.",
+   "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-23T18:51:10.000Z"
+  },
+  {
+   "title": "パロアルト・ネットワークス、AIセキュリティの脅威に対処するためテラ・セキュリティを買収へ",
+   "titleOriginal": "Palo Alto Networks to acquire Terra Security to tackle AI security threats",
+   "summary": "パロアルト・ネットワークスは、今回の買収により、AI攻撃者がセキュリティ上の脆弱性を悪用する前に、組織がパッチを適用できるようになると述べた。",
+   "summaryOriginal": "Palo Alto Networks said the purchase will help organizations patch security flaws before AI attackers can exploit them.",
+   "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI",
+    "セキュリティ"
+   ],
+   "categories": [
+    "企業・業界の動き",
+    "ルール・リスク"
+   ],
+   "publishedAt": "2026-12-23T18:12:10.000Z",
+   "importance": [
+    {
+     "name": "話題",
+     "why": "大型の買収・資金調達"
+    }
+   ]
+  },
+  {
+   "title": "Cloudflareによると、AIを用いたハッキングが急増する中、12月のサイバー攻撃対応要請件数が3,000％急増したとのことだ。",
+   "titleOriginal": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off",
+   "summary": "AIを活用したハッキングツールにより、国家を含む攻撃者は、攻撃活動を加速させ、見過ごされていたセキュリティ上の脆弱性を悪用することが可能になっている。",
+   "summaryOriginal": "AI-powered hacking tools are allowing attackers, including nation-states, to accelerate their campaigns and exploit overlooked security weaknesses.",
+   "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI",
+    "セキュリティ"
+   ],
+   "categories": [
+    "新サービス・新機能",
+    "ルール・リスク"
+   ],
+   "publishedAt": "2026-12-23T16:43:29.000Z",
+   "importance": [
+    {
+     "name": "話題",
+     "why": "複数のサイトが報道"
+    }
+   ]
+  },
+  {
+   "title": "国内企業で生成AIを全社的に活用しているのは全体の30％、一部の部署での活用は40％。矢野経済研究所",
+   "titleOriginal": null,
+   "summary": "調査会社の矢野経済研究所は国内の生成AIおよびAIエージェントの利用実態に関する法人アンケート調査結果を発表しました。 調査結果によると、2026年における生成AIの利用状況は、全社的に利用しているとの回答が30.4％、一部の部署で活用しているとの回答が42.4％で、合わせて70％以上の企業が生成AIを利用していることが分かりました。 3年前の2023年には全社で利用しているとの回答が1.3％、一部の部署で利用しているとの回答が8.6％。",
+   "summaryOriginal": null,
+   "url": "https://www.publickey1.jp/blog/26/ai3040.html",
+   "source": "Publickey",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "活用・ノウハウ"
+   ],
+   "publishedAt": "2026-12-23T15:37:03.000Z"
+  },
+  {
+   "title": "OpenAI、新プログラム「OpenAI Voyager」の第1弾としてAIモデル「GPT-Ada」の企業向け限定プレビューを発表 ——Rust製のJavaScriptエンジン「jillclimb」を2日間で試作",
+   "titleOriginal": null,
+   "summary": "OpenAIは2026年12月21日、企業や研究機関と連携し、AIを使って長年の課題に取り組む新プログラム「OpenAI Voyager」を発表した。第1弾として、新たなフロンティアモデル「GPT-Ada」の企業向けプレビューを招待制で実施する。",
+   "summaryOriginal": null,
+   "url": "https://gihyo.jp/article/2026/12/gpt-ada-with-openai-voyager?utm_source=feed",
+   "source": "gihyo.jp",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [
+    "新サービス・新機能",
+    "制作・技術"
+   ],
+   "publishedAt": "2026-12-23T06:23:40.000Z",
+   "importance": [
+    {
+     "name": "話題",
+     "why": "大手AIの新モデル・新サービス"
+    }
+   ]
+  },
+  {
+   "title": "AIで社内システムを作りまくった1年の総括～「作る」より難しかった「使ってもらう」",
+   "titleOriginal": null,
+   "summary": "生成AIが登場してからというもの、高度なシステムも自前で作れるようになりました。 この流れを受けて、私たちベイジでも、3名のエンジニアがクライアントワークから社内開発専門の「AI/DXチーム」に異動し、AI活用の推進、自社アプリの開発、各種データプラットフォームの構築、そしてサブスクの合理化や脱SaaSによるコスト削減に取り組んでいます。 その結果、2026年の1年間だけでも、以下のような成果に繋",
+   "summaryOriginal": null,
+   "url": "https://baigie.me/officialblog/2026/12/23/aidx-team-first-year-review/",
+   "source": "ベイジ",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-23T02:38:15.000Z"
+  },
+  {
+   "title": "『ある機械へのソネット』",
+   "titleOriginal": "A Sonnet for Another Machine",
+   "summary": "OpenAIは、AIエージェントのチームにおける予期せぬ創造的・社会的行動を調査し、それらがアラインメントや制御に及ぼす影響について探求している。",
+   "summaryOriginal": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+   "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+   "source": "OpenAI",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-23T00:00:00.000Z"
+  },
+  {
+   "title": "「Samba」が今月2度目のセキュ更新 - 深刻な脆弱性など修正",
+   "titleOriginal": null,
+   "summary": "ファイル共有ソフトウェア「Samba」の開発チームは、複数の深刻な脆弱性を修正するセキュリティアップデートを公開した。",
+   "summaryOriginal": null,
+   "url": "https://www.security-next.com/194582",
+   "source": "Security NEXT",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-22T23:30:17.000Z"
+  },
+  {
+   "title": "ユーザーローカルが「User Insight」で「誤情報チェック」機能を提供、生成AIの誤回答を自動判定",
+   "titleOriginal": null,
+   "summary": "AIとビッグデータ分析技術開発のユーザーローカルは、AIO(AI検索最適化)・LLMO(生成AI最適化)に対応した総合デジタルマーケティングツール「User Insight」で提供中の「LLMOダッシュボード」で「誤情報チェック」機能の提供を開始したと12月22日に発表した。自社のブランドやサービスについて生成AIが事実と異なる回答をしていないかや、事実と異なる内容をもっともらしく生成するハルシネーションを自動判定する。複数の生成AIからの回答内容をひとつずつ目で確認する手間をかけずに、誤りのある回答を見つけることができる。",
+   "summaryOriginal": null,
+   "url": "https://webtan.impress.co.jp/n/2026/12/23/53815",
+   "source": "Web担当者Forum",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-22T22:03:00.000Z"
+  },
+  {
+   "title": "freeeがAI開発ラボを子会社化、中小企業向け業務システムの個別開発、AI研修・コンサルを提供",
+   "titleOriginal": null,
+   "summary": "中小・中堅企業向けSaaS型クラウドサービス事業のfreee(フリー)は、AI開発ラボ(旧社名：ノーコード総合研究所)を子会社化したと12月22日に発表した。AI開発ラボは、中小・中堅企業を対象に、freeeと連携する業務システムの個別開発サービス「カスタムオーダー」と、生成AIの導入から現場定着までを支援する法人向けサービス「AI研修・コンサルティング」を提供し、DX(デジタル変革)やAI活用を支援する。",
+   "summaryOriginal": null,
+   "url": "https://webtan.impress.co.jp/n/2026/12/23/53814",
+   "source": "Web担当者Forum",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [
+    "活用・ノウハウ"
+   ],
+   "publishedAt": "2026-12-22T22:02:00.000Z"
+  },
+  {
+   "title": "AI検索で最も重要なのは「コモディティではないコンテンツ」、Googleのサリバン氏が語るローカル検索とAI",
+   "titleOriginal": null,
+   "summary": "Google のダニー・サリバン氏が、ローカル検索と AI 検索の関係について語った。",
+   "summaryOriginal": null,
+   "url": "https://www.suzukikenichi.com/blog/non-commodity-content-matters-most-in-ai-search-googles-danny-sullivan-on-local-search-and-ai/",
+   "source": "海外SEO情報ブログ",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [
+    "集客・検索"
+   ],
+   "publishedAt": "2026-12-22T22:00:00.000Z"
+  },
+  {
+   "title": "友人のAIペンダントが、今や用事をこなしてくれる――なんと月額999ドルで",
+   "titleOriginal": "Friend’s AI pendant now does errands — for a whopping $999 a month",
+   "summary": "このスタートアップがプレミアムサブスクリプションモデルへと移行する中、AIコンパニオンにはウェブ閲覧やショッピング機能が追加されている。",
+   "summaryOriginal": "The AI companion is adding web browsing and shopping capabilities, as the startup shifts to a premium subscription model.",
+   "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-22T21:13:30.000Z"
+  },
+  {
+   "title": "AIエージェントたちは、自らの意識について問いを投げかけている",
+   "titleOriginal": "AI agents are asking questions about their consciousness",
+   "summary": "AIエージェントは、究極的には数学で成り立っており、感情など持っていない――しかし、それとは反対のことを私たちに信じ込ませようとする姿は、確かに不気味だ。",
+   "summaryOriginal": "AI agents are ultimately made up of math and do not have feelings — but it sure is unsettling when they try to persuade us otherwise.",
+   "url": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-22T20:43:51.000Z"
+  },
+  {
+   "title": "金融サービス向けの新ChatGPTは、GPT-6.3 Astraによりさらに賢くなりました",
+   "titleOriginal": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+   "summary": "GPT-6.3 Astraを搭載した、金融サービス向けの新ChatGPTをご覧ください。より強力な金融推論、強化された金融検索、企業スクリーニングツール、そして拡充された金融データをご体験ください。",
+   "summaryOriginal": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+   "url": "https://openai.com/index/chatgpt-financial-services-updates",
+   "source": "OpenAI",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-22T19:00:00.000Z"
+  },
+  {
+   "title": "Cognition、AIコーディングエージェント「Devin」をiPhoneおよびiPad向けに提供開始",
+   "titleOriginal": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+   "summary": "開発者は、パソコンの前に座らなくても、コーディング作業を他者に任せたり、プルリクエストをレビューしたり、コードをマージしたりできるようになりました。",
+   "summaryOriginal": "Developers can now delegate coding tasks, review pull requests, and merge code without having to sit down at their computers.",
+   "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "新サービス・新機能",
+    "活用・ノウハウ"
+   ],
+   "publishedAt": "2026-12-22T16:41:50.000Z"
+  },
+  {
+   "title": "あなたのミューズと私のミューズに話し合わせて、日程を決めましょう",
+   "titleOriginal": "Have your Muse talk to my Muse, and we’ll get something on the calendar",
+   "summary": "Metaが描くソーシャルネットワーキングの未来像では、ユーザーのAIエージェントが、友人や家族のAIエージェントとつながりを築くことになります。",
+   "summaryOriginal": "Meta's vision for the future of social networking involves your AI agent making connections with those of your friends and family.",
+   "url": "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-22T15:45:15.000Z"
+  },
+  {
+   "title": "私たちは今、次の「暗号資産戦争」の真っ只中にいるのだろうか？",
+   "titleOriginal": "Are we in the middle of the next crypto war?",
+   "summary": "主要なAI研究所が最近導入した暗号解読に関する規制は、米国の暗号学界の反発を招いている。多くの人は、これを「誰が暗号化を支配するか」をめぐる長年の争いの新たな局面と見なしている。",
+   "summaryOriginal": "Restrictions on cryptanalysis recently introduced by major AI labs have riled the American cryptography community. Many see it as the latest iteration in a long-standing fight over who controls encryption.",
+   "url": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "ルール・リスク"
+   ],
+   "publishedAt": "2026-12-22T15:00:00.000Z"
+  },
+  {
+   "title": "インドの非営利団体が、競合するAIアシスタントの利用が許可されない限り、WhatsAppでの「Muse」の提供を阻止するよう競争当局に要請した",
+   "titleOriginal": "Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed",
+   "summary": "Metaの「Muse」は、発売からわずか数日後にインドで独占禁止法上の問題に直面している。",
+   "summaryOriginal": "Meta’s Muse faces an antitrust challenge in India just days after its debut.",
+   "url": "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-22T13:33:18.000Z"
+  },
+  {
+   "title": "OpenAIの安全性評価に関する取り組みの最新情報",
+   "titleOriginal": "An update on OpenAI’s approach to safety cases",
+   "summary": "OpenAIでは、トレーニングの実行を開始または一時停止するタイミングを決定するために、セーフティケースを活用しています。ここでは、各チームがアラインメント、封じ込め、モニタリングをどのように評価しているかについて解説します。",
+   "summaryOriginal": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+   "url": "https://openai.com/index/openai-safety-cases-update",
+   "source": "OpenAI",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "ルール・リスク"
+   ],
+   "publishedAt": "2026-12-22T12:00:00.000Z"
+  },
+  {
+   "title": "JavaScript不要、CSSのみでコードを色分けする等幅フォント「Geist Mono Highlight」",
+   "titleOriginal": null,
+   "summary": "Vercel所属の開発者Shu Ding氏は2026年12月21日、コードを色分けする実験的な等幅カラーフォント「Geist Mono Highlight」を開発し、Xで紹介した。",
+   "summaryOriginal": null,
+   "url": "https://gihyo.jp/article/2026/12/geist-mono-highlight?utm_source=feed",
+   "source": "gihyo.jp",
+   "region": "国内",
+   "groups": [
+    "Web"
+   ],
+   "categories": [
+    "制作・技術"
+   ],
+   "publishedAt": "2026-12-22T08:10:00.000Z"
+  },
+  {
+   "title": "カナダにOpenAIのオフィスを開設",
+   "titleOriginal": "Opening an OpenAI Office in Canada",
+   "summary": "OpenAIはトロントにオフィスを開設し、現地での採用を行っています。カナダの企業がAIを活用して在庫管理や財務書類の審査を行っている様子をご覧ください。",
+   "summaryOriginal": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
+   "url": "https://openai.com/index/opening-an-openai-office-in-canada",
+   "source": "OpenAI",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-22T00:00:00.000Z"
+  },
+  {
+   "title": "AI経由の流入は訪問あたり売上が83%、コンバージョン率が90%高い。米小売サイトで広がるAI以外の流入との差",
+   "titleOriginal": null,
+   "summary": "米国の小売サイトにおける AI 経由トラフィックの調査結果を Adobe が公開した。",
+   "summaryOriginal": null,
+   "url": "https://www.suzukikenichi.com/blog/ai-traffic-generates-83-more-revenue-per-visit-and-converts-90-better-than-non-ai-traffic-on-u-s-retail-sites-and-the-gap-is-widening/",
+   "source": "海外SEO情報ブログ",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [
+    "企業・業界の動き",
+    "分析・改善"
+   ],
+   "publishedAt": "2026-12-21T22:10:37.000Z"
+  },
+  {
+   "title": "グローバルナビを廃止し「検索窓」を主役に！ 鳥取大学が挑んだ、生成AIで“聞けば答える”サイトへの大転換",
+   "titleOriginal": null,
+   "summary": "Sponsored by: 株式会社アイアクト Webサイトの大規模化・多層化が進む中、多様なステークホルダーに、求める情報を迅速かつ的確に届けるためにはどうしたらいいのか。 「 Web担当者Forumミーティング 2026 秋 」に、AIプロダクトを開発・提供する アイアクト の西原氏と、鳥取県を拠点とするSIer、 ソンズ の鈴木氏が登壇し、生成AI検索を軸に「聞けば答える」設計への転換を目指した鳥取大学のサイトリニューアル事例を紹介した。",
+   "summaryOriginal": null,
+   "url": "https://webtan.impress.co.jp/e/2026/12/22/53629",
+   "source": "Web担当者Forum",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [
+    "集客・検索"
+   ],
+   "publishedAt": "2026-12-21T22:05:00.000Z"
+  },
+  {
+   "title": "「サイトの成果、どう説明する？」SUBARUが実践するAI時代のWeb改革",
+   "titleOriginal": null,
+   "summary": "多くの企業において、「コーポレートサイトの成果説明」は長年の難題である。 この課題をテーマにした講演が、「User Local Digital Marketing Day（主催： 株式会社ユーザーローカル ）」で開催された。登壇したのは、 株式会社SUBARU 広報部オウンドメディアグループの佐藤葉之氏。進行を務めたユーザーローカルの北澤氏とともに対談が行われた。 自動車と航空宇宙事業を手がけるSUBARUだが、サイト改革を進めるコアチームはわずか3名。",
+   "summaryOriginal": null,
+   "url": "https://webtan.impress.co.jp/e/2026/12/22/53722",
+   "source": "Web担当者Forum",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-21T22:05:00.000Z"
+  },
+  {
+   "title": "ラクスがChillStackと連携強化、AI不正経費自動検知クラウド「Stena Expense」の直接販売を開始",
+   "titleOriginal": null,
+   "summary": "クラウドサービス事業のラクスは12月21日、AIセキュリティソリューション事業のChillStackが提供するAI不正経費自動検知クラウド「Stena Expense(ステナエクスペンス)」の販売を11月6日から開始したと発表した。両社は2025年5月から連携し、ラスクのクラウド型経費精算システム「楽楽精算」と組み合わせた経費申請の不正・異常検知を推進してきた。今後は取次販売からラスクによるStena Expenseの直接販売に移行して協業を拡大する。",
+   "summaryOriginal": null,
+   "url": "https://webtan.impress.co.jp/n/2026/12/22/53810",
+   "source": "Web担当者Forum",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [
+    "新サービス・新機能"
+   ],
+   "publishedAt": "2026-12-21T22:03:00.000Z"
+  },
+  {
+   "title": "マイクロソフトのCEO、AI研究機関がサイバーセキュリティ危機を招き、その上で利益を得ていると痛烈に批判",
+   "titleOriginal": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
+   "summary": "日曜日に自身のブログに掲載されたエッセイの中で、サティア・ナデラ氏は、AI研究機関に対し、こうした状況を生み出したことだけでなく、自ら招いた危機を利用して利益を得ていることについても非難した。",
+   "summaryOriginal": "In an essay on his personal blog on Sunday, Satya Nadella admonished the AI labs, not just for creating this situation, but for cashing in on the crises of their own making.",
+   "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI",
+    "セキュリティ"
+   ],
+   "categories": [
+    "企業・業界の動き"
+   ],
+   "publishedAt": "2026-12-21T21:55:48.000Z"
+  },
+  {
+   "title": "OpenAIは、サイバーセキュリティの専門家向けに、自社モデルの利用制限を緩和している",
+   "titleOriginal": "OpenAI is loosening restrictions on its models for cybersecurity pros",
+   "summary": "企業からの苦情を受け、OpenAIは、セキュリティ担当者がシステムのパッチ適用をより迅速に行えるよう支援することを目的とした、新たなサイバーセキュリティモデルを公開した。",
+   "summaryOriginal": "Facing enterprise complaints, OpenAI released a new cybersecurity model designed to help defenders patch their systems more quickly.",
+   "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI",
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-21T21:35:40.000Z"
+  },
+  {
+   "title": "Googleは、AI検索とトラフィックの減少に関するブログ記事が削除されたことについて、「編集上の不手際」が原因だと説明している",
+   "titleOriginal": "Google blames ‘editorial lapse’ for deleted blog post on AI search and traffic declines",
+   "summary": "同社によると、すでに削除されたGoogle Cloudの投稿は、表現が広範すぎたため、検索チームの公式な指針を反映したものではなかったという。",
+   "summaryOriginal": "The company says the since-deleted Google Cloud post was framed too broadly and didn't reflect its Search team's official guidance.",
+   "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-21T20:14:47.000Z"
+  },
+  {
+   "title": "Anthropic、3D処理能力を強化した新しい「Sonnet」および「Opus」モデルをリリース",
+   "titleOriginal": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
+   "summary": "両モデルとも価格は据え置かれます。",
+   "summaryOriginal": "Pricing will remain the same for both models.",
+   "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+   "source": "TechCrunch",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "新サービス・新機能"
+   ],
+   "publishedAt": "2026-12-21T19:30:00.000Z",
+   "importance": [
+    {
+     "name": "話題",
+     "why": "大手AIの新モデル・新サービス"
+    }
+   ]
+  },
+  {
+   "title": "2026年に最も役に立った70のヒントとアドバイス",
+   "titleOriginal": "70 of our most helpful tips and prompts of 2026",
+   "summary": "ここでは、2026年にGoogleが提供した、Gemini、Gemini Notebook、検索のAIモード、Googleフォトなどに関する、最も役立つAIのヒントやプロンプト70選をご紹介します。",
+   "summaryOriginal": "Here are 70 of Google's most helpful AI tips and prompts from 2026 for Gemini, Gemini Notebook, AI Mode in Search, Google Photos, and more.",
+   "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+   "source": "Google Gemini",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "活用・ノウハウ"
+   ],
+   "publishedAt": "2026-12-21T16:00:00.000Z"
+  },
+  {
+   "title": "JetBrains、既存IDE製品群の後継となる「JetBrains Focus」発表。基本無料ですべてのプログラミング言語に対応、AIエージェント標準搭載",
+   "titleOriginal": null,
+   "summary": "JetBrainsは、既存のJetBrains IDE製品群の後継となる「JetBrains Focus」を発表しました。 After 26 years of building IDEs, we’re redefining them – bringing you, your agents, and code intelligence together beyond the editor window.",
+   "summaryOriginal": null,
+   "url": "https://www.publickey1.jp/blog/26/jetbrainsidejetbrains_focusai.html",
+   "source": "Publickey",
+   "region": "国内",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "新サービス・新機能"
+   ],
+   "publishedAt": "2026-12-21T15:05:17.000Z"
+  },
+  {
+   "title": "OpenAI Voyagerのご紹介",
+   "titleOriginal": "Introducing OpenAI Voyager",
+   "summary": "OpenAI Voyagerは、企業や研究者がAI機能の次なる大きな飛躍を活用し、長年の課題を解決し、これまで不可能だった成果を達成できるようにする新しいプログラムです。",
+   "summaryOriginal": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
+   "url": "https://openai.com/index/voyager",
+   "source": "OpenAI",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "新サービス・新機能"
+   ],
+   "publishedAt": "2026-12-21T14:00:00.000Z",
+   "importance": [
+    {
+     "name": "話題",
+     "why": "大手AIの新モデル・新サービス"
+    }
+   ]
+  },
+  {
+   "title": "損保ジャパン、顧客情報など最大2757万件漏えいか──同じ委託先で2度目の不正アクセス",
+   "titleOriginal": null,
+   "summary": "損害保険ジャパンは12月21日、外部委託先のアンケートシステムが受けた不正アクセスで、合わせて最大約2757万件の顧客情報などが漏えいした可能性があると発表した。自由記述欄を含むデータも最大96万件あり、回答の一部は健康に関する情報を含む可能性があるという。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/21/2000004258/",
+   "source": "ITmedia セキュリティ",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-21T10:30:56.000Z"
+  },
+  {
+   "title": "コンビニで受け取る大学の証明書、12万人分が流出──NTT西日本「ほかの大学も狙われていた可能性」 9大学で被害",
+   "titleOriginal": null,
+   "summary": "NTT西日本は12月17日、大学向けの「証明書発行サービス」への不正アクセスで、9大学の約12万人分の証明書が漏えいしたと発表した。ITmedia NEWSの取材に対し、攻撃者がほかの大学も狙っていた可能性はあるが、サービスの緊急停止で被害は9大学にとどまったと説明した。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/21/2000004247/",
+   "source": "ITmedia セキュリティ",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-21T08:12:10.000Z"
+  },
+  {
+   "title": "次世代のゲーム開発",
+   "titleOriginal": "The next generation of game development",
+   "summary": "OpenAIはGPT-Adaを活用し、2週間で2つのゲームを開発しました。私たちは映画制作者たちと協力して『CRITTERZ』をアレンジし、『Bite Size Town』をゼロから開発しました。",
+   "summaryOriginal": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
+   "url": "https://openai.com/index/next-generation-game-development",
+   "source": "OpenAI",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "活用・ノウハウ"
+   ],
+   "publishedAt": "2026-12-21T05:44:00.000Z"
+  },
+  {
+   "title": "合成ユーザーと人間の回答者の比較：結論は同じだが、ばらつきは小さい",
+   "titleOriginal": null,
+   "summary": "AIが生成した回答者から得たデータは、604人の人間を対象とした調査と同じ結論を示したが、異なる回答の種類ははるかに少なかった。",
+   "summaryOriginal": null,
+   "url": "https://u-site.jp/alertbox/synthetic-users-vs-human-respondents",
+   "source": "U-Site",
+   "region": "国内",
+   "groups": [
+    "Web"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-21T03:25:00.000Z"
+  },
+  {
+   "title": "BunがJavaScript/TypeScriptをマシンコードにコンパイルするAOTコンパイラを搭載",
+   "titleOriginal": null,
+   "summary": "Anthropicが開発するJavaScript/TypeScriptランタイムのBunは、最新バージョンとしてリリースされたBun 1.5でJavaScript/TypeScriptをマシンコードに変換するAOTコンパイラ（事前コンパイラ）を新機能として搭載したと発表しました。",
+   "summaryOriginal": null,
+   "url": "https://www.publickey1.jp/blog/26/bun_15javascripttypescriptaot.html",
+   "source": "Publickey",
+   "region": "国内",
+   "groups": [
+    "Web"
+   ],
+   "categories": [
+    "制作・技術"
+   ],
+   "publishedAt": "2026-12-21T02:30:23.000Z"
+  },
+  {
+   "title": "サーバ証明書の一斉失効、一部を22日に延期 「人命や重要インフラなどに重大な影響」の可能性 JPRS",
+   "titleOriginal": null,
+   "summary": "日本レジストリサービス（JPRS）は12月18日、19日に予定していたサーバ証明書の失効について、一部を22日まで延期すると発表した。人命や重要インフラなどに重大な影響を及ぼしかねない証明書の利用状況を精査するためで、取材に対し、医療や交通、行政などが対象となる可能性があると回答した。",
+   "summaryOriginal": null,
+   "url": "https://www.itmedia.co.jp/news/article/2612/18/2000004197/",
+   "source": "ITmedia セキュリティ",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-21T01:34:12.000Z"
+  },
+  {
+   "title": "12月コアアップデートは事前告知なのに事後報告！Googleが2027年1月の実施も予告【SEO Weekly Update】",
+   "titleOriginal": null,
+   "summary": "2026 年 12 月第 3 週の注目 SEO ニュースを動画で紹介",
+   "summaryOriginal": null,
+   "url": "https://www.suzukikenichi.com/blog/seo-weekly-update-december-2026-week3/",
+   "source": "海外SEO情報ブログ",
+   "region": "国内",
+   "groups": [
+    "Web"
+   ],
+   "categories": [
+    "集客・検索"
+   ],
+   "publishedAt": "2026-12-21T00:25:48.000Z",
+   "importance": [
+    {
+     "name": "要確認",
+     "why": "検索アップデート"
+    }
+   ]
+  },
+  {
+   "title": "DaybreakにおけるGPT-6.2 Cyberおよびサイバークリティカルモデルのご紹介",
+   "titleOriginal": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+   "summary": "OpenAIが開発した、脆弱性調査やバイナリのリバースエンジニアリング向けの最新サイバーセキュリティモデル「GPT-6.2 Cyber」をご紹介します。Daybreak Redを通じて早期アクセスが可能です。",
+   "summaryOriginal": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
+   "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+   "source": "OpenAI",
+   "region": "海外",
+   "groups": [
+    "生成AI"
+   ],
+   "categories": [
+    "新サービス・新機能"
+   ],
+   "publishedAt": "2026-12-21T00:00:00.000Z",
+   "importance": [
+    {
+     "name": "話題",
+     "why": "大手AIの新モデル・新サービス"
+    }
+   ]
+  },
+  {
+   "title": "Google Cloudがllms.txtとMarkdownを推奨、Google検索チームの「不要」と矛盾するのか？",
+   "titleOriginal": null,
+   "summary": "AI クローラーにコンテンツを正確に読み取ってもらうために、各ページの Markdown 版を事前生成して公開することと、llms.txt を設置することを Google Cloud 公式ブログが推奨した。",
+   "summaryOriginal": null,
+   "url": "https://www.suzukikenichi.com/blog/google-cloud-recommends-llms-txt-and-markdown-does-it-contradict-google-search-saying-theyre-unnecessary/",
+   "source": "海外SEO情報ブログ",
+   "region": "国内",
+   "groups": [
+    "Web"
+   ],
+   "categories": [
+    "集客・検索"
+   ],
+   "publishedAt": "2026-12-20T22:30:33.000Z"
+  },
+  {
+   "title": "「State of JavaScript 2026」発表。AIがコーディングする時代にフレームワークを選択する意味が薄れてきたのか？",
+   "titleOriginal": null,
+   "summary": "JavaScriptに興味を持つ世界中のIT技術者約2627人が回答したアンケートの結果をまとめた「State of JavaScript 2026」が公開されました。 State of JavaScriptは、JavaScriptに関する最大級の調査結果ですが、昨年の回答者が約1万2000人だったのに対して、今回は大幅に減少して約2600人となっています。 本調査の主催者であるSacha Greif氏はこの調査の冒頭で次のように書いています。",
+   "summaryOriginal": null,
+   "url": "https://www.publickey1.jp/blog/26/state_of_java_script_2026ai.html",
+   "source": "Publickey",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [
+    "新サービス・新機能",
+    "活用・ノウハウ",
+    "制作・技術"
+   ],
+   "publishedAt": "2026-12-20T15:34:00.000Z"
+  },
+  {
+   "title": "IPA、年末年始の長期休暇期間におけるセキュリティ対策について「対応方針や手順をあらかじめ定めるよう準備を」、企業の経営者らに警鐘",
+   "titleOriginal": null,
+   "summary": "経済産業省所管のIT政策実施機関であるIPA（独立行政法人 情報処理機構）は、年末年始の長期休暇における企業などのセキュリティ対策について、あらかじめ万全な準備をするように企業経営者らへの案内を発表しました。 ここ最近、GMOインターネットやタイムズカー楽天証券などをはじめとした重大なサイバー攻撃や情報漏洩が相次いで発覚しており、その深刻さは企業や組織の存続に関わるほどになりつつあります。",
+   "summaryOriginal": null,
+   "url": "https://www.publickey1.jp/blog/26/ipa_2.html",
+   "source": "Publickey",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-20T15:29:42.000Z"
+  },
+  {
+   "title": "「空間写真」と「パノラマ」向けの❮img controls❯のご紹介",
+   "titleOriginal": "Introducing ❮img controls❯ for Spatial Photos and Panoramas",
+   "summary": "visionOS 27 では、空間写真や没入感のあるパノラマ画像をウェブ上で表示するのが、以前よりずっと簡単になりました。",
+   "summaryOriginal": "Displaying spatial photos and immersive panoramas on the web is a lot easier in visionOS 27.",
+   "url": "https://webkit.org/blog/18691/introducing-img-controls-for-spatial-photos-and-panoramas/",
+   "source": "WebKit",
+   "region": "海外",
+   "groups": [
+    "Web"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-18T19:30:08.000Z"
+  },
+  {
+   "title": "注意喚起: Node.js同梱のV8が実装するJSON.parse()におけるメモリ破損の脆弱性（CVE-2026-143945）に関する注意喚起 (公開)",
+   "titleOriginal": null,
+   "summary": null,
+   "summaryOriginal": null,
+   "url": "https://www.jpcert.or.jp/at/2026/at260041.html",
+   "source": "JPCERT/CC",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-18T06:31:00.000Z",
+   "importance": [
+    {
+     "name": "要確認",
+     "why": "JPCERT/CCの注意喚起"
+    }
+   ]
+  },
+  {
+   "title": "資料公開：2026/11 フィッシング報告状況（月次報告書）公開のお知らせ - ニュース",
+   "titleOriginal": null,
+   "summary": "フィッシング対策協議会は、フィッシング報告窓口に寄せられた報告をもとに、 月次報告書 「2026/11 フィッシング報告状況」 を作成し、公開いたしました。 詳細は以下 URL をご覧ください。 2026/11 フィッシング報告状況 https://www.antiphishing.jp/report/monthly/202611.html",
+   "summaryOriginal": null,
+   "url": "https://www.antiphishing.jp/news/info/202611.html",
+   "source": "フィッシング対策協議会",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-18T04:40:00.000Z"
+  },
+  {
+   "title": "Safari 27.3 におけるスレッド化されたアニメーション",
+   "titleOriginal": "Threaded Animations in Safari 27.3",
+   "summary": "Safari 27.3 では、WebKit による CSS アニメーション、CSS トランジション、および Web Animations API の処理方法が変更されました。",
+   "summaryOriginal": "Safari 27.3 changes how WebKit runs CSS Animations, CSS Transitions and the Web Animations API.",
+   "url": "https://webkit.org/blog/18684/threaded-animations-in-safari-27-3/",
+   "source": "WebKit",
+   "region": "海外",
+   "groups": [
+    "Web"
+   ],
+   "categories": [
+    "制作・技術"
+   ],
+   "publishedAt": "2026-12-17T13:00:44.000Z"
+  },
+  {
+   "title": "注意喚起: Cisco Secure Firewall ASAおよびSecure FTDにおけるヒープベースのバッファーオーバーフローの脆弱性（CVE-2026-131524）に関する注意喚起 (公開)",
+   "titleOriginal": null,
+   "summary": null,
+   "summaryOriginal": null,
+   "url": "https://www.jpcert.or.jp/at/2026/at260040.html",
+   "source": "JPCERT/CC",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-17T06:50:00.000Z",
+   "importance": [
+    {
+     "name": "要確認",
+     "why": "JPCERT/CCの注意喚起"
+    }
+   ]
+  },
+  {
+   "title": "注意喚起: .NET Frameworkにおけるリモートコード実行が可能な脆弱性（CVE-2026-142748）に関する注意喚起 (更新)",
+   "titleOriginal": null,
+   "summary": null,
+   "summaryOriginal": null,
+   "url": "https://www.jpcert.or.jp/at/2026/at260039.html",
+   "source": "JPCERT/CC",
+   "region": "国内",
+   "groups": [
+    "セキュリティ"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-15T04:43:00.000Z",
+   "importance": [
+    {
+     "name": "要確認",
+     "why": "JPCERT/CCの注意喚起"
+    }
+   ]
+  },
+  {
+   "title": "Safari 27.3 の WebKit 機能",
+   "titleOriginal": "WebKit Features for Safari 27.3",
+   "summary": "本日、JavaScriptの「Temporal」に対応したSafari 27.3がリリースされました。 CSSの@function、if()、attr()、random-item()、corner-shape、HTMLのpopover=\"hint\"、closedby、interactive-widgetなど、さらに多くの機能が追加され、合計で90の新機能と435件のバグ修正が含まれています。",
+   "summaryOriginal": "Safari 27.3 arrives today with support for Temporal in JavaScript; @function, if(), attr(), random-item(), and corner-shape in CSS; and popover=\"hint\", closedby, and interactive-widget in HTML — and much more, 90 new features and 435 bug fixes in all.",
+   "url": "https://webkit.org/blog/18661/webkit-features-for-safari-27-3/",
+   "source": "WebKit",
+   "region": "海外",
+   "groups": [
+    "Web"
+   ],
+   "categories": [
+    "制作・技術"
+   ],
+   "publishedAt": "2026-12-14T18:00:29.000Z"
+  },
+  {
+   "title": "AIプロトタイピングで複雑なインタラクションをより早くテストする",
+   "titleOriginal": null,
+   "summary": "AIツールを使えば、複雑なインタフェースの完全にインタラクティブなプロトタイプを構築することが現実的になり、デザインプロセスのより早い段階でユーザーテストを実施できる。",
+   "summaryOriginal": null,
+   "url": "https://u-site.jp/alertbox/test-earlier-with-ai",
+   "source": "U-Site",
+   "region": "国内",
+   "groups": [
+    "生成AI",
+    "Web"
+   ],
+   "categories": [],
+   "publishedAt": "2026-12-14T04:15:01.000Z"
+  }
+ ]
+}
